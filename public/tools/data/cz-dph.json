@@ -1,0 +1,12 @@
+{
+  "id": "cz-dph",
+  "title": "Sazby DPH v České republice",
+  "version": "2024-01-01",
+  "validFrom": "2024-01-01",
+  "source": "https://financnisprava.gov.cz/cs/dane/danovy-system-cr/popis-systemu",
+  "rates": [
+    { "value": 21, "label": "21 %" },
+    { "value": 12, "label": "12 %" },
+    { "value": 0, "label": "0 %" }
+  ]
+}

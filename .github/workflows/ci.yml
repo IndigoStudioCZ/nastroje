@@ -31,11 +31,26 @@ jobs:
 
       - run: npm ci
 
+      - name: Logika nástrojů a testovací příklady
+        run: npm test
+
       - name: Data, syntaxe a všechny subdomény lokálně
         run: npm run check
 
       - name: Sestavení jako při nasazení
         run: npx wrangler deploy --dry-run
+
+  # Nativní logika pro aplikace Apple musí projít stejnými testovacími příklady jako web.
+  # Nasazení webu na ní nečeká: Swift balíček zatím nikam nejde.
+  swift:
+    name: Nativní logika (Swift)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Testovací příklady ve Swiftu
+        working-directory: native/apple
+        run: swift test
 
   deploy:
     name: Nasazení

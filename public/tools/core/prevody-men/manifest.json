@@ -1,0 +1,31 @@
+{
+  "slug": "prevody-men",
+  "version": 1,
+  "title": "Převody měn",
+  "description": "Orientační převody podle referenčních kurzů ECB.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "amount": { "type": "number", "title": "Částka", "default": 1000, "x-param": "castka" },
+      "from": { "type": "string", "title": "Z měny", "pattern": "^[A-Z]{3}$", "default": "CZK", "x-param": "z", "x-reference": "ecb-kurzy" },
+      "to": { "type": "string", "title": "Na měnu", "pattern": "^[A-Z]{3}$", "default": "EUR", "x-param": "na", "x-reference": "ecb-kurzy" }
+    },
+    "required": ["amount", "from", "to"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "value": { "type": "number", "title": "Výsledek" },
+      "rate": { "type": "number", "title": "Kurz (kolik jednotek cílové měny za 1 jednotku zdrojové)" }
+    }
+  },
+  "actions": [
+    { "id": "convert", "function": "convert", "title": "Převést částku", "input": "inputs + rates", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "cached-data",
+  "referenceData": ["ecb-kurzy"],
+  "network": "/api/kurzy — referenční kurzy ECB přes Worker; bez připojení poslední uložené kurzy s datem",
+  "permissions": [],
+  "widget": "presets"
+}

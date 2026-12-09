@@ -1,0 +1,298 @@
+{
+  "tool": "casovac",
+  "note": "Časovač jako stav a akce; now = ms od 1970, dodá volající.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "délka z minut a sekund",
+      "fn": "durationFrom",
+      "args": [
+        {
+          "minutes": 5,
+          "seconds": 30
+        }
+      ],
+      "expect": 330000
+    },
+    {
+      "name": "záporná délka = 0",
+      "fn": "durationFrom",
+      "args": [
+        {
+          "minutes": -1,
+          "seconds": 0
+        }
+      ],
+      "expect": 0
+    },
+    {
+      "name": "nový časovač",
+      "fn": "create",
+      "args": [
+        300000
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 300000,
+        "endsAt": null
+      }
+    },
+    {
+      "name": "spuštění",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 300000,
+          "endsAt": null
+        },
+        {
+          "type": "start",
+          "now": 1000
+        }
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 300000,
+        "endsAt": 301000
+      }
+    },
+    {
+      "name": "pozastavení",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 300000,
+          "endsAt": 301000
+        },
+        {
+          "type": "pause",
+          "now": 61000
+        }
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 240000,
+        "endsAt": null
+      }
+    },
+    {
+      "name": "pokračování po pauze",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 240000,
+          "endsAt": null
+        },
+        {
+          "type": "toggle",
+          "now": 100000
+        }
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 240000,
+        "endsAt": 340000
+      }
+    },
+    {
+      "name": "změna délky za běhu se ignoruje",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 300000,
+          "endsAt": 301000
+        },
+        {
+          "type": "set",
+          "durationMs": 60000
+        }
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 300000,
+        "endsAt": 301000
+      }
+    },
+    {
+      "name": "změna délky v klidu",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 120000,
+          "endsAt": null
+        },
+        {
+          "type": "set",
+          "durationMs": 60000
+        }
+      ],
+      "expect": {
+        "durationMs": 60000,
+        "remainingMs": 60000,
+        "endsAt": null
+      }
+    },
+    {
+      "name": "tick před koncem nic nemění",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 300000,
+          "endsAt": 301000
+        },
+        {
+          "type": "tick",
+          "now": 300999
+        }
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 300000,
+        "endsAt": 301000
+      }
+    },
+    {
+      "name": "doběhnutí",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 300000,
+          "endsAt": 301000
+        },
+        {
+          "type": "tick",
+          "now": 301000
+        }
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 0,
+        "endsAt": null
+      }
+    },
+    {
+      "name": "doběhlý časovač startuje od začátku",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 0,
+          "endsAt": null
+        },
+        {
+          "type": "start",
+          "now": 500000
+        }
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 300000,
+        "endsAt": 800000
+      }
+    },
+    {
+      "name": "nulová délka nejde spustit",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 0,
+          "remainingMs": 0,
+          "endsAt": null
+        },
+        {
+          "type": "start",
+          "now": 0
+        }
+      ],
+      "expect": {
+        "durationMs": 0,
+        "remainingMs": 0,
+        "endsAt": null
+      }
+    },
+    {
+      "name": "vynulování",
+      "fn": "reduce",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 12000,
+          "endsAt": 99000
+        },
+        {
+          "type": "reset"
+        }
+      ],
+      "expect": {
+        "durationMs": 300000,
+        "remainingMs": 300000,
+        "endsAt": null
+      }
+    },
+    {
+      "name": "zbývá za běhu",
+      "fn": "remaining",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 300000,
+          "endsAt": 301000
+        },
+        151000
+      ],
+      "expect": 150000
+    },
+    {
+      "name": "zbývá po konci je nula",
+      "fn": "remaining",
+      "args": [
+        {
+          "durationMs": 300000,
+          "remainingMs": 300000,
+          "endsAt": 301000
+        },
+        999999
+      ],
+      "expect": 0
+    },
+    {
+      "name": "zobrazení",
+      "fn": "display",
+      "args": [
+        300000
+      ],
+      "expect": "05:00"
+    },
+    {
+      "name": "zobrazení zaokrouhluje nahoru",
+      "fn": "display",
+      "args": [
+        59001
+      ],
+      "expect": "01:00"
+    },
+    {
+      "name": "poslední sekunda",
+      "fn": "display",
+      "args": [
+        1
+      ],
+      "expect": "00:01"
+    },
+    {
+      "name": "nad hodinu v minutách",
+      "fn": "display",
+      "args": [
+        6000000
+      ],
+      "expect": "100:00"
+    }
+  ]
+}
