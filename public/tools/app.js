@@ -1,3 +1,8 @@
+import { coerce, defaults, fromParams, toParams } from './core/manifest.js';
+import { calculate as vatCalculate } from './core/dph/logic.js';
+import { convert, isStale, MAX_AGE_DAYS } from './core/prevody-men/logic.js';
+import * as timerCore from './core/casovac/logic.js';
+
 const slug = document.body.dataset.tool;
 const root = document.querySelector('#tool');
 const title = document.querySelector('#title');
@@ -23,6 +28,63 @@ if (document.body.classList.contains('embed') && parent !== window) {
   const page = document.querySelector('.page');
   new ResizeObserver(() => parent.postMessage({ type: 'tool-height', height: Math.ceil(page.getBoundingClientRect().height) }, HUB_ORIGIN)).observe(page);
 }
+
+// ----- Stav, deep linky, aplikace a měření (prototyp etapy 1, PRD Indigo Tools 0.3) -----
+// Nástroje s manifestem (public/tools/core/<slug>/manifest.json) si pamatují vstupy v zařízení
+// a nesou je v adrese (?castka=1000&sazba=21): výchozí hodnoty ← uložené ← z odkazu.
+const embedded = document.body.classList.contains('embed');
+const RATES_KEY = 'nastroje:kurzy';
+const TIMER_KEY = 'nastroje:casovac:beh';
+const storage = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
+};
+const loadJson = async url => { const response = await fetch(url); if (!response.ok) throw Error(url); return response.json(); };
+async function toolState(id) {
+  const manifest = await loadJson(`/tools/core/${id}/manifest.json`);
+  const key = `nastroje:${id}`, persist = manifest.state?.persist && !manifest.state?.sensitive;
+  const state = { ...defaults(manifest), ...(persist ? coerce(manifest, storage.get(key) || {}) : {}), ...fromParams(manifest, new URLSearchParams(location.search)) };
+  // do zařízení se ukládá až po prvním zásahu uživatele, samotné otevření stránky nic neuloží
+  let touched = false;
+  const touch = () => { touched = true; };
+  root.addEventListener('input', touch, true);
+  root.addEventListener('click', touch, true);
+  const save = values => {
+    const clean = coerce(manifest, values);
+    if (persist && touched) storage.set(key, clean);
+    if (embedded) return;
+    const query = toParams(manifest, clean).toString();
+    history.replaceState(history.state, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+  };
+  if (!embedded) save(state);
+  return { manifest, state, save };
+}
+
+// Pod nástrojem s pamětí: co si zařízení pamatuje a jak to smazat (uživatel ovládá svá data, PRD kap. 6).
+function memoryNote(...keys) {
+  if (embedded) return;
+  const note = document.createElement('p');
+  note.className = 'hint';
+  note.innerHTML = `Zadání si pamatuje jen tento prohlížeč a nikam se neposílá. <a href="${location.pathname}" data-forget>Zapomenout</a>`;
+  note.querySelector('[data-forget]').addEventListener('click', () => { keys.forEach(key => { try { localStorage.removeItem(key); } catch {} }); });
+  root.append(note);
+}
+
+// Instalace jako aplikace: stránky s manifestem (přehled a nástroje s PWA) registrují service worker.
+if (!embedded && 'serviceWorker' in navigator && document.querySelector('link[rel="manifest"]')) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+
+// Měření bez cookies a identifikátoru (src/mereni.js): jen „nástroj se použil“ a „otevřeno jako aplikace“.
+// Co do nástroje zadáte, se nikam neposílá. GPC, Do Not Track a volba „Neměřit mě“ se respektují.
+const measuring = slug !== 'nastroje' && !(navigator.globalPrivacyControl || navigator.doNotTrack === '1' || /(?:^|;\s*)mereni=ne(?:;|$)/.test(document.cookie));
+const beacon = events => { if (!measuring) return; try { navigator.sendBeacon('/api/mereni', JSON.stringify({ p: location.pathname, e: events })); } catch {} };
+const context = embedded ? 'nahled' : matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'aplikace' : 'stranka';
+if (context === 'aplikace') beacon([{ t: 'app' }]);
+let used = false;
+const markUse = () => { if (used) return; used = true; beacon([{ t: 'use', k: context }]); };
+root.addEventListener('input', markUse, true);
+root.addEventListener('click', e => { if (e.target.closest('button, select, a, input')) markUse(); }, true);
 
 function showCatalog() {
   addEventListener('message', e => {
@@ -84,10 +146,16 @@ function ruleOfThree() {
   updateOnInput(update);
 }
 
-function vat() {
-  root.innerHTML=panel(`<div class="grid">${field('amount','Částka',1000)}${select('rate','Sazba DPH',[['21','21 %'],['12','12 %'],['0','0 %']])}</div><div class="tabs" style="margin-top:1.2rem"><button data-mode="add" class="active" aria-pressed="true">Přičíst DPH</button><button data-mode="remove" aria-pressed="false">Odečíst DPH</button></div>${result()}`)+'<p class="note">Sazby pro ČR. Ověřte, která sazba se vztahuje k vašemu zboží nebo službě. <a href="https://financnisprava.gov.cz/cs/dane/danovy-system-cr/popis-systemu">Zdroj: Finanční správa</a>.</p>';
-  let add=true; const update=()=>{let n=num('amount'),r=num('rate')/100,b=add?n:n/(1+r),t=add?n*(1+r):n;out(money(add?t:b),row('Základ',money(b))+row('DPH',money(t-b))+row('Celkem s DPH',money(t)));};
-  root.addEventListener('click',e=>{if(!e.target.dataset.mode)return;add=e.target.dataset.mode==='add';root.querySelectorAll('[data-mode]').forEach(b=>{const active=b===e.target;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});update();});updateOnInput(update);
+async function vat() {
+  const [{ state, save }, data] = await Promise.all([toolState('dph'), loadJson('/tools/data/cz-dph.json')]);
+  if (!data.rates.some(r => r.value === state.rate)) state.rate = data.rates[0].value;
+  const modes = [['add', 'Přičíst DPH'], ['remove', 'Odečíst DPH']];
+  const validFrom = new Intl.DateTimeFormat('cs-CZ', { dateStyle: 'long' }).format(new Date(`${data.validFrom}T12:00:00`));
+  root.innerHTML=panel(`<div class="grid">${field('amount','Částka',state.amount)}${select('rate','Sazba DPH',data.rates.map(r=>[r.value,r.label]))}</div><div class="tabs" style="margin-top:1.2rem">${modes.map(([m,t])=>`<button data-mode="${m}" class="${state.mode===m?'active':''}" aria-pressed="${state.mode===m}">${t}</button>`).join('')}</div>${result()}`)+`<p class="note">Sazby pro ČR platné od ${validFrom}. Ověřte, která sazba se vztahuje k vašemu zboží nebo službě. <a href="${escapeHtml(data.source)}">Zdroj: Finanční správa</a>.</p>`;
+  document.querySelector('#rate').value=String(state.rate);
+  const update=()=>{state.amount=num('amount');state.rate=num('rate');const {base,vat,total}=vatCalculate(state);out(money(state.mode==='add'?total:base),row('Základ',money(base))+row('DPH',money(vat))+row('Celkem s DPH',money(total)));save(state);};
+  root.addEventListener('click',e=>{if(!e.target.dataset.mode)return;state.mode=e.target.dataset.mode;root.querySelectorAll('[data-mode]').forEach(b=>{const active=b===e.target;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});update();});updateOnInput(update);
+  memoryNote('nastroje:dph');
 }
 
 function tip() {
@@ -113,8 +181,24 @@ function unitConverter() {
 
 async function currencies() {
   const names={CZK:'Česká koruna',EUR:'Euro',USD:'Americký dolar',GBP:'Britská libra',PLN:'Polský zlotý',CHF:'Švýcarský frank',HUF:'Maďarský forint',JPY:'Japonský jen',SEK:'Švédská koruna',NOK:'Norská koruna',DKK:'Dánská koruna'};
-  root.innerHTML=panel(`<div class="grid three">${field('amount','Částka',1000)}<label class="field"><span>Z měny</span><select id="from"></select></label><label class="field"><span>Na měnu</span><select id="to"></select></label></div>${result()}<p id="rate-note" class="hint">Načítám kurzy ECB…</p>`);
-  try {let response=await fetch('/api/kurzy');if(!response.ok)throw Error();let {date,rates}=await response.json();let options=Object.entries(names).filter(([code])=>rates[code]).map(([code,name])=>`<option value="${code}">${code} · ${name}</option>`).join('');document.querySelector('#from').innerHTML=options;document.querySelector('#to').innerHTML=options;document.querySelector('#to').value='EUR';document.querySelector('#rate-note').innerHTML=`Referenční kurz ECB k ${escapeHtml(date)}. Pro skutečnou směnu se může lišit. <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Zdroj kurzů</a>.`;const update=()=>{let from=val('from'),to=val('to');out(`${nf.format(num('amount')/rates[from]*rates[to])} ${to}`);};updateOnInput(update);}catch{document.querySelector('#rate-note').textContent='Kurzy se nepodařilo načíst. Zkuste to později.';out('Nedostupné');}
+  const { state, save } = await toolState('prevody-men');
+  root.innerHTML=panel(`<div class="grid three">${field('amount','Částka',state.amount)}<label class="field"><span>Z měny</span><select id="from"></select></label><label class="field"><span>Na měnu</span><select id="to"></select></label></div>${result()}<p id="rate-note" class="hint">Načítám kurzy ECB…</p>`);
+  // Kurzy ze sítě; bez připojení poslední uložené i s datem (referenční data s viditelnou platností).
+  let data=null,offline=false;
+  try {const response=await fetch('/api/kurzy');if(!response.ok)throw Error();data=await response.json();storage.set(RATES_KEY,data);}
+  catch {data=storage.get(RATES_KEY);offline=true;}
+  if (!data?.rates) {document.querySelector('#rate-note').textContent='Kurzy se nepodařilo načíst. Zkuste to později.';out('Nedostupné');return;}
+  const {date,rates}=data;
+  const options=Object.entries(names).filter(([code])=>rates[code]).map(([code,name])=>`<option value="${code}">${code} · ${name}</option>`).join('');
+  document.querySelector('#from').innerHTML=options;document.querySelector('#to').innerHTML=options;
+  document.querySelector('#from').value=rates[state.from]&&names[state.from]?state.from:'CZK';
+  document.querySelector('#to').value=rates[state.to]&&names[state.to]?state.to:'EUR';
+  const when=escapeHtml(new Intl.DateTimeFormat('cs-CZ',{dateStyle:'long'}).format(new Date(`${date}T12:00:00`)));
+  const age=isStale({date,today:today()})?` Kurzy jsou starší než ${MAX_AGE_DAYS} dní.`:'';
+  document.querySelector('#rate-note').innerHTML=`${offline?'Bez připojení: uložený referenční':'Referenční'} kurz ECB k ${when}.${age} Pro skutečnou směnu se může lišit. <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Zdroj kurzů</a>.`;
+  const update=()=>{state.amount=num('amount');state.from=val('from');state.to=val('to');const result=convert({...state,rates});out(result?`${nf.format(result.value)} ${state.to}`:'Nedostupné');save(state);};
+  updateOnInput(update);
+  memoryNote('nastroje:prevody-men', RATES_KEY);
 }
 
 function timeZones() {
@@ -183,9 +267,30 @@ function stopwatch() {
   let elapsed=0,started=0,running=false;const format=ms=>{let c=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000);return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(c).padStart(2,'0')}`;};const draw=()=>document.querySelector('#watch').textContent=format(elapsed+(running?performance.now()-started:0));document.querySelector('#toggle').onclick=()=>{if(running){elapsed+=performance.now()-started;running=false;}else{started=performance.now();running=true;}document.querySelector('#toggle').textContent=running?'Pozastavit':'Spustit';draw();};document.querySelector('#lap').onclick=()=>{if(running){let li=document.createElement('li');li.textContent=format(elapsed+performance.now()-started);document.querySelector('#laps').prepend(li);}};document.querySelector('#reset').onclick=()=>{running=false;elapsed=0;document.querySelector('#toggle').textContent='Spustit';document.querySelector('#laps').replaceChildren();draw();};setInterval(draw,50);
 }
 
-function timer() {
-  root.innerHTML=panel(`<div class="grid">${field('minutes','Minuty',5,'number','min="0" max="999" step="1"')}${field('seconds','Sekundy',0,'number','min="0" max="59" step="1"')}</div><div class="display" id="watch" role="timer">05:00</div><div class="actions"><button class="button" id="toggle">Spustit</button><button class="button secondary" id="reset">Vynulovat</button></div><p class="hint">Po uplynutí času zazní krátké upozornění.</p>`);
-  let remaining=300000,ends=0,running=false;const configured=()=>Math.max(0,num('minutes')*60+num('seconds'))*1000;const draw=()=>{let ms=running?Math.max(0,ends-Date.now()):remaining,s=Math.ceil(ms/1000);document.querySelector('#watch').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(running&&ms===0){running=false;remaining=0;document.querySelector('#toggle').textContent='Spustit';try{let c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.1;o.start();o.stop(c.currentTime+.25);}catch{}}};root.addEventListener('input',()=>{if(!running){remaining=configured();draw();}});document.querySelector('#toggle').onclick=()=>{if(running){remaining=Math.max(0,ends-Date.now());running=false;}else{if(!remaining)remaining=configured();ends=Date.now()+remaining;running=true;}document.querySelector('#toggle').textContent=running?'Pozastavit':'Spustit';draw();};document.querySelector('#reset').onclick=()=>{running=false;remaining=configured();document.querySelector('#toggle').textContent='Spustit';draw();};setInterval(draw,200);draw();
+async function timer() {
+  const { state: inputs, save } = await toolState('casovac');
+  root.innerHTML=panel(`<div class="grid">${field('minutes','Minuty',inputs.minutes,'number','min="0" max="999" step="1"')}${field('seconds','Sekundy',inputs.seconds,'number','min="0" max="59" step="1"')}</div><div class="display" id="watch" role="timer">05:00</div><div class="actions"><button class="button" id="toggle">Spustit</button><button class="button secondary" id="reset">Vynulovat</button></div><p id="timer-status" class="status" role="status"></p><p class="hint">Po uplynutí času zazní krátké upozornění. Běžící časovač vydrží zavření i obnovení stránky.</p>`);
+  // Stav časovače (i běžícího: jen okamžik konce) se ukládá, takže přežije obnovení a zavření stránky.
+  const configured=()=>timerCore.durationFrom({minutes:num('minutes'),seconds:num('seconds')});
+  const saved=storage.get(TIMER_KEY);
+  // uložený běh platí, když časovač běží nebo má stejnou délku (jinou délku přinesl odkaz nebo nové zadání)
+  let run=saved&&Number.isFinite(saved.durationMs)&&'endsAt' in saved&&(timerCore.isRunning(saved)||saved.durationMs===configured())?saved:timerCore.create(configured());
+  const status=document.querySelector('#timer-status');
+  const beep=()=>{try{let c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.1;o.start();o.stop(c.currentTime+.25);}catch{}};
+  const set=next=>{if(next!==run){run=next;storage.set(TIMER_KEY,run);}};
+  const draw=()=>{
+    const now=Date.now(),wasRunning=timerCore.isRunning(run);
+    set(timerCore.reduce(run,{type:'tick',now}));
+    if(wasRunning&&!timerCore.isRunning(run)){status.textContent='Čas vypršel.';beep();}
+    document.querySelector('#watch').textContent=timerCore.display(timerCore.remaining(run,now));
+    document.querySelector('#toggle').textContent=timerCore.isRunning(run)?'Pozastavit':'Spustit';
+  };
+  root.addEventListener('input',()=>{inputs.minutes=num('minutes');inputs.seconds=num('seconds');save(inputs);set(timerCore.reduce(run,{type:'set',durationMs:configured()}));draw();});
+  document.querySelector('#toggle').onclick=()=>{status.textContent='';set(timerCore.reduce(run,{type:'toggle',now:Date.now()}));draw();};
+  document.querySelector('#reset').onclick=()=>{status.textContent='';set(timerCore.create(configured()));draw();};
+  if(!timerCore.isRunning(run)&&run.remainingMs===0&&saved)status.textContent='Čas vypršel.';
+  setInterval(draw,200);draw();
+  memoryNote('nastroje:casovac', TIMER_KEY);
 }
 
 function wordCounter() {

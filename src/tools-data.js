@@ -54,3 +54,7 @@ export const TOOL_CATALOG = [
   ["Vývoj a zařízení", ["prevod-formatu", "prohlizec", "bluetooth"]],
   ["Zábava", ["klakson"]],
 ];
+
+// Prototyp etapy 1 (PRD Indigo Tools 0.3): nástroje s oddělenou logikou (public/tools/core/<slug>/),
+// uloženým stavem, deep linkem a instalací jako aplikace (PWA). Přehled je instalovatelný vždy.
+export const PWA_TOOLS = ["dph", "casovac", "prevody-men"];

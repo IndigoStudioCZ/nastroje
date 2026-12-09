@@ -1,0 +1,135 @@
+{
+  "tool": "dph",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "přičíst 21 %",
+      "fn": "calculate",
+      "args": [
+        {
+          "amount": 1000,
+          "rate": 21,
+          "mode": "add"
+        }
+      ],
+      "expect": {
+        "base": 1000,
+        "vat": 210,
+        "total": 1210
+      }
+    },
+    {
+      "name": "odečíst 21 %",
+      "fn": "calculate",
+      "args": [
+        {
+          "amount": 1210,
+          "rate": 21,
+          "mode": "remove"
+        }
+      ],
+      "expect": {
+        "base": 1000,
+        "vat": 210,
+        "total": 1210
+      }
+    },
+    {
+      "name": "přičíst 12 %",
+      "fn": "calculate",
+      "args": [
+        {
+          "amount": 1000,
+          "rate": 12,
+          "mode": "add"
+        }
+      ],
+      "expect": {
+        "base": 1000,
+        "vat": 120,
+        "total": 1120
+      }
+    },
+    {
+      "name": "odečíst 12 % z celé částky",
+      "fn": "calculate",
+      "args": [
+        {
+          "amount": 1000,
+          "rate": 12,
+          "mode": "remove"
+        }
+      ],
+      "expect": {
+        "base": 892.8571428571428,
+        "vat": 107.14285714285722,
+        "total": 1000
+      }
+    },
+    {
+      "name": "odečíst 21 % z ceny s haléři",
+      "fn": "calculate",
+      "args": [
+        {
+          "amount": 99.99,
+          "rate": 21,
+          "mode": "remove"
+        }
+      ],
+      "expect": {
+        "base": 82.63636363636364,
+        "vat": 17.353636363636355,
+        "total": 99.99
+      }
+    },
+    {
+      "name": "sazba 0 %",
+      "fn": "calculate",
+      "args": [
+        {
+          "amount": 500,
+          "rate": 0,
+          "mode": "add"
+        }
+      ],
+      "expect": {
+        "base": 500,
+        "vat": 0,
+        "total": 500
+      }
+    },
+    {
+      "name": "nula",
+      "fn": "calculate",
+      "args": [
+        {
+          "amount": 0,
+          "rate": 21,
+          "mode": "remove"
+        }
+      ],
+      "expect": {
+        "base": 0,
+        "vat": 0,
+        "total": 0
+      }
+    },
+    {
+      "name": "záporná částka (dobropis)",
+      "fn": "calculate",
+      "args": [
+        {
+          "amount": -1000,
+          "rate": 21,
+          "mode": "add"
+        }
+      ],
+      "expect": {
+        "base": -1000,
+        "vat": -210,
+        "total": -1210
+      }
+    }
+  ]
+}

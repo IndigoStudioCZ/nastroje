@@ -1,0 +1,185 @@
+{
+  "tool": "prevody-men",
+  "note": "Kurzy jako u ECB: kolik jednotek měny za 1 EUR. null = kurz chybí.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "CZK na EUR",
+      "fn": "convert",
+      "args": [
+        {
+          "amount": 1000,
+          "from": "CZK",
+          "to": "EUR",
+          "rates": {
+            "EUR": 1,
+            "CZK": 25,
+            "USD": 1.08,
+            "JPY": 162.5
+          }
+        }
+      ],
+      "expect": {
+        "value": 40,
+        "rate": 0.04
+      }
+    },
+    {
+      "name": "EUR na CZK",
+      "fn": "convert",
+      "args": [
+        {
+          "amount": 40,
+          "from": "EUR",
+          "to": "CZK",
+          "rates": {
+            "EUR": 1,
+            "CZK": 25,
+            "USD": 1.08,
+            "JPY": 162.5
+          }
+        }
+      ],
+      "expect": {
+        "value": 1000,
+        "rate": 25
+      }
+    },
+    {
+      "name": "CZK na USD přes euro",
+      "fn": "convert",
+      "args": [
+        {
+          "amount": 1000,
+          "from": "CZK",
+          "to": "USD",
+          "rates": {
+            "EUR": 1,
+            "CZK": 25,
+            "USD": 1.08,
+            "JPY": 162.5
+          }
+        }
+      ],
+      "expect": {
+        "value": 43.2,
+        "rate": 0.0432
+      }
+    },
+    {
+      "name": "stejná měna",
+      "fn": "convert",
+      "args": [
+        {
+          "amount": 123.45,
+          "from": "USD",
+          "to": "USD",
+          "rates": {
+            "EUR": 1,
+            "CZK": 25,
+            "USD": 1.08,
+            "JPY": 162.5
+          }
+        }
+      ],
+      "expect": {
+        "value": 123.45,
+        "rate": 1
+      }
+    },
+    {
+      "name": "JPY na CZK",
+      "fn": "convert",
+      "args": [
+        {
+          "amount": 10000,
+          "from": "JPY",
+          "to": "CZK",
+          "rates": {
+            "EUR": 1,
+            "CZK": 25,
+            "USD": 1.08,
+            "JPY": 162.5
+          }
+        }
+      ],
+      "expect": {
+        "value": 1538.4615384615386,
+        "rate": 0.15384615384615385
+      }
+    },
+    {
+      "name": "neznámá měna",
+      "fn": "convert",
+      "args": [
+        {
+          "amount": 1,
+          "from": "XYZ",
+          "to": "EUR",
+          "rates": {
+            "EUR": 1,
+            "CZK": 25,
+            "USD": 1.08,
+            "JPY": 162.5
+          }
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "stáří: stejný den",
+      "fn": "ratesAge",
+      "args": [
+        {
+          "date": "2026-12-09",
+          "today": "2026-12-09"
+        }
+      ],
+      "expect": 0
+    },
+    {
+      "name": "stáří přes přechod na zimní čas",
+      "fn": "ratesAge",
+      "args": [
+        {
+          "date": "2026-10-23",
+          "today": "2026-10-26"
+        }
+      ],
+      "expect": 3
+    },
+    {
+      "name": "stáří přes přelom roku",
+      "fn": "ratesAge",
+      "args": [
+        {
+          "date": "2026-12-31",
+          "today": "2027-01-02"
+        }
+      ],
+      "expect": 2
+    },
+    {
+      "name": "Velikonoce 2027: čtvrtek → úterý není zastaralé",
+      "fn": "isStale",
+      "args": [
+        {
+          "date": "2027-03-25",
+          "today": "2027-03-30"
+        }
+      ],
+      "expect": false
+    },
+    {
+      "name": "šest dní je zastaralé",
+      "fn": "isStale",
+      "args": [
+        {
+          "date": "2026-12-01",
+          "today": "2026-12-07"
+        }
+      ],
+      "expect": true
+    }
+  ]
+}

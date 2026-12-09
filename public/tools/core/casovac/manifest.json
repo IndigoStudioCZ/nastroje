@@ -1,0 +1,34 @@
+{
+  "slug": "casovac",
+  "version": 1,
+  "title": "Časovač",
+  "description": "Časovač, který upozorní po uplynutí času.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "minutes": { "type": "integer", "title": "Minuty", "default": 5, "minimum": 0, "maximum": 999, "x-param": "minuty" },
+      "seconds": { "type": "integer", "title": "Sekundy", "default": 0, "minimum": 0, "maximum": 59, "x-param": "sekundy" }
+    },
+    "required": ["minutes", "seconds"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "remainingMs": { "type": "integer", "title": "Zbývá (ms)" },
+      "display": { "type": "string", "title": "Zbývá (mm:ss)" },
+      "endsAt": { "type": ["integer", "null"], "title": "Konec (ms od 1970), null když neběží" }
+    }
+  },
+  "actions": [
+    { "id": "start", "function": "reduce", "title": "Spustit časovač" },
+    { "id": "pause", "function": "reduce", "title": "Pozastavit časovač" },
+    { "id": "toggle", "function": "reduce", "title": "Spustit nebo pozastavit" },
+    { "id": "reset", "function": "reduce", "title": "Vynulovat časovač" }
+  ],
+  "state": { "persist": true, "sensitive": false, "runtime": "TimerState: { durationMs, remainingMs, endsAt }" },
+  "offline": "full",
+  "background": "Běžící časovač je okamžik konce (endsAt): odpočet a upozornění zvládne systém i bez běžící aplikace.",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "full"
+}

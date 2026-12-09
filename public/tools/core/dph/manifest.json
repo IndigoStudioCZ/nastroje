@@ -1,0 +1,31 @@
+{
+  "slug": "dph",
+  "version": 1,
+  "title": "DPH",
+  "description": "Přičtěte nebo odečtěte českou DPH.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "amount": { "type": "number", "title": "Částka", "default": 1000, "x-param": "castka" },
+      "rate": { "type": "number", "title": "Sazba DPH (%)", "default": 21, "minimum": 0, "maximum": 100, "x-param": "sazba", "x-reference": "cz-dph" },
+      "mode": { "type": "string", "title": "Režim", "enum": ["add", "remove"], "default": "add", "x-param": "rezim", "x-labels": { "add": "Přičíst DPH", "remove": "Odečíst DPH" } }
+    },
+    "required": ["amount", "rate", "mode"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "base": { "type": "number", "title": "Základ" },
+      "vat": { "type": "number", "title": "DPH" },
+      "total": { "type": "number", "title": "Celkem s DPH" }
+    }
+  },
+  "actions": [
+    { "id": "calculate", "function": "calculate", "title": "Spočítat DPH", "input": "inputs", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": ["cz-dph"],
+  "permissions": [],
+  "widget": "presets"
+}
