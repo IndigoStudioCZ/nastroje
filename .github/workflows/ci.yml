@@ -42,12 +42,14 @@ jobs:
 
   # Nativní logika pro aplikace Apple musí projít stejnými testovacími příklady jako web.
   # Nasazení webu na ní nečeká: Swift balíček zatím nikam nejde.
-  # jen u pull requestů: macOS runner bývá vytížený a po pushi do main by čekal zbytečně,
-  # stejný kód už prošel v pull requestu (main se mění jen přes PR)
+  # Jen u pull requestů: main se mění jen přes PR, kde stejný kód už prošel.
+  # Na Linuxu v oficiálním kontejneru Swiftu: logika používá jen Foundation a macOS runnery GitHubu
+  # bývají bez volné kapacity (úloha čekala 15 minut a GitHub ji zrušil).
   swift:
     name: Nativní logika (Swift)
     if: github.event_name == 'pull_request'
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    container: swift:6.0
     steps:
       - uses: actions/checkout@v7
 
