@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { unstable_startWorker } from "wrangler";
 import { APP_SHORTCUTS, TOOL_FILES, TOOLS, TOOL_CATALOG } from "../src/tools-data.js";
 import { tokensFromCss } from "./tokens.mjs";
+import { buildRegistry } from "./registry.mjs";
 
 const DIRECTORY = "ceska-republika";
 const DOMAIN = "indigostudio.cz";
@@ -55,6 +56,14 @@ for (const [slug, t] of Object.entries(tokens.tools)) {
     const value = ratio(t[fg], t[bg]);
     if (value < min) fail(`design ${slug}: ${fg} na ${bg} má kontrast ${value.toFixed(2)} : 1, potřeba ${min} : 1`);
   }
+}
+
+// ----- 2a'. Registr nástrojů a akcí: odpovídá zdrojům a každá akce je exportovaná funkce logiky -----
+const registry = JSON.parse(readFileSync(new URL("../public/tools/registry.json", import.meta.url), "utf8"));
+if (JSON.stringify(registry) !== JSON.stringify(buildRegistry())) fail("public/tools/registry.json neodpovídá manifestům a src/tools-data.js (node scripts/registry.mjs)");
+for (const action of registry.actions) {
+  const module = await import(new URL(`../public${action.module}`, import.meta.url));
+  if (typeof module[action.function] !== "function") fail(`akce ${action.id}: ${action.module} neexportuje funkci ${action.function}`);
 }
 
 // ----- 2b. Každý nástroj má rozhraní a service worker zná všechny jeho soubory -----
