@@ -1,0 +1,14 @@
+{
+  "cs": {
+    "previous": "Předchozí měsíc",
+    "next": "Následující měsíc"
+  },
+  "en": {
+    "previous": "Previous month",
+    "next": "Next month"
+  },
+  "vi": {
+    "previous": "Tháng trước",
+    "next": "Tháng sau"
+  }
+}

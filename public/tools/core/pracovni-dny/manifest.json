@@ -1,0 +1,32 @@
+{
+  "slug": "pracovni-dny",
+  "version": 1,
+  "title": "Pracovní dny",
+  "description": "Počet pracovních dnů mezi dvěma daty.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "start": { "type": "string", "format": "date", "title": "Od", "pattern": "^(today|\\d{4}-\\d{2}-\\d{2})$", "default": "today", "x-param": "od", "x-default": "today = dnešek podle data v zařízení (doplní volající, logika dostává jen YYYY-MM-DD); den rovný dnešku se ukládá zase jako today." },
+      "end": { "type": "string", "format": "date", "title": "Do", "pattern": "^(today|\\d{4}-\\d{2}-\\d{2})$", "default": "today", "x-param": "do", "x-default": "today = dnešek podle data v zařízení (doplní volající, logika dostává jen YYYY-MM-DD); den rovný dnešku se ukládá zase jako today." },
+      "holidays": { "type": "integer", "title": "Odečíst české státní svátky (1 = ano, 0 = ne)", "enum": [0, 1], "default": 1, "x-param": "svatky", "x-reference": "cz-svatky" }
+    },
+    "required": ["start", "end", "holidays"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "count": { "type": "integer", "title": "Počet pracovních dnů (oba zadané dny včetně)" },
+      "error": { "type": "string", "enum": ["order", "range"], "title": "Chyba vstupu", "x-labels": { "order": "Vyberte platné pořadí dat.", "range": "Rozsah je příliš dlouhý." } }
+    }
+  },
+  "actions": [
+    { "id": "count", "function": "workingDays", "title": "Spočítat pracovní dny", "input": "inputs + cz-svatky", "output": "outputs" },
+    { "id": "holidays", "function": "holidays", "title": "Svátky v roce", "input": "year + cz-svatky" },
+    { "id": "easter", "function": "easter", "title": "Velikonoční neděle", "input": "year" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": ["cz-svatky"],
+  "permissions": [],
+  "widget": "full"
+}

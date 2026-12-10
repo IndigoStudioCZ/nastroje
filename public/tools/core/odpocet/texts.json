@@ -1,0 +1,20 @@
+{
+  "cs": {
+    "date": "Datum",
+    "time": "Čas",
+    "pick": "Vyberte datum a čas.",
+    "display": "{days} d {time}"
+  },
+  "en": {
+    "date": "Date",
+    "time": "Time",
+    "pick": "Select a date and time.",
+    "display": "{days} d {time}"
+  },
+  "vi": {
+    "date": "Ngày",
+    "time": "Giờ",
+    "pick": "Quý khách vui lòng chọn ngày và giờ.",
+    "display": "{days} ngày {time}"
+  }
+}

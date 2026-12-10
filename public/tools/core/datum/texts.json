@@ -1,0 +1,50 @@
+{
+  "cs": {
+    "start": "První datum",
+    "end": "Druhé datum",
+    "shift": "Posun prvního data (dny)",
+    "pick": "Vyberte obě data.",
+    "days_one": "{n} den",
+    "days_few": "{n} dny",
+    "days_many": "{n} dne",
+    "days_other": "{n} dní",
+    "difference": "Rozdíl",
+    "before": "Druhé datum je dříve",
+    "same": "Stejný den",
+    "after": "Druhé datum je později",
+    "shifted": "Posunuté datum",
+    "outOfRange": "Mimo rozsah"
+  },
+  "en": {
+    "start": "First date",
+    "end": "Second date",
+    "shift": "Shift the first date (days)",
+    "pick": "Select both dates.",
+    "days_one": "{n} day",
+    "days_few": "{n} days",
+    "days_many": "{n} days",
+    "days_other": "{n} days",
+    "difference": "Difference",
+    "before": "The second date is earlier",
+    "same": "Same day",
+    "after": "The second date is later",
+    "shifted": "Shifted date",
+    "outOfRange": "Out of range"
+  },
+  "vi": {
+    "start": "Ngày thứ nhất",
+    "end": "Ngày thứ hai",
+    "shift": "Dời ngày thứ nhất (số ngày)",
+    "pick": "Quý khách vui lòng chọn cả hai ngày.",
+    "days_one": "{n} ngày",
+    "days_few": "{n} ngày",
+    "days_many": "{n} ngày",
+    "days_other": "{n} ngày",
+    "difference": "Chênh lệch",
+    "before": "Ngày thứ hai sớm hơn",
+    "same": "Cùng một ngày",
+    "after": "Ngày thứ hai muộn hơn",
+    "shifted": "Ngày sau khi dời",
+    "outOfRange": "Ngoài phạm vi"
+  }
+}

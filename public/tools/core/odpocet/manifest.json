@@ -1,0 +1,36 @@
+{
+  "slug": "odpocet",
+  "version": 1,
+  "title": "Odpočet",
+  "description": "Odpočet do vybraného dne a času.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "date": { "type": "string", "format": "date", "title": "Datum", "pattern": "^(tomorrow|\\d{4}-\\d{2}-\\d{2})$", "default": "tomorrow", "x-param": "datum", "x-default": "tomorrow = zítřek podle data v zařízení (doplní volající); den rovný zítřku se ukládá zase jako tomorrow." },
+      "time": { "type": "string", "title": "Čas", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "default": "12:00", "x-param": "cas" }
+    },
+    "required": ["date", "time"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "targetAt": { "type": ["integer", "null"], "title": "Cíl (ms od 1970) v časovém pásmu zařízení" },
+      "totalSeconds": { "type": "integer", "title": "Zbývá celkem (s)" },
+      "days": { "type": "integer", "title": "Dny" },
+      "hours": { "type": "integer", "title": "Hodiny" },
+      "minutes": { "type": "integer", "title": "Minuty" },
+      "seconds": { "type": "integer", "title": "Sekundy" },
+      "done": { "type": "boolean", "title": "Cíl už nastal" }
+    }
+  },
+  "actions": [
+    { "id": "target", "function": "targetInstant", "title": "Okamžik cíle z data, času a pásma", "input": "date, time, timeZone" },
+    { "id": "countdown", "function": "countdown", "title": "Zbývající čas", "input": "targetAt, now" }
+  ],
+  "state": { "persist": true, "sensitive": false, "note": "Ukládá se cílové datum a čas." },
+  "offline": "full",
+  "background": "Běžící odpočet je okamžik cíle (targetAt): odpočítávat ho zvládne systém i bez běžící aplikace.",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "full"
+}

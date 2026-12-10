@@ -1,0 +1,33 @@
+{
+  "slug": "datum",
+  "version": 1,
+  "title": "Datum",
+  "description": "Rozdíl mezi daty a posun o dny.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "start": { "type": "string", "format": "date", "title": "První datum", "pattern": "^(today|\\d{4}-\\d{2}-\\d{2})$", "default": "today", "x-param": "od", "x-default": "today = dnešek podle data v zařízení (doplní volající, logika dostává jen YYYY-MM-DD); den rovný dnešku se ukládá zase jako today." },
+      "end": { "type": "string", "format": "date", "title": "Druhé datum", "pattern": "^(today|\\d{4}-\\d{2}-\\d{2})$", "default": "today", "x-param": "do", "x-default": "today = dnešek podle data v zařízení (doplní volající, logika dostává jen YYYY-MM-DD); den rovný dnešku se ukládá zase jako today." },
+      "shift": { "type": "number", "title": "Posun prvního data (dny)", "default": 30, "x-param": "posun" }
+    },
+    "required": ["start", "end", "shift"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "days": { "type": "integer", "title": "Rozdíl ve dnech (záporný, když je druhé datum dříve)" },
+      "relation": { "type": "string", "enum": ["before", "same", "after"], "title": "Druhé datum vůči prvnímu", "x-labels": { "before": "Druhé datum je dříve", "same": "Stejný den", "after": "Druhé datum je později" } },
+      "shifted": { "type": ["string", "null"], "format": "date", "title": "Posunuté datum" }
+    }
+  },
+  "actions": [
+    { "id": "calculate", "function": "calculate", "title": "Spočítat rozdíl a posun", "input": "inputs", "output": "outputs" },
+    { "id": "diff", "function": "diffDays", "title": "Rozdíl dvou dat ve dnech", "input": "start, end" },
+    { "id": "add", "function": "addDays", "title": "Posunout datum o dny", "input": "date, days" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "full"
+}

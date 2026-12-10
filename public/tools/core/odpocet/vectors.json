@@ -1,0 +1,217 @@
+{
+  "tool": "odpocet",
+  "note": "Odpočet: now a výsledky v ms od 1970; časové pásmo IANA dodá volající. Mezera při přechodu na letní čas = posun o hodinu dopředu, dvojí čas při přechodu na zimní = první výskyt (jako Date v prohlížeči).",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "name": "Štědrý večer v Praze (zimní čas)",
+      "fn": "targetInstant",
+      "args": [
+        "2026-12-24",
+        "18:00",
+        "Europe/Prague"
+      ],
+      "expect": 1798131600000
+    },
+    {
+      "name": "poledne v létě v Praze (letní čas)",
+      "fn": "targetInstant",
+      "args": [
+        "2026-07-01",
+        "12:00",
+        "Europe/Prague"
+      ],
+      "expect": 1782900000000
+    },
+    {
+      "name": "neexistující 02:30 při přechodu na letní čas = 03:30",
+      "fn": "targetInstant",
+      "args": [
+        "2026-03-29",
+        "02:30",
+        "Europe/Prague"
+      ],
+      "expect": 1774747800000
+    },
+    {
+      "name": "dvakrát nastávající 02:30 při přechodu na zimní čas = první výskyt",
+      "fn": "targetInstant",
+      "args": [
+        "2026-10-25",
+        "02:30",
+        "Europe/Prague"
+      ],
+      "expect": 1792888200000
+    },
+    {
+      "name": "29. únor v UTC",
+      "fn": "targetInstant",
+      "args": [
+        "2024-02-29",
+        "00:00",
+        "UTC"
+      ],
+      "expect": 1709164800000
+    },
+    {
+      "name": "New York",
+      "fn": "targetInstant",
+      "args": [
+        "2026-12-31",
+        "23:59",
+        "America/New_York"
+      ],
+      "expect": 1798779540000
+    },
+    {
+      "name": "neexistující den",
+      "fn": "targetInstant",
+      "args": [
+        "2025-02-29",
+        "12:00",
+        "Europe/Prague"
+      ],
+      "expect": null
+    },
+    {
+      "name": "neplatný čas",
+      "fn": "targetInstant",
+      "args": [
+        "2026-12-24",
+        "24:00",
+        "Europe/Prague"
+      ],
+      "expect": null
+    },
+    {
+      "name": "chybějící datum",
+      "fn": "targetInstant",
+      "args": [
+        "",
+        "12:00",
+        "Europe/Prague"
+      ],
+      "expect": null
+    },
+    {
+      "name": "den při přechodu na letní čas má 23 hodin",
+      "fn": "countdown",
+      "args": [
+        1774778400000,
+        1774695600000
+      ],
+      "expect": {
+        "totalSeconds": 82800,
+        "days": 0,
+        "hours": 23,
+        "minutes": 0,
+        "seconds": 0,
+        "done": false
+      }
+    },
+    {
+      "name": "den při přechodu na zimní čas má 25 hodin",
+      "fn": "countdown",
+      "args": [
+        1792926000000,
+        1792836000000
+      ],
+      "expect": {
+        "totalSeconds": 90000,
+        "days": 1,
+        "hours": 1,
+        "minutes": 0,
+        "seconds": 0,
+        "done": false
+      }
+    },
+    {
+      "name": "do Štědrého večera",
+      "fn": "countdown",
+      "args": [
+        1798131600000,
+        1796890530500
+      ],
+      "expect": {
+        "totalSeconds": 1241069,
+        "days": 14,
+        "hours": 8,
+        "minutes": 44,
+        "seconds": 29,
+        "done": false
+      }
+    },
+    {
+      "name": "sekundy dolů",
+      "fn": "countdown",
+      "args": [
+        10999,
+        9000
+      ],
+      "expect": {
+        "totalSeconds": 1,
+        "days": 0,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 1,
+        "done": false
+      }
+    },
+    {
+      "name": "cíl v minulosti = nula",
+      "fn": "countdown",
+      "args": [
+        1000,
+        5000
+      ],
+      "expect": {
+        "totalSeconds": 0,
+        "days": 0,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0,
+        "done": true
+      }
+    },
+    {
+      "name": "přesně v cíli",
+      "fn": "countdown",
+      "args": [
+        5000,
+        5000
+      ],
+      "expect": {
+        "totalSeconds": 0,
+        "days": 0,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0,
+        "done": true
+      }
+    },
+    {
+      "name": "hodiny pod jeden den",
+      "fn": "clock",
+      "args": [
+        90061
+      ],
+      "expect": "01:01:01"
+    },
+    {
+      "name": "hodiny nula",
+      "fn": "clock",
+      "args": [
+        0
+      ],
+      "expect": "00:00:00"
+    },
+    {
+      "name": "hodiny těsně před dnem",
+      "fn": "clock",
+      "args": [
+        86399
+      ],
+      "expect": "23:59:59"
+    }
+  ]
+}

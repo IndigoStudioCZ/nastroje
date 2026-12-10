@@ -1,0 +1,38 @@
+{
+  "cs": {
+    "start": "Od",
+    "end": "Do",
+    "holidays": "Odečíst české státní svátky",
+    "order": "Vyberte platné pořadí dat.",
+    "range": "Rozsah je příliš dlouhý.",
+    "count_one": "{n} pracovní den",
+    "count_few": "{n} pracovní dny",
+    "count_many": "{n} pracovního dne",
+    "count_other": "{n} pracovních dnů",
+    "note": "Počítá oba zadané dny. České státní svátky zahrnují Velký pátek a Velikonoční pondělí."
+  },
+  "en": {
+    "start": "From",
+    "end": "To",
+    "holidays": "Subtract Czech public holidays",
+    "order": "Select the dates in a valid order.",
+    "range": "The range is too long.",
+    "count_one": "{n} working day",
+    "count_few": "{n} working days",
+    "count_many": "{n} working days",
+    "count_other": "{n} working days",
+    "note": "Counts both selected days. Holidays are Czech public holidays, including Good Friday and Easter Monday."
+  },
+  "vi": {
+    "start": "Từ ngày",
+    "end": "Đến ngày",
+    "holidays": "Trừ các ngày lễ chính thức của Séc",
+    "order": "Quý khách vui lòng chọn ngày theo thứ tự hợp lệ.",
+    "range": "Khoảng thời gian quá dài.",
+    "count_one": "{n} ngày làm việc",
+    "count_few": "{n} ngày làm việc",
+    "count_many": "{n} ngày làm việc",
+    "count_other": "{n} ngày làm việc",
+    "note": "Tính cả hai ngày đã chọn. Ngày lễ là các ngày lễ chính thức của Cộng hòa Séc, bao gồm Thứ Sáu Tuần Thánh và Thứ Hai Phục Sinh."
+  }
+}

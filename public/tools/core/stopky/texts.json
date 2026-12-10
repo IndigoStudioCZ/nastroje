@@ -1,0 +1,23 @@
+{
+  "cs": {
+    "start": "Spustit",
+    "pause": "Pozastavit",
+    "lap": "Mezičas",
+    "reset": "Vynulovat",
+    "laps": "Mezičasy"
+  },
+  "en": {
+    "start": "Start",
+    "pause": "Pause",
+    "lap": "Lap",
+    "reset": "Reset",
+    "laps": "Laps"
+  },
+  "vi": {
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "lap": "Ghi vòng",
+    "reset": "Đặt lại",
+    "laps": "Các vòng"
+  }
+}

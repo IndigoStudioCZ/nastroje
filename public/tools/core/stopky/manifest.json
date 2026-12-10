@@ -1,0 +1,32 @@
+{
+  "slug": "stopky",
+  "version": 1,
+  "title": "Stopky",
+  "description": "Jednoduché stopky s mezičasy.",
+  "inputs": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "elapsedMs": { "type": "integer", "title": "Naměřený čas (ms)" },
+      "display": { "type": "string", "title": "Naměřený čas (mm:ss.cc)" },
+      "laps": { "type": "array", "items": { "type": "integer" }, "title": "Mezičasy (celkový čas v ms, od prvního)" }
+    }
+  },
+  "actions": [
+    { "id": "start", "function": "reduce", "title": "Spustit stopky" },
+    { "id": "pause", "function": "reduce", "title": "Pozastavit stopky" },
+    { "id": "toggle", "function": "reduce", "title": "Spustit nebo pozastavit" },
+    { "id": "lap", "function": "reduce", "title": "Zapsat mezičas" },
+    { "id": "reset", "function": "reduce", "title": "Vynulovat stopky" }
+  ],
+  "state": { "persist": true, "sensitive": false, "runtime": "StopwatchState: { elapsedMs, startedAt, laps }" },
+  "offline": "full",
+  "background": "Běžící stopky jsou okamžik spuštění (startedAt) a dříve naměřený čas: počítat dál zvládne systém i bez běžící aplikace.",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "full"
+}
