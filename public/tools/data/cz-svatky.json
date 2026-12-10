@@ -3,7 +3,7 @@
   "title": "Státní a ostatní svátky v České republice (dny pracovního klidu)",
   "version": "2016-01-01",
   "validFrom": "2016-01-01",
-  "source": "https://www.e-sbirka.cz/sb/2000/245",
+  "source": "https://e-sbirka.gov.cz/sb/2000/245",
   "law": "Zákon č. 245/2000 Sb., o státních svátcích, o ostatních svátcích, o významných dnech a o dnech pracovního klidu; Velký pátek od roku 2016 (zákon č. 359/2015 Sb.)",
   "fixed": [
     { "date": "01-01", "name": "Den obnovy samostatného českého státu, Nový rok" },
