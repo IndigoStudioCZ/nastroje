@@ -10,7 +10,7 @@ export const lang = ['en', 'vi'].includes(document.documentElement.lang) ? docum
 export const locale = { cs: 'cs-CZ', en: 'en-US', vi: 'vi-VN' }[lang];
 export const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
 // koruny: česky „1 210 Kč“, v ostatních jazycích podle zvyklostí jazyka (CZK 1,210 / 1.210 CZK)
-export const money = n => lang === 'cs' ? `${nf.format(n)} Kč` : new Intl.NumberFormat(locale, { style: 'currency', currency: 'CZK', currencyDisplay: 'code', maximumFractionDigits: 2 }).format(n);
+export const money = n => lang === 'cs' ? `${nf.format(n)} Kč` : new Intl.NumberFormat(locale, { style: 'currency', currency: 'CZK', currencyDisplay: 'code', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n);
 export const num = id => Number(document.getElementById(id)?.value || 0);
 export const val = id => document.getElementById(id)?.value || '';
 export const out = (value, detail = '') => { const e = document.querySelector('#result'); if (e) e.innerHTML = `<strong>${value}</strong>${detail ? `<div class="breakdown">${detail}</div>` : ''}`; };
