@@ -34,7 +34,7 @@ for (const slug of slugs) {
 // ----- 2. Syntaxe našich skriptů (knihovny třetích stran se nekontrolují) -----
 const ours = [
   ...readdirSync(new URL("../src/", import.meta.url)).filter(name => name.endsWith(".js")).map(name => `src/${name}`),
-  "public/tools/app.js", "public/tools/kit.js", "public/tools/exif.js", "public/ceska-republika/app.js", "public/tools/core/manifest.js",
+  "public/tools/app.js", "public/tools/kit.js", "public/ceska-republika/app.js", "public/tools/core/manifest.js",
   ...readdirSync(new URL("../public/tools/ui/", import.meta.url)).filter(name => name.endsWith(".js")).map(name => `public/tools/ui/${name}`),
   ...readdirSync(new URL("../public/tools/core/", import.meta.url), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => `public/tools/core/${entry.name}/logic.js`),
   ...readdirSync(new URL("../scripts/", import.meta.url)).filter(name => name.endsWith(".mjs")).map(name => `scripts/${name}`),
