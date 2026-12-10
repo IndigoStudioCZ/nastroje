@@ -1,0 +1,354 @@
+{
+  "tool": "kalkulacka",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. Výraz se počítá jako v JavaScriptu (strict mode); invalid = nepovolené znaky, failed = výraz nejde spočítat.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "přednost násobení",
+      "fn": "evaluate",
+      "args": [
+        "1+2×3"
+      ],
+      "expect": {
+        "value": 7,
+        "error": null
+      }
+    },
+    {
+      "name": "závorky",
+      "fn": "evaluate",
+      "args": [
+        "(1+2)×3"
+      ],
+      "expect": {
+        "value": 9,
+        "error": null
+      }
+    },
+    {
+      "name": "dělení s desetinným výsledkem",
+      "fn": "evaluate",
+      "args": [
+        "7÷2"
+      ],
+      "expect": {
+        "value": 3.5,
+        "error": null
+      }
+    },
+    {
+      "name": "záporné číslo a odčítání",
+      "fn": "evaluate",
+      "args": [
+        "−5−3"
+      ],
+      "expect": {
+        "value": -8,
+        "error": null
+      }
+    },
+    {
+      "name": "minus minus s mezerou",
+      "fn": "evaluate",
+      "args": [
+        "1- -2"
+      ],
+      "expect": {
+        "value": 3,
+        "error": null
+      }
+    },
+    {
+      "name": "desetinná čárka",
+      "fn": "evaluate",
+      "args": [
+        "1,5×4"
+      ],
+      "expect": {
+        "value": 6,
+        "error": null
+      }
+    },
+    {
+      "name": "číslo bez nuly před a za tečkou",
+      "fn": "evaluate",
+      "args": [
+        ".5+5."
+      ],
+      "expect": {
+        "value": 5.5,
+        "error": null
+      }
+    },
+    {
+      "name": "mocnina zprava",
+      "fn": "evaluate",
+      "args": [
+        "2**3**2"
+      ],
+      "expect": {
+        "value": 512,
+        "error": null
+      }
+    },
+    {
+      "name": "mocnina záporného čísla v závorce",
+      "fn": "evaluate",
+      "args": [
+        "(−2)**2"
+      ],
+      "expect": {
+        "value": 4,
+        "error": null
+      }
+    },
+    {
+      "name": "unární minus před mocninou je chyba",
+      "fn": "evaluate",
+      "args": [
+        "−2**2"
+      ],
+      "expect": {
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "dělení nulou",
+      "fn": "evaluate",
+      "args": [
+        "1÷0"
+      ],
+      "expect": {
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "nula lomeno nulou",
+      "fn": "evaluate",
+      "args": [
+        "0÷0"
+      ],
+      "expect": {
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "úvodní nula před číslicí",
+      "fn": "evaluate",
+      "args": [
+        "08+1"
+      ],
+      "expect": {
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "dvě minus bez mezery",
+      "fn": "evaluate",
+      "args": [
+        "1--2"
+      ],
+      "expect": {
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "závorky mimo výraz",
+      "fn": "evaluate",
+      "args": [
+        "1)+(2"
+      ],
+      "expect": {
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "dvě čísla za sebou",
+      "fn": "evaluate",
+      "args": [
+        "5 5"
+      ],
+      "expect": {
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "nedokončený výraz",
+      "fn": "evaluate",
+      "args": [
+        "2×"
+      ],
+      "expect": {
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "písmeno",
+      "fn": "evaluate",
+      "args": [
+        "2+a"
+      ],
+      "expect": {
+        "value": null,
+        "error": "invalid"
+      }
+    },
+    {
+      "name": "prázdný výraz",
+      "fn": "evaluate",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "value": null,
+        "error": "invalid"
+      }
+    },
+    {
+      "name": "výsledek na displej: 0,1 + 0,2",
+      "fn": "calculate",
+      "args": [
+        {
+          "expression": "0,1+0,2",
+          "decimal": ","
+        }
+      ],
+      "expect": {
+        "display": "0,3",
+        "value": 0.30000000000000004,
+        "error": null
+      }
+    },
+    {
+      "name": "výsledek na displej: 12 platných číslic",
+      "fn": "calculate",
+      "args": [
+        {
+          "expression": "2÷3",
+          "decimal": ","
+        }
+      ],
+      "expect": {
+        "display": "0,666666666667",
+        "value": 0.6666666666666666,
+        "error": null
+      }
+    },
+    {
+      "name": "výsledek na displej s tečkou (angličtina)",
+      "fn": "calculate",
+      "args": [
+        {
+          "expression": "10÷4",
+          "decimal": "."
+        }
+      ],
+      "expect": {
+        "display": "2.5",
+        "value": 2.5,
+        "error": null
+      }
+    },
+    {
+      "name": "záporný výsledek na displej",
+      "fn": "calculate",
+      "args": [
+        {
+          "expression": "−(3+4)×2",
+          "decimal": ","
+        }
+      ],
+      "expect": {
+        "display": "-14",
+        "value": -14,
+        "error": null
+      }
+    },
+    {
+      "name": "chyba nechá displej beze změny",
+      "fn": "calculate",
+      "args": [
+        {
+          "expression": "2×",
+          "decimal": ","
+        }
+      ],
+      "expect": {
+        "display": "2×",
+        "value": null,
+        "error": "failed"
+      }
+    },
+    {
+      "name": "číslice nahradí nulu",
+      "fn": "press",
+      "args": [
+        "0",
+        "7"
+      ],
+      "expect": "7"
+    },
+    {
+      "name": "čárka za nulu",
+      "fn": "press",
+      "args": [
+        "0",
+        ","
+      ],
+      "expect": "0,"
+    },
+    {
+      "name": "závorka za nulu",
+      "fn": "press",
+      "args": [
+        "0",
+        "("
+      ],
+      "expect": "0("
+    },
+    {
+      "name": "operátor se připíše",
+      "fn": "press",
+      "args": [
+        "3",
+        "+"
+      ],
+      "expect": "3+"
+    },
+    {
+      "name": "smazat poslední znak",
+      "fn": "press",
+      "args": [
+        "12",
+        "⌫"
+      ],
+      "expect": "1"
+    },
+    {
+      "name": "smazat poslední znak až na nulu",
+      "fn": "press",
+      "args": [
+        "5",
+        "⌫"
+      ],
+      "expect": "0"
+    },
+    {
+      "name": "vymazat",
+      "fn": "press",
+      "args": [
+        "12+3",
+        "C"
+      ],
+      "expect": "0"
+    }
+  ]
+}

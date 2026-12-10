@@ -1,0 +1,47 @@
+{
+  "cs": {
+    "part": "Kolik je % z čísla",
+    "share": "Jaký je podíl",
+    "change": "Procentní změna",
+    "first": "První hodnota",
+    "second": "Druhá hodnota",
+    "partA": "Procenta (%)",
+    "partB": "Základ",
+    "shareA": "Část",
+    "shareB": "Celek",
+    "changeA": "Původní hodnota",
+    "changeB": "Nová hodnota",
+    "percent": "{n} %",
+    "divideByZero": "Nelze dělit nulou."
+  },
+  "en": {
+    "part": "Percent of a number",
+    "share": "What percent is it",
+    "change": "Percent change",
+    "first": "First value",
+    "second": "Second value",
+    "partA": "Percent (%)",
+    "partB": "Base",
+    "shareA": "Part",
+    "shareB": "Whole",
+    "changeA": "Original value",
+    "changeB": "New value",
+    "percent": "{n}%",
+    "divideByZero": "Cannot divide by zero."
+  },
+  "vi": {
+    "part": "Bao nhiêu % của một số",
+    "share": "Chiếm bao nhiêu phần trăm",
+    "change": "Thay đổi phần trăm",
+    "first": "Giá trị thứ nhất",
+    "second": "Giá trị thứ hai",
+    "partA": "Phần trăm (%)",
+    "partB": "Số gốc",
+    "shareA": "Phần",
+    "shareB": "Tổng thể",
+    "changeA": "Giá trị ban đầu",
+    "changeB": "Giá trị mới",
+    "percent": "{n}%",
+    "divideByZero": "Không thể chia cho 0."
+  }
+}

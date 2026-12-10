@@ -1,0 +1,26 @@
+{
+  "cs": {
+    "bill": "Účet",
+    "percent": "Spropitné (%)",
+    "people": "Počet osob",
+    "tip": "Spropitné celkem",
+    "total": "Celkem k úhradě",
+    "perPerson": "Na osobu"
+  },
+  "en": {
+    "bill": "Bill",
+    "percent": "Tip (%)",
+    "people": "Number of people",
+    "tip": "Total tip",
+    "total": "Total to pay",
+    "perPerson": "Per person"
+  },
+  "vi": {
+    "bill": "Hóa đơn",
+    "percent": "Tiền boa (%)",
+    "people": "Số người",
+    "tip": "Tổng tiền boa",
+    "total": "Tổng số tiền cần thanh toán",
+    "perPerson": "Mỗi người"
+  }
+}

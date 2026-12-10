@@ -1,10 +1,44 @@
-// procenta: uživatelské rozhraní nástroje (výpočty postupně do core/procenta/logic.js)
-import { root, nf, num, out, field, panel, result, updateOnInput } from '../kit.js';
+// Procenta: rozhraní nástroje. Výpočty jsou v core/procenta/logic.js,
+// texty v core/procenta/texts.json (cs, en, vi).
+import { root, nf, num, out, field, panel, result, updateOnInput, toolState, memoryNote, texts } from '../kit.js';
+import { calculate } from '../core/procenta/logic.js';
 
-export default function percentages() {
-  root.innerHTML = panel(`<div class="tabs"><button class="active" aria-pressed="true" data-mode="part">Kolik je % z čísla</button><button aria-pressed="false" data-mode="share">Jaký je podíl</button><button aria-pressed="false" data-mode="change">Procentní změna</button></div><div class="grid">${field('a','První hodnota',20)}${field('b','Druhá hodnota',150)}</div>${result()}`);
-  let mode = 'part';
-  const update = () => { const a=num('a'),b=num('b'); const n=mode==='part'?b*a/100:mode==='share'?(b?100*a/b:NaN):(a?100*(b-a)/a:NaN); out(Number.isFinite(n) ? `${nf.format(n)}${mode==='part'?'':' %'}` : 'Nelze dělit nulou.'); };
-  root.addEventListener('click', e => { if (!e.target.dataset.mode) return; mode=e.target.dataset.mode; root.querySelectorAll('[data-mode]').forEach(b => { const active=b.dataset.mode===mode; b.classList.toggle('active',active); b.setAttribute('aria-pressed',String(active)); }); const labels={part:['Procenta (%)','Základ'],share:['Část','Celek'],change:['Původní hodnota','Nová hodnota']}; document.querySelectorAll('.field span').forEach((s,i)=>s.textContent=labels[mode][i]); update(); });
+const MODES = ['part', 'share', 'change'];
+
+export default async function percentages() {
+  const [{ state, save }, t] = await Promise.all([toolState('procenta'), texts('procenta')]);
+  const tabs = MODES.map(mode => {
+    const active = state.mode === mode;
+    return `<button class="${active ? 'active' : ''}" aria-pressed="${active}" data-mode="${mode}">${t(mode)}</button>`;
+  });
+
+  root.innerHTML = panel(
+    `<div class="tabs">${tabs.join('')}</div>` +
+    `<div class="grid">${field('a', t('first'), state.a)}${field('b', t('second'), state.b)}</div>${result()}`,
+  );
+
+  const update = () => {
+    state.a = num('a');
+    state.b = num('b');
+    const value = calculate(state);
+    if (value === null) out(t('divideByZero'));
+    else out(state.mode === 'part' ? nf.format(value) : t('percent', { n: nf.format(value) }));
+    save(state);
+  };
+  root.addEventListener('click', event => {
+    const mode = event.target.dataset.mode;
+    if (!mode) return;
+    state.mode = mode;
+    root.querySelectorAll('[data-mode]').forEach(button => {
+      const active = button.dataset.mode === mode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    // popisky polí podle zvoleného výpočtu
+    const labels = [t(`${mode}A`), t(`${mode}B`)];
+    root.querySelectorAll('.field span').forEach((span, index) => { span.textContent = labels[index]; });
+    update();
+  });
   updateOnInput(update);
+  memoryNote('nastroje:procenta');
 }

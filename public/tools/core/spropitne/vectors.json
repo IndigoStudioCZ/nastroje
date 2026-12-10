@@ -1,0 +1,151 @@
+{
+  "tool": "spropitne",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. Počet osob se zaokrouhlí dolů, nejméně 1.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "výchozí zadání",
+      "fn": "split",
+      "args": [
+        {
+          "bill": 850,
+          "percent": 10,
+          "people": 2
+        }
+      ],
+      "expect": {
+        "tip": 85,
+        "total": 935,
+        "perPerson": 467.5
+      }
+    },
+    {
+      "name": "bez spropitného",
+      "fn": "split",
+      "args": [
+        {
+          "bill": 1000,
+          "percent": 0,
+          "people": 4
+        }
+      ],
+      "expect": {
+        "tip": 0,
+        "total": 1000,
+        "perPerson": 250
+      }
+    },
+    {
+      "name": "nulový účet",
+      "fn": "split",
+      "args": [
+        {
+          "bill": 0,
+          "percent": 15,
+          "people": 3
+        }
+      ],
+      "expect": {
+        "tip": 0,
+        "total": 0,
+        "perPerson": 0
+      }
+    },
+    {
+      "name": "haléře a jedna osoba",
+      "fn": "split",
+      "args": [
+        {
+          "bill": 1234.5,
+          "percent": 15,
+          "people": 1
+        }
+      ],
+      "expect": {
+        "tip": 185.175,
+        "total": 1419.675,
+        "perPerson": 1419.675
+      }
+    },
+    {
+      "name": "desetinné procento, tři osoby",
+      "fn": "split",
+      "args": [
+        {
+          "bill": 999,
+          "percent": 12.5,
+          "people": 3
+        }
+      ],
+      "expect": {
+        "tip": 124.875,
+        "total": 1123.875,
+        "perPerson": 374.625
+      }
+    },
+    {
+      "name": "neceločíselný počet osob se zaokrouhlí dolů",
+      "fn": "split",
+      "args": [
+        {
+          "bill": 100,
+          "percent": 10,
+          "people": 2.7
+        }
+      ],
+      "expect": {
+        "tip": 10,
+        "total": 110,
+        "perPerson": 55
+      }
+    },
+    {
+      "name": "nula osob = jedna",
+      "fn": "split",
+      "args": [
+        {
+          "bill": 100,
+          "percent": 10,
+          "people": 0
+        }
+      ],
+      "expect": {
+        "tip": 10,
+        "total": 110,
+        "perPerson": 110
+      }
+    },
+    {
+      "name": "záporný počet osob = jedna",
+      "fn": "split",
+      "args": [
+        {
+          "bill": 100,
+          "percent": 10,
+          "people": -3
+        }
+      ],
+      "expect": {
+        "tip": 10,
+        "total": 110,
+        "perPerson": 110
+      }
+    },
+    {
+      "name": "záporný účet (vratka)",
+      "fn": "split",
+      "args": [
+        {
+          "bill": -100,
+          "percent": 10,
+          "people": 2
+        }
+      ],
+      "expect": {
+        "tip": -10,
+        "total": -110,
+        "perPerson": -55
+      }
+    }
+  ]
+}

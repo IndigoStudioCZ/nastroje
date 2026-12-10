@@ -1,0 +1,166 @@
+{
+  "tool": "procenta",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. null = dělení nulou.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "20 % ze 150",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "part",
+          "a": 20,
+          "b": 150
+        }
+      ],
+      "expect": 30
+    },
+    {
+      "name": "12,5 % z 80",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "part",
+          "a": 12.5,
+          "b": 80
+        }
+      ],
+      "expect": 10
+    },
+    {
+      "name": "procenta ze záporného základu",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "part",
+          "a": 15,
+          "b": -200
+        }
+      ],
+      "expect": -30
+    },
+    {
+      "name": "podíl 30 ze 150",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "share",
+          "a": 30,
+          "b": 150
+        }
+      ],
+      "expect": 20
+    },
+    {
+      "name": "podíl jedné třetiny",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "share",
+          "a": 1,
+          "b": 3
+        }
+      ],
+      "expect": 33.333333333333336
+    },
+    {
+      "name": "podíl z nulového celku",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "share",
+          "a": 5,
+          "b": 0
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "nárůst ze 100 na 150",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "change",
+          "a": 100,
+          "b": 150
+        }
+      ],
+      "expect": 50
+    },
+    {
+      "name": "pokles z 200 na 150",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "change",
+          "a": 200,
+          "b": 150
+        }
+      ],
+      "expect": -25
+    },
+    {
+      "name": "beze změny",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "change",
+          "a": 80,
+          "b": 80
+        }
+      ],
+      "expect": 0
+    },
+    {
+      "name": "změna z nuly",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "change",
+          "a": 0,
+          "b": 10
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "změna mezi zápornými čísly",
+      "fn": "calculate",
+      "args": [
+        {
+          "mode": "change",
+          "a": -100,
+          "b": -50
+        }
+      ],
+      "expect": -50
+    },
+    {
+      "name": "samostatná funkce: −10 % z 50",
+      "fn": "percentOf",
+      "args": [
+        -10,
+        50
+      ],
+      "expect": -5
+    },
+    {
+      "name": "samostatná funkce: podíl 0 z 0",
+      "fn": "share",
+      "args": [
+        0,
+        0
+      ],
+      "expect": null
+    },
+    {
+      "name": "samostatná funkce: změna z 50 na 0",
+      "fn": "change",
+      "args": [
+        50,
+        0
+      ],
+      "expect": -100
+    }
+  ]
+}

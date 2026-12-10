@@ -1,0 +1,31 @@
+{
+  "slug": "kalkulacka",
+  "version": 1,
+  "title": "Kalkulačka",
+  "description": "Rychlé výpočty přímo v prohlížeči.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "expression": { "type": "string", "title": "Výraz", "default": "0", "pattern": "^[0-9+*/().,\\s×÷−-]+$", "maxLength": 200, "x-param": "vyraz" }
+    },
+    "required": ["expression"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "display": { "type": "string", "title": "Displej po výpočtu (výsledek, nebo beze změny při chybě)" },
+      "value": { "type": ["number", "null"], "title": "Výsledek, null při chybě" },
+      "error": { "type": ["string", "null"], "enum": ["invalid", "failed", null], "title": "Chyba: invalid = nepovolené znaky, failed = výraz nejde spočítat" }
+    }
+  },
+  "actions": [
+    { "id": "calculate", "function": "calculate", "title": "Spočítat výraz", "input": "inputs + decimal", "output": "outputs" },
+    { "id": "evaluate", "function": "evaluate", "title": "Hodnota výrazu", "input": "expression", "output": "{ value, error }" },
+    { "id": "press", "function": "press", "title": "Stisk tlačítka (C, ⌫, číslice, operátor)", "input": "display, key", "output": "display" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}
