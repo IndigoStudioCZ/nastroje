@@ -1,0 +1,52 @@
+{
+  "slug": "prevod-formatu",
+  "version": 1,
+  "title": "Převod formátů",
+  "description": "Převod dat mezi JSON, YAML, CSV, XML a dalšími formáty.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "from": {
+        "type": "string", "title": "Z formátu", "default": "auto", "x-param": "z",
+        "enum": ["auto", "json", "yaml", "csv", "csv-semicolon", "tsv", "xml", "query"],
+        "x-labels": { "auto": "Rozpoznat automaticky", "json": "JSON", "yaml": "YAML", "csv": "CSV", "csv-semicolon": "CSV se středníkem (Excel)", "tsv": "TSV", "xml": "XML", "query": "Query string (URL)" }
+      },
+      "to": {
+        "type": "string", "title": "Na formát", "default": "yaml", "x-param": "na",
+        "enum": ["json", "yaml", "csv", "csv-semicolon", "tsv", "xml", "query"],
+        "x-labels": { "json": "JSON", "yaml": "YAML", "csv": "CSV", "csv-semicolon": "CSV se středníkem (Excel)", "tsv": "TSV", "xml": "XML", "query": "Query string (URL)" }
+      }
+    },
+    "required": ["from", "to"]
+  },
+  "content": {
+    "type": "object",
+    "properties": {
+      "text": { "type": "string", "title": "Vstup", "x-file": "text/plain", "sensitive": true, "description": "Vložený text nebo obsah souboru. Nikdy se neukládá ani nenese v adrese." }
+    },
+    "required": ["text"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "output": { "type": "string", "title": "Výsledek" },
+      "detected": { "type": ["string", "null"], "title": "Rozpoznaný vstupní formát" },
+      "error": {
+        "type": ["object", "null"], "title": "Chyba převodu",
+        "properties": {
+          "stage": { "type": "string", "enum": ["parse", "serialize"] },
+          "code": { "type": "string", "enum": ["syntax", "invalidXml", "queryNeedsObject", "yamlUnavailable", "unknownFormat"] }
+        }
+      }
+    }
+  },
+  "actions": [
+    { "id": "convert", "function": "convert", "title": "Převést data", "input": "content.text + inputs", "output": "outputs", "note": "YAML potřebuje knihovnu js-yaml (druhý argument { yaml })." },
+    { "id": "detect", "function": "detectFormat", "title": "Rozpoznat formát", "input": "content.text", "output": "outputs.detected" }
+  ],
+  "state": { "persist": true, "sensitive": false, "note": "Ukládá se jen volba formátů, vložená data nikdy." },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

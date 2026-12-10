@@ -1,7 +1,43 @@
-// metadata: uživatelské rozhraní nástroje (výpočty postupně do core/metadata/logic.js)
-import { root, nf, out, row, field, panel, result, escapeHtml } from '../kit.js';
+// Metadata souboru: rozhraní nástroje. Údaje o souboru skládá core/metadata/logic.js,
+// texty jsou v core/metadata/texts.json (cs, en, vi). Soubor se čte jen v zařízení a nic se neukládá.
+import { root, nf, locale, out, row, panel, result, escapeHtml, texts } from '../kit.js';
+import { describeFile, dimensions } from '../core/metadata/logic.js';
 
-export default function metadata() {
-  root.innerHTML=panel(`<label class="field"><span>Vyberte soubor</span><input id="file" type="file"></label>${result()}<p class="hint">Údaje se čtou pouze ve vašem prohlížeči.</p>`);
-  document.querySelector('#file').onchange=async e=>{let file=e.target.files[0];if(!file)return;let detail=row('Typ',escapeHtml(file.type||'Neznámý'))+row('Velikost',`${nf.format(file.size/1024)} kB`)+row('Poslední změna',new Intl.DateTimeFormat('cs-CZ',{dateStyle:'medium',timeStyle:'short'}).format(file.lastModified));if(file.type.startsWith('image/')){let url=URL.createObjectURL(file);try{let img=new Image();img.src=url;await img.decode();detail+=row('Rozměry',`${img.naturalWidth} × ${img.naturalHeight} px`);}catch{}finally{URL.revokeObjectURL(url);}}out(escapeHtml(file.name),detail);};
+// Rozměry obrázku z dekódovaného souboru, null když ho prohlížeč nepřečte
+async function imageSize(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return dimensions(image.naturalWidth, image.naturalHeight);
+  } catch {
+    return null;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export default async function metadata() {
+  const t = await texts('metadata');
+  const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+
+  root.innerHTML = panel(
+    `<label class="field"><span>${t('file')}</span><input id="file" type="file"></label>${result()}` +
+    `<p class="hint">${t('hint')}</p>`,
+  );
+
+  document.querySelector('#file').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const info = describeFile(file);
+    let detail = row(t('type'), escapeHtml(info.type || t('unknown')))
+      + row(t('size'), t('sizeValue', { n: nf.format(info.sizeKb) }))
+      + row(t('modified'), dateTime.format(info.lastModified ?? Date.now()));
+    if (info.isImage) {
+      const size = await imageSize(file);
+      if (size) detail += row(t('dimensions'), t('dimensionsValue', size));
+    }
+    out(escapeHtml(info.name), detail);
+  });
 }

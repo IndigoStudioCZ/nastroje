@@ -1,0 +1,77 @@
+{
+  "tool": "upravy-obrazku",
+  "note": "Úpravy obrázku: geometrie ořezu na střed, otočení, zamčený poměr stran, náhled, filtr a kvalita. Pixely, celá čísla kromě středu výřezu (cx, cy může být x,5).",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "bez ořezu a bez otočení",
+      "fn": "cropArea",
+      "args": [{ "width": 4000, "height": 3000, "turn": 0, "ratio": 0 }],
+      "expect": { "cx": 0, "cy": 0, "cw": 4000, "ch": 3000, "sideways": false, "ow": 4000, "oh": 3000 }
+    },
+    {
+      "name": "otočení o 90° prohodí šířku a výšku",
+      "fn": "cropArea",
+      "args": [{ "width": 4000, "height": 3000, "turn": 90, "ratio": 0 }],
+      "expect": { "cx": 0, "cy": 0, "cw": 4000, "ch": 3000, "sideways": true, "ow": 3000, "oh": 4000 }
+    },
+    {
+      "name": "ořez 1 : 1 na střed z obrázku na šířku",
+      "fn": "cropArea",
+      "args": [{ "width": 4000, "height": 3000, "turn": 0, "ratio": 1 }],
+      "expect": { "cx": 500, "cy": 0, "cw": 3000, "ch": 3000, "sideways": false, "ow": 3000, "oh": 3000 }
+    },
+    {
+      "name": "ořez 16 : 9 (hodnota 1,7778 z nabídky)",
+      "fn": "cropArea",
+      "args": [{ "width": 4000, "height": 3000, "turn": 0, "ratio": 1.7778 }],
+      "expect": { "cx": 0, "cy": 375, "cw": 4000, "ch": 2250, "sideways": false, "ow": 4000, "oh": 2250 }
+    },
+    {
+      "name": "ořez 16 : 9 s otočením o 90°: poměr platí pro výsledek",
+      "fn": "cropArea",
+      "args": [{ "width": 4000, "height": 3000, "turn": 90, "ratio": 1.7778 }],
+      "expect": { "cx": 1156.5, "cy": 0, "cw": 1687, "ch": 3000, "sideways": true, "ow": 3000, "oh": 1687 }
+    },
+    {
+      "name": "extrémně úzký obrázek: výřez zůstane uvnitř",
+      "fn": "cropArea",
+      "args": [{ "width": 10, "height": 2000, "turn": 0, "ratio": 1.7778 }],
+      "expect": { "cx": 0, "cy": 997, "cw": 10, "ch": 6, "sideways": false, "ow": 10, "oh": 6 }
+    },
+    {
+      "name": "výřez nejméně 1 px",
+      "fn": "cropArea",
+      "args": [{ "width": 1, "height": 1000, "turn": 0, "ratio": 16 }],
+      "expect": { "cx": 0, "cy": 499.5, "cw": 1, "ch": 1, "sideways": false, "ow": 1, "oh": 1 }
+    },
+    {
+      "name": "neplatný poměr = bez ořezu",
+      "fn": "cropArea",
+      "args": [{ "width": 800, "height": 600, "turn": 180, "ratio": -1 }],
+      "expect": { "cx": 0, "cy": 0, "cw": 800, "ch": 600, "sideways": false, "ow": 800, "oh": 600 }
+    },
+    { "name": "otočit doleva z 0°", "fn": "rotate", "args": [0, 270], "expect": 270 },
+    { "name": "otočit doprava z 270° = 0°", "fn": "rotate", "args": [270, 90], "expect": 0 },
+    { "name": "záporné otočení", "fn": "rotate", "args": [0, -90], "expect": 270 },
+    { "name": "zamčený poměr: nová šířka", "fn": "lockAspect", "args": [{ "ow": 4000, "oh": 3000 }, "width", 1000], "expect": [1000, 750] },
+    { "name": "zamčený poměr: nová výška", "fn": "lockAspect", "args": [{ "ow": 4000, "oh": 3000 }, "height", 500], "expect": [667, 500] },
+    { "name": "zamčený poměr: nulová šířka = 1 px", "fn": "lockAspect", "args": [{ "ow": 4000, "oh": 3000 }, "width", 0], "expect": [1, 1] },
+    { "name": "náhled velkého obrázku", "fn": "previewScale", "args": [[4000, 3000]], "expect": 0.25 },
+    { "name": "malý obrázek se v náhledu nezvětší", "fn": "previewScale", "args": [[800, 600]], "expect": 1 },
+    { "name": "plátno po zmenšení", "fn": "canvasSize", "args": [[4000, 3000], 0.25], "expect": [1000, 750] },
+    { "name": "plátno nejméně 1 px", "fn": "canvasSize", "args": [[3, 1], 0.1], "expect": [1, 1] },
+    { "name": "převrátit vodorovně bez otočení", "fn": "flipAxis", "args": ["x", 0], "expect": "x" },
+    { "name": "převrátit vodorovně po otočení o 90°", "fn": "flipAxis", "args": ["x", 90], "expect": "y" },
+    { "name": "převrátit svisle po otočení o 270°", "fn": "flipAxis", "args": ["y", 270], "expect": "x" },
+    {
+      "name": "filtr: jas, nulová sytost, černobílý",
+      "fn": "cssFilter",
+      "args": [{ "brightness": 120, "contrast": 100, "saturation": 0, "grayscale": true, "sepia": false }],
+      "expect": "brightness(120%) contrast(100%) saturate(0%) grayscale(1)"
+    },
+    { "name": "kvalita 90 %", "fn": "qualityFactor", "args": [90], "expect": 0.9 },
+    { "name": "kvalita pod 10 % = 0,1", "fn": "qualityFactor", "args": [5], "expect": 0.1 },
+    { "name": "kvalita nad 100 % = 1", "fn": "qualityFactor", "args": [150], "expect": 1 }
+  ]
+}

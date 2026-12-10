@@ -1,0 +1,31 @@
+{
+  "tool": "metadata",
+  "note": "Metadata souboru: velikost v kB (1 kB = 1024 B), typ MIME, rozměry obrázku. lastModified v ms od 1970.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "prázdný soubor (0 B)", "fn": "sizeInKilobytes", "args": [0], "expect": 0 },
+    { "name": "1023 B, těsně pod 1 kB", "fn": "sizeInKilobytes", "args": [1023], "expect": 0.9990234375 },
+    { "name": "1024 B = 1 kB", "fn": "sizeInKilobytes", "args": [1024], "expect": 1 },
+    { "name": "1 MiB = 1024 kB", "fn": "sizeInKilobytes", "args": [1048576], "expect": 1024 },
+    { "name": "1 B", "fn": "sizeInKilobytes", "args": [1], "expect": 0.0009765625 },
+    { "name": "záporná velikost = 0", "fn": "sizeInKilobytes", "args": [-5], "expect": 0 },
+    { "name": "neznámý typ", "fn": "mimeType", "args": [""], "expect": null },
+    { "name": "typ malými písmeny", "fn": "mimeType", "args": ["Image/JPEG"], "expect": "image/jpeg" },
+    { "name": "obrázek", "fn": "isImage", "args": ["image/webp"], "expect": true },
+    { "name": "PDF není obrázek", "fn": "isImage", "args": ["application/pdf"], "expect": false },
+    { "name": "rozměry obrázku", "fn": "dimensions", "args": [4032, 3024], "expect": { "width": 4032, "height": 3024 } },
+    { "name": "nulové rozměry (obrázek nejde přečíst)", "fn": "dimensions", "args": [0, 0], "expect": null },
+    {
+      "name": "fotografie",
+      "fn": "describeFile",
+      "args": [{ "name": "IMG_0001.jpg", "type": "image/jpeg", "size": 2097152, "lastModified": 1765375800000 }],
+      "expect": { "name": "IMG_0001.jpg", "type": "image/jpeg", "isImage": true, "size": 2097152, "sizeKb": 2048, "lastModified": 1765375800000 }
+    },
+    {
+      "name": "prázdný soubor bez typu a bez času",
+      "fn": "describeFile",
+      "args": [{ "name": "poznamka", "type": "", "size": 0 }],
+      "expect": { "name": "poznamka", "type": null, "isImage": false, "size": 0, "sizeKb": 0, "lastModified": null }
+    }
+  ]
+}

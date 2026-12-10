@@ -1,0 +1,35 @@
+{
+  "cs": {
+    "file": "Vyberte soubor",
+    "hint": "Údaje se čtou pouze ve vašem prohlížeči.",
+    "type": "Typ",
+    "unknown": "Neznámý",
+    "size": "Velikost",
+    "sizeValue": "{n} kB",
+    "modified": "Poslední změna",
+    "dimensions": "Rozměry",
+    "dimensionsValue": "{width} × {height} px"
+  },
+  "en": {
+    "file": "Choose a file",
+    "hint": "The details are read only in your browser.",
+    "type": "Type",
+    "unknown": "Unknown",
+    "size": "Size",
+    "sizeValue": "{n} kB",
+    "modified": "Last modified",
+    "dimensions": "Dimensions",
+    "dimensionsValue": "{width} × {height} px"
+  },
+  "vi": {
+    "file": "Chọn tệp",
+    "hint": "Thông tin chỉ được đọc trong trình duyệt của Quý khách.",
+    "type": "Loại",
+    "unknown": "Không xác định",
+    "size": "Kích thước",
+    "sizeValue": "{n} kB",
+    "modified": "Thay đổi lần cuối",
+    "dimensions": "Kích thước ảnh",
+    "dimensionsValue": "{width} × {height} px"
+  }
+}
