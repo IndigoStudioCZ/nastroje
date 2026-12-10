@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { unstable_startWorker } from "wrangler";
 import { APP_SHORTCUTS, TOOL_FILES, TOOLS, TOOL_CATALOG } from "../src/tools-data.js";
+import { tokensFromCss } from "./tokens.mjs";
 
 const DIRECTORY = "ceska-republika";
 const DOMAIN = "indigostudio.cz";
@@ -41,6 +42,19 @@ const ours = [
 for (const file of ours) {
   const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
   if (result.status !== 0) fail(`${file}: ${result.stderr.trim().split("\n").slice(0, 4).join(" ")}`);
+}
+
+// ----- 2a. Design: tokens.json odpovídá style.css a barvy mají dost kontrastu (WCAG 1.4.3, 1.4.11) -----
+const tokens = JSON.parse(readFileSync(new URL("../public/tools/design/tokens.json", import.meta.url), "utf8"));
+if (JSON.stringify(tokens) !== JSON.stringify(tokensFromCss(readFileSync(new URL("../public/tools/style.css", import.meta.url), "utf8")))) fail("public/tools/design/tokens.json neodpovídá style.css (node scripts/tokens.mjs)");
+const hex = value => { const h = value.replace("#", ""); const full = h.length === 3 ? [...h].map(c => c + c).join("") : h; return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16)); };
+const lum = value => hex(value).map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+for (const [slug, t] of Object.entries(tokens.tools)) {
+  for (const [fg, bg, min] of [["ink", "paper", 4.5], ["ink", "surface", 4.5], ["muted", "surface", 4.5], ["muted", "paper", 4.5], ["onAccent", "accent", 4.5], ["accent", "surface", 3]]) {
+    const value = ratio(t[fg], t[bg]);
+    if (value < min) fail(`design ${slug}: ${fg} na ${bg} má kontrast ${value.toFixed(2)} : 1, potřeba ${min} : 1`);
+  }
 }
 
 // ----- 2b. Každý nástroj má rozhraní a service worker zná všechny jeho soubory -----
