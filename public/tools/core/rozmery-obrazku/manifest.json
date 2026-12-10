@@ -1,0 +1,32 @@
+{
+  "slug": "rozmery-obrazku",
+  "version": 1,
+  "title": "Rozměry obrázku",
+  "description": "Zjistěte rozměry a poměr stran obrázku.",
+  "inputs": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "files": {
+    "image": { "title": "Obrázek", "x-file": "image/*", "sensitive": true, "x-provides": "width, height (px), bytes, type", "x-note": "Soubor se jen přečte v zařízení: neukládá se, neposílá se a není v odkazu." }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "ratio": { "type": "array", "title": "Poměr stran [šířka, výška]", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+      "megapixels": { "type": "number", "title": "Megapixely" },
+      "orientation": { "type": "string", "title": "Orientace", "enum": ["landscape", "portrait", "square"] },
+      "kilobytes": { "type": "number", "title": "Velikost souboru (kB)" }
+    }
+  },
+  "actions": [
+    { "id": "describe", "function": "describe", "title": "Údaje o obrázku", "input": "{ width, height, bytes } z files.image", "output": "outputs" },
+    { "id": "scale", "function": "scaleTo", "title": "Přepočítat rozměry se stejným poměrem stran", "input": "{ width, height, targetWidth?, targetHeight? }", "output": "{ width, height }" }
+  ],
+  "state": { "persist": false, "sensitive": true },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "barvy",
+  "version": 1,
+  "title": "Barvy",
+  "description": "Barvy, odstíny a kódy HEX, RGB a HSL.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "color": { "type": "string", "title": "Barva (HEX bez #)", "pattern": "^[0-9a-fA-F]{6}$", "default": "2a018a", "x-param": "barva" }
+    },
+    "required": ["color"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "hex": { "type": "string", "title": "HEX (#RRGGBB)" },
+      "rgb": { "type": "array", "title": "RGB", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+      "hsl": { "type": "array", "title": "HSL (odstín °, sytost %, světlost %)", "items": { "type": "integer" }, "minItems": 3, "maxItems": 3 }
+    }
+  },
+  "actions": [
+    { "id": "describe", "function": "describe", "title": "Převést barvu", "input": "inputs", "output": "outputs" },
+    { "id": "shades", "function": "shades", "title": "Světlejší a tmavší odstíny", "input": "hex, count", "output": "{ tints: hex[], shades: hex[] }" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

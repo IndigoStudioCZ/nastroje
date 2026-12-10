@@ -1,0 +1,21 @@
+{
+  "tool": "rozmery-obrazku",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. 1 kB = 1024 B, neplatné rozměry = null.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "Full HD na šířku", "fn": "describe", "args": [{ "width": 1920, "height": 1080, "bytes": 524288 }], "expect": { "ratio": [16, 9], "megapixels": 2.0736, "orientation": "landscape", "kilobytes": 512 } },
+    { "name": "fotka z telefonu na výšku", "fn": "describe", "args": [{ "width": 3024, "height": 4032, "bytes": 2048000 }], "expect": { "ratio": [3, 4], "megapixels": 12.192768, "orientation": "portrait", "kilobytes": 2000 } },
+    { "name": "obrázek 1 × 1 px", "fn": "describe", "args": [{ "width": 1, "height": 1, "bytes": 68 }], "expect": { "ratio": [1, 1], "megapixels": 0.000001, "orientation": "square", "kilobytes": 0.06640625 } },
+    { "name": "nulová šířka", "fn": "describe", "args": [{ "width": 0, "height": 100, "bytes": 10 }], "expect": null },
+    { "name": "poměr 1366 × 768 se zkrátí jen dvěma", "fn": "aspectRatio", "args": [1366, 768], "expect": [683, 384] },
+    { "name": "nesoudělné rozměry", "fn": "aspectRatio", "args": [1001, 1000], "expect": [1001, 1000] },
+    { "name": "čtverec", "fn": "aspectRatio", "args": [512, 512], "expect": [1, 1] },
+    { "name": "největší společný dělitel", "fn": "gcd", "args": [1920, 1080], "expect": 120 },
+    { "name": "orientace na výšku", "fn": "orientation", "args": [1080, 1920], "expect": "portrait" },
+    { "name": "zmenšit na šířku 1280", "fn": "scaleTo", "args": [{ "width": 1920, "height": 1080, "targetWidth": 1280 }], "expect": { "width": 1280, "height": 720 } },
+    { "name": "na výšku: zadaná cílová výška", "fn": "scaleTo", "args": [{ "width": 1080, "height": 1920, "targetHeight": 1280 }], "expect": { "width": 720, "height": 1280 } },
+    { "name": "zaokrouhlení druhé strany", "fn": "scaleTo", "args": [{ "width": 3, "height": 2, "targetWidth": 100 }], "expect": { "width": 100, "height": 67 } },
+    { "name": "druhá strana nejméně 1 px", "fn": "scaleTo", "args": [{ "width": 1000, "height": 1, "targetWidth": 10 }], "expect": { "width": 10, "height": 1 } },
+    { "name": "bez cílového rozměru", "fn": "scaleTo", "args": [{ "width": 1920, "height": 1080 }], "expect": null }
+  ]
+}

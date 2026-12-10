@@ -1,0 +1,38 @@
+{
+  "cs": {
+    "file": "Vyberte obrázek",
+    "previewAlt": "Náhled vybraného obrázku",
+    "dimensions": "{width} × {height} px",
+    "ratio": "Poměr stran",
+    "size": "Velikost souboru",
+    "kilobytes": "{value} kB",
+    "type": "Typ",
+    "unknownType": "Neznámý",
+    "unreadable": "Obrázek nelze přečíst.",
+    "hint": "Soubor zůstává ve vašem zařízení."
+  },
+  "en": {
+    "file": "Choose an image",
+    "previewAlt": "Preview of the selected image",
+    "dimensions": "{width} × {height} px",
+    "ratio": "Aspect ratio",
+    "size": "File size",
+    "kilobytes": "{value} KB",
+    "type": "Type",
+    "unknownType": "Unknown",
+    "unreadable": "The image cannot be read.",
+    "hint": "The file stays on your device."
+  },
+  "vi": {
+    "file": "Chọn ảnh",
+    "previewAlt": "Xem trước ảnh đã chọn",
+    "dimensions": "{width} × {height} px",
+    "ratio": "Tỷ lệ khung hình",
+    "size": "Dung lượng tệp",
+    "kilobytes": "{value} kB",
+    "type": "Loại",
+    "unknownType": "Không xác định",
+    "unreadable": "Không thể đọc ảnh này.",
+    "hint": "Tệp vẫn nằm trên thiết bị của Quý khách."
+  }
+}

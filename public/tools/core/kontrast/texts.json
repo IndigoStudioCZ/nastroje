@@ -1,0 +1,41 @@
+{
+  "cs": {
+    "foreground": "Barva textu",
+    "background": "Barva pozadí",
+    "sample": "Ukázka čitelnosti",
+    "ratio": "{ratio} : 1",
+    "normalAA": "Běžný text AA",
+    "largeAA": "Velký text AA",
+    "normalAAA": "Běžný text AAA",
+    "pass": "Splňuje",
+    "fail": "Nesplňuje",
+    "note": "Podle WCAG 2.2 je pro běžný text úroveň AA od poměru 4,5 : 1, pro velký text od 3 : 1.",
+    "source": "Pravidlo kontrastu W3C"
+  },
+  "en": {
+    "foreground": "Text color",
+    "background": "Background color",
+    "sample": "Legibility sample",
+    "ratio": "{ratio}:1",
+    "normalAA": "Normal text AA",
+    "largeAA": "Large text AA",
+    "normalAAA": "Normal text AAA",
+    "pass": "Passes",
+    "fail": "Fails",
+    "note": "Under WCAG 2.2, normal text meets level AA from a ratio of 4.5:1 and large text from 3:1.",
+    "source": "W3C contrast guideline"
+  },
+  "vi": {
+    "foreground": "Màu chữ",
+    "background": "Màu nền",
+    "sample": "Mẫu độ dễ đọc",
+    "ratio": "{ratio}:1",
+    "normalAA": "Chữ thường AA",
+    "largeAA": "Chữ lớn AA",
+    "normalAAA": "Chữ thường AAA",
+    "pass": "Đạt",
+    "fail": "Không đạt",
+    "note": "Theo WCAG 2.2, chữ thường đạt mức AA từ tỷ lệ 4,5:1, chữ lớn từ 3:1.",
+    "source": "Quy tắc độ tương phản của W3C"
+  }
+}

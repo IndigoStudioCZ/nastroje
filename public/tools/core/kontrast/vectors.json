@@ -1,0 +1,28 @@
+{
+  "tool": "kontrast",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. Hodnoty podle vzorce WCAG 2.2 (relativní jas sRGB), spočítané nezávisle; poměr se pro hodnocení nezaokrouhluje.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "jas černé", "fn": "luminance", "args": ["#000000"], "expect": 0 },
+    { "name": "jas bílé (krátký zápis)", "fn": "luminance", "args": ["#fff"], "expect": 1 },
+    { "name": "jas čisté červené", "fn": "luminance", "args": ["#ff0000"], "expect": 0.2126 },
+    { "name": "jas neplatné barvy", "fn": "luminance", "args": ["#12"], "expect": null },
+    { "name": "černá na bílé = 21 : 1", "fn": "contrastRatio", "args": ["#000000", "#ffffff"], "expect": 21 },
+    { "name": "na pořadí barev nezáleží", "fn": "contrastRatio", "args": ["#ffffff", "#000000"], "expect": 21 },
+    { "name": "stejné barvy = 1 : 1", "fn": "contrastRatio", "args": ["#2a018a", "#2a018a"], "expect": 1 },
+    { "name": "#777 na bílé těsně pod 4,5 : 1", "fn": "contrastRatio", "args": ["#777777", "#ffffff"], "expect": 4.478089453577214 },
+    { "name": "#767676 na bílé těsně nad 4,5 : 1", "fn": "contrastRatio", "args": ["#767676", "#ffffff"], "expect": 4.542224959605253 },
+    { "name": "neplatná barva pozadí", "fn": "contrastRatio", "args": ["#000000", "bílá"], "expect": null },
+    { "name": "přesně 4,5 : 1 splňuje AA", "fn": "wcag", "args": [4.5], "expect": { "normalAA": true, "largeAA": true, "normalAAA": false, "largeAAA": true } },
+    { "name": "4,49 : 1 nesplňuje AA pro běžný text", "fn": "wcag", "args": [4.49], "expect": { "normalAA": false, "largeAA": true, "normalAAA": false, "largeAAA": false } },
+    { "name": "přesně 3 : 1 splňuje AA jen pro velký text", "fn": "wcag", "args": [3], "expect": { "normalAA": false, "largeAA": true, "normalAAA": false, "largeAAA": false } },
+    { "name": "2,99 : 1 nesplňuje nic", "fn": "wcag", "args": [2.99], "expect": { "normalAA": false, "largeAA": false, "normalAAA": false, "largeAAA": false } },
+    { "name": "přesně 7 : 1 splňuje vše", "fn": "wcag", "args": [7], "expect": { "normalAA": true, "largeAA": true, "normalAAA": true, "largeAAA": true } },
+    { "name": "výchozí Indigo na bílé", "fn": "check", "args": [{ "foreground": "#2a018a", "background": "#ffffff" }], "expect": { "ratio": 14.287800234803479, "normalAA": true, "largeAA": true, "normalAAA": true, "largeAAA": true } },
+    { "name": "červená na bílé: jen velký text", "fn": "check", "args": [{ "foreground": "#ff0000", "background": "#ffffff" }], "expect": { "ratio": 3.9984767707539985, "normalAA": false, "largeAA": true, "normalAAA": false, "largeAAA": false } },
+    { "name": "neplatná barva textu", "fn": "check", "args": [{ "foreground": "", "background": "#ffffff" }], "expect": null },
+    { "name": "popisek na bílé je tmavý", "fn": "readableText", "args": ["#ffffff"], "expect": "#111" },
+    { "name": "popisek na Indigu je bílý", "fn": "readableText", "args": ["#2a018a"], "expect": "#fff" },
+    { "name": "popisek na středně šedé je bílý", "fn": "readableText", "args": ["#808080"], "expect": "#fff" }
+  ]
+}

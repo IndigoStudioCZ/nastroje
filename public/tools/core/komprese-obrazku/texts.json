@@ -1,0 +1,53 @@
+{
+  "cs": {
+    "file": "Vyberte obrázek",
+    "maxSide": "Nejdelší strana (px)",
+    "quality": "Kvalita JPEG (%)",
+    "compress": "Zmenšit obrázek",
+    "download": "Stáhnout JPEG",
+    "fileName": "obrazek.jpg",
+    "hint": "Zpracování probíhá ve vašem prohlížeči. Průhledné pozadí se při převodu na JPEG změní na bílé.",
+    "noFile": "Vyberte obrázek.",
+    "kilobytes": "{value} kB",
+    "dimensions": "Rozměry",
+    "dimensionsValue": "{width} × {height} px",
+    "before": "Původní velikost",
+    "change": "Změna",
+    "percent": "{value} %",
+    "failed": "Obrázek se nepodařilo zpracovat."
+  },
+  "en": {
+    "file": "Choose an image",
+    "maxSide": "Longest side (px)",
+    "quality": "JPEG quality (%)",
+    "compress": "Shrink image",
+    "download": "Download JPEG",
+    "fileName": "image.jpg",
+    "hint": "Processing happens in your browser. A transparent background turns white when converted to JPEG.",
+    "noFile": "Choose an image.",
+    "kilobytes": "{value} KB",
+    "dimensions": "Dimensions",
+    "dimensionsValue": "{width} × {height} px",
+    "before": "Original size",
+    "change": "Change",
+    "percent": "{value}%",
+    "failed": "The image could not be processed."
+  },
+  "vi": {
+    "file": "Chọn ảnh",
+    "maxSide": "Cạnh dài nhất (px)",
+    "quality": "Chất lượng JPEG (%)",
+    "compress": "Thu nhỏ ảnh",
+    "download": "Tải JPEG xuống",
+    "fileName": "hinh-anh.jpg",
+    "hint": "Ảnh được xử lý ngay trong trình duyệt của Quý khách. Nền trong suốt sẽ chuyển thành màu trắng khi chuyển sang JPEG.",
+    "noFile": "Quý khách vui lòng chọn ảnh.",
+    "kilobytes": "{value} kB",
+    "dimensions": "Kích thước",
+    "dimensionsValue": "{width} × {height} px",
+    "before": "Dung lượng ban đầu",
+    "change": "Thay đổi",
+    "percent": "{value}%",
+    "failed": "Không thể xử lý ảnh này."
+  }
+}
