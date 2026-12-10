@@ -10,7 +10,7 @@ const ADJUSTMENTS = ['brightness', 'contrast', 'saturation'];
 
 export default async function imageEditor() {
   const [{ state, save }, t] = await Promise.all([toolState('upravy-obrazku'), texts('upravy-obrazku')]);
-  const range = id => `<label class="field"><span>${t(id)} <output id="${id}-value" for="${id}">${t('percent', { n: 100 })}</output></span><input id="${id}" type="range" min="0" max="200" value="100"></label>`;
+  const range = id => `<label class="field" for="${id}"><span>${t(id)} <output id="${id}-value" for="${id}">${t('percent', { n: 100 })}</output></span><input id="${id}" type="range" min="0" max="200" value="100"></label>`;
   const checkbox = id => `<label><input id="${id}" type="checkbox"> ${t(id)}</label>`;
 
   root.innerHTML = panel(
