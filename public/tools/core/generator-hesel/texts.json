@@ -1,0 +1,26 @@
+{
+  "cs": {
+    "length": "Délka hesla",
+    "count": "Počet hesel",
+    "symbols": "Speciální znaky",
+    "digits": "Číslice",
+    "generate": "Vygenerovat",
+    "hint": "Hesla vznikají ve vašem prohlížeči pomocí kryptograficky bezpečného generátoru."
+  },
+  "en": {
+    "length": "Password length",
+    "count": "Number of passwords",
+    "symbols": "Special characters",
+    "digits": "Digits",
+    "generate": "Generate",
+    "hint": "Passwords are created in your browser using a cryptographically secure generator."
+  },
+  "vi": {
+    "length": "Độ dài mật khẩu",
+    "count": "Số lượng mật khẩu",
+    "symbols": "Ký tự đặc biệt",
+    "digits": "Chữ số",
+    "generate": "Tạo mật khẩu",
+    "hint": "Mật khẩu được tạo ngay trong trình duyệt của Quý khách bằng bộ tạo số ngẫu nhiên an toàn về mặt mật mã."
+  }
+}

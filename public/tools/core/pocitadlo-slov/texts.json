@@ -1,0 +1,41 @@
+{
+  "cs": {
+    "text": "Text",
+    "placeholder": "Vložte nebo napište text…",
+    "words_one": "{n} slovo",
+    "words_few": "{n} slova",
+    "words_many": "{n} slova",
+    "words_other": "{n} slov",
+    "characters": "Znaky včetně mezer",
+    "charactersNoSpaces": "Znaky bez mezer",
+    "sentences": "Věty (odhad)",
+    "reading": "Doba čtení",
+    "minutes": "{n} min"
+  },
+  "en": {
+    "text": "Text",
+    "placeholder": "Paste or type your text…",
+    "words_one": "{n} word",
+    "words_few": "{n} words",
+    "words_many": "{n} words",
+    "words_other": "{n} words",
+    "characters": "Characters with spaces",
+    "charactersNoSpaces": "Characters without spaces",
+    "sentences": "Sentences (estimate)",
+    "reading": "Reading time",
+    "minutes": "{n} min"
+  },
+  "vi": {
+    "text": "Văn bản",
+    "placeholder": "Quý khách dán hoặc nhập văn bản…",
+    "words_one": "{n} từ",
+    "words_few": "{n} từ",
+    "words_many": "{n} từ",
+    "words_other": "{n} từ",
+    "characters": "Số ký tự kể cả khoảng trắng",
+    "charactersNoSpaces": "Số ký tự không kể khoảng trắng",
+    "sentences": "Số câu (ước tính)",
+    "reading": "Thời gian đọc",
+    "minutes": "{n} phút"
+  }
+}

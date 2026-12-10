@@ -1,0 +1,30 @@
+{
+  "slug": "pocitadlo-slov",
+  "version": 1,
+  "title": "Počítadlo slov",
+  "description": "Spočítejte slova, znaky a odhad doby čtení.",
+  "inputs": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "words": { "type": "integer", "title": "Slova" },
+      "characters": { "type": "integer", "title": "Znaky včetně mezer (kódové body Unicode)" },
+      "charactersNoSpaces": { "type": "integer", "title": "Znaky bez mezer" },
+      "sentences": { "type": "integer", "title": "Věty (odhad)" },
+      "readingMinutes": { "type": "integer", "title": "Doba čtení (min, 220 slov za minutu)" }
+    }
+  },
+  "actions": [
+    { "id": "count", "function": "count", "title": "Spočítat slova a znaky", "input": { "type": "string", "title": "Text", "x-transient": true }, "output": "outputs" },
+    { "id": "readingMinutes", "function": "readingMinutes", "title": "Doba čtení z počtu slov", "input": { "type": "integer", "title": "Počet slov", "minimum": 0 }, "output": { "type": "integer" } }
+  ],
+  "state": { "persist": false, "sensitive": false, "note": "Text se nikam neukládá ani nevkládá do adresy: bývá dlouhý a může být soukromý, počítání je okamžité. Nástroj nemá žádné volby, deep link proto nemá parametry." },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

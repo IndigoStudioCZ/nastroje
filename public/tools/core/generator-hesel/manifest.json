@@ -1,0 +1,31 @@
+{
+  "slug": "generator-hesel",
+  "version": 1,
+  "title": "Generátor hesel",
+  "description": "Silná náhodná hesla vytvořená přímo ve vašem prohlížeči.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "length": { "type": "integer", "title": "Délka hesla", "default": 20, "minimum": 8, "maximum": 128, "x-param": "delka" },
+      "count": { "type": "integer", "title": "Počet hesel", "default": 3, "minimum": 1, "maximum": 10, "x-param": "pocet" },
+      "symbols": { "type": "integer", "title": "Speciální znaky (1 = ano, 0 = ne)", "enum": [0, 1], "default": 1, "x-param": "znaky" },
+      "digits": { "type": "integer", "title": "Číslice (1 = ano, 0 = ne)", "enum": [0, 1], "default": 1, "x-param": "cislice" }
+    },
+    "required": ["length", "count", "symbols", "digits"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "passwords": { "type": "array", "items": { "type": "string" }, "title": "Hesla", "x-sensitive": true }
+    }
+  },
+  "actions": [
+    { "id": "generate", "function": "generate", "title": "Vygenerovat hesla", "input": "inputs + randomInt(n) z kryptograficky bezpečného zdroje (fromUint32)", "output": "outputs.passwords" }
+  ],
+  "state": { "persist": false, "sensitive": true, "note": "Hesla se nikdy neukládají, nejsou v adrese ani v historii. Volby (délka, počet, sady znaků) nesou jen v adrese (?delka=32&znaky=0), do zařízení se neukládá nic." },
+  "randomness": "Vstřikovaná: web předá crypto.getRandomValues přes fromUint32 (rejection sampling, bez zkreslení modulem), testy pevnou posloupnost (generateFrom).",
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

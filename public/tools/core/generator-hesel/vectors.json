@@ -1,0 +1,291 @@
+{
+  "tool": "generator-hesel",
+  "note": "Testovací příklady: každá implementace musí pro args vrátit expect. Náhodu nahrazuje pevná posloupnost 32bitových čísel (generateFrom), čísla nad posledním celým násobkem velikosti abecedy se zahazují.",
+  "tolerance": 0,
+  "cases": [
+    {
+      "name": "výchozí volby",
+      "fn": "normalize",
+      "args": [
+        {
+          "length": 20,
+          "count": 3,
+          "symbols": 1,
+          "digits": 1
+        }
+      ],
+      "expect": {
+        "length": 20,
+        "count": 3,
+        "symbols": true,
+        "digits": true
+      }
+    },
+    {
+      "name": "pod rozsahem: nejkratší heslo 8, nejméně 1 heslo",
+      "fn": "normalize",
+      "args": [
+        {
+          "length": 3,
+          "count": 0,
+          "symbols": 0,
+          "digits": 0
+        }
+      ],
+      "expect": {
+        "length": 8,
+        "count": 1,
+        "symbols": false,
+        "digits": false
+      }
+    },
+    {
+      "name": "nad rozsahem: nejdelší heslo 128, nejvýš 10 hesel",
+      "fn": "normalize",
+      "args": [
+        {
+          "length": 500,
+          "count": 50,
+          "symbols": true,
+          "digits": false
+        }
+      ],
+      "expect": {
+        "length": 128,
+        "count": 10,
+        "symbols": true,
+        "digits": false
+      }
+    },
+    {
+      "name": "desetinná délka se usekne, prázdný počet = 1",
+      "fn": "normalize",
+      "args": [
+        {
+          "length": 20.9,
+          "count": "",
+          "symbols": 1,
+          "digits": 1
+        }
+      ],
+      "expect": {
+        "length": 20,
+        "count": 1,
+        "symbols": true,
+        "digits": true
+      }
+    },
+    {
+      "name": "abeceda se všemi sadami (65 znaků)",
+      "fn": "alphabet",
+      "args": [
+        {
+          "symbols": true,
+          "digits": true
+        }
+      ],
+      "expect": "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789!@#$%&*-_+="
+    },
+    {
+      "name": "všechny volitelné sady vypnuté: jen písmena (46 znaků)",
+      "fn": "alphabet",
+      "args": [
+        {
+          "symbols": false,
+          "digits": false
+        }
+      ],
+      "expect": "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ"
+    },
+    {
+      "name": "jen písmena popořadě",
+      "fn": "generateFrom",
+      "args": [
+        {
+          "length": 8,
+          "count": 1,
+          "symbols": 0,
+          "digits": 0
+        },
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "expect": [
+        "abcdefgh"
+      ]
+    },
+    {
+      "name": "hranice sad: číslice, speciální znaky, velká a malá písmena",
+      "fn": "generateFrom",
+      "args": [
+        {
+          "length": 8,
+          "count": 1,
+          "symbols": 1,
+          "digits": 1
+        },
+        [
+          46,
+          53,
+          54,
+          64,
+          45,
+          23,
+          22,
+          0
+        ]
+      ],
+      "expect": [
+        "29!=ZAza"
+      ]
+    },
+    {
+      "name": "speciální znaky bez číslic navazují hned na písmena",
+      "fn": "generateFrom",
+      "args": [
+        {
+          "length": 8,
+          "count": 1,
+          "symbols": 1,
+          "digits": 0
+        },
+        [
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          56
+        ]
+      ],
+      "expect": [
+        "!@#$%&*="
+      ]
+    },
+    {
+      "name": "čísla nad posledním násobkem 65 se zahodí",
+      "fn": "generateFrom",
+      "args": [
+        {
+          "length": 8,
+          "count": 1,
+          "symbols": 1,
+          "digits": 1
+        },
+        [
+          4294967295,
+          4294967235,
+          4294967234,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "expect": [
+        "=abcdefg"
+      ]
+    },
+    {
+      "name": "čísla větší než abeceda se berou modulo",
+      "fn": "generateFrom",
+      "args": [
+        {
+          "length": 8,
+          "count": 1,
+          "symbols": 0,
+          "digits": 0
+        },
+        [
+          46,
+          47,
+          91,
+          92
+        ]
+      ],
+      "expect": [
+        "abZaabZa"
+      ]
+    },
+    {
+      "name": "více hesel pokračuje v posloupnosti",
+      "fn": "generateFrom",
+      "args": [
+        {
+          "length": 8,
+          "count": 3,
+          "symbols": 0,
+          "digits": 0
+        },
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "expect": [
+        "abcdefgh",
+        "jkmnabcd",
+        "efghjkmn"
+      ]
+    },
+    {
+      "name": "příliš krátká délka a nulový počet se opraví",
+      "fn": "generateFrom",
+      "args": [
+        {
+          "length": 3,
+          "count": 0,
+          "symbols": 0,
+          "digits": 0
+        },
+        [
+          45
+        ]
+      ],
+      "expect": [
+        "ZZZZZZZZ"
+      ]
+    },
+    {
+      "name": "délka 10",
+      "fn": "generateFrom",
+      "args": [
+        {
+          "length": 10,
+          "count": 1,
+          "symbols": 0,
+          "digits": 0
+        },
+        [
+          22
+        ]
+      ],
+      "expect": [
+        "zzzzzzzzzz"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "formatovani-textu",
+  "version": 1,
+  "title": "Formátování textu",
+  "description": "Velká a malá písmena, nadbytečné mezery a prázdné řádky.",
+  "inputs": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "text": { "type": "string", "title": "Výsledek" }
+    }
+  },
+  "actions": [
+    { "id": "transform", "function": "transform", "title": "Upravit text", "input": { "type": "object", "properties": { "text": { "type": "string", "title": "Vstupní text", "x-transient": true }, "action": { "type": "string", "enum": ["upper", "lower", "title", "trim", "lines"], "x-labels": { "upper": "VELKÁ PÍSMENA", "lower": "malá písmena", "title": "Začátky Slov", "trim": "Odstranit nadbytečné mezery", "lines": "Odstranit prázdné řádky" } }, "locale": { "type": "string", "title": "Jazyk (BCP 47)", "default": "cs-CZ" } }, "required": ["text", "action", "locale"] }, "output": "outputs" },
+    { "id": "upper", "function": "upper", "title": "VELKÁ PÍSMENA" },
+    { "id": "lower", "function": "lower", "title": "malá písmena" },
+    { "id": "title", "function": "titleCase", "title": "Začátky Slov" },
+    { "id": "trim", "function": "collapseSpaces", "title": "Odstranit nadbytečné mezery" },
+    { "id": "lines", "function": "removeEmptyLines", "title": "Odstranit prázdné řádky" }
+  ],
+  "state": { "persist": false, "sensitive": false, "note": "Text se nikam neukládá ani nevkládá do adresy: vkládá se, upraví a zkopíruje, obnovovat ho není potřeba a může být soukromý. Nástroj nemá volby, deep link proto nemá parametry." },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": ["clipboard-write"],
+  "widget": "alternative"
+}

@@ -1,8 +1,47 @@
-// generator-hesel: uživatelské rozhraní nástroje (výpočty postupně do core/generator-hesel/logic.js)
-import { root, num, field, panel, result } from '../kit.js';
+// Generátor hesel: rozhraní nástroje. Skládání hesel je v core/generator-hesel/logic.js,
+// texty v core/generator-hesel/texts.json (cs, en, vi). Citlivý nástroj: hesla se nikdy neukládají,
+// nejsou v adrese ani v historii. Volby (délka, počet, sady znaků) nese jen adresa, zařízení si
+// nepamatuje nic (manifest: persist false, sensitive true), proto ani odkaz Zapomenout.
+import { root, num, field, panel, toolState, texts } from '../kit.js';
+import { generate, fromUint32, LIMITS } from '../core/generator-hesel/logic.js';
 
-export default function password() {
-  root.innerHTML=panel(`<div class="grid">${field('length','Délka hesla',20,'number','min="8" max="128" step="1"')}${field('count','Počet hesel',3,'number','min="1" max="10" step="1"')}</div><div class="actions"><label><input id="symbols" type="checkbox" checked> Speciální znaky</label><label><input id="digits" type="checkbox" checked> Číslice</label></div><div class="actions"><button class="button" id="generate">Vygenerovat</button></div><div id="passwords" class="result" style="overflow-wrap:anywhere"></div><p class="hint">Hesla vznikají ve vašem prohlížeči pomocí kryptograficky bezpečného generátoru.</p>`);
-  const choose=alphabet=>{let limit=Math.floor(256/alphabet.length)*alphabet.length,byte=new Uint8Array(1);do{crypto.getRandomValues(byte);}while(byte[0]>=limit);return alphabet[byte[0]%alphabet.length];};
-  const generate=()=>{let length=Math.min(128,Math.max(8,Math.floor(num('length')))),count=Math.min(10,Math.max(1,Math.floor(num('count')))),alphabet='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ';if(document.querySelector('#digits').checked)alphabet+='23456789';if(document.querySelector('#symbols').checked)alphabet+='!@#$%&*-_+=';document.querySelector('#passwords').replaceChildren(...Array.from({length:count},()=>{let p=document.createElement('p');p.textContent=Array.from({length},()=>choose(alphabet)).join('');return p;}));};document.querySelector('#generate').onclick=generate;generate();
+// kryptograficky bezpečná náhoda; zahazování čísel nad hranicí (bez zkreslení) řeší fromUint32
+const randomInt = fromUint32(() => crypto.getRandomValues(new Uint32Array(1))[0]);
+
+export default async function password() {
+  const [{ state, save }, t] = await Promise.all([toolState('generator-hesel'), texts('generator-hesel')]);
+  const limits = name => `min="${LIMITS[name][0]}" max="${LIMITS[name][1]}" step="1"`;
+  const checkbox = name => `<label><input id="${name}" type="checkbox"${state[name] ? ' checked' : ''}> ${t(name)}</label>`;
+
+  root.innerHTML = panel(
+    `<div class="grid">${field('length', t('length'), state.length, 'number', limits('length'))}${field('count', t('count'), state.count, 'number', limits('count'))}</div>` +
+    `<div class="actions">${checkbox('symbols')}${checkbox('digits')}</div>` +
+    `<div class="actions"><button class="button" id="generate">${t('generate')}</button></div>` +
+    `<div id="passwords" class="result" style="overflow-wrap:anywhere"></div>` +
+    `<p class="hint">${t('hint')}</p>`,
+  );
+
+  const readOptions = () => {
+    state.length = num('length');
+    state.count = num('count');
+    state.symbols = document.querySelector('#symbols').checked ? 1 : 0;
+    state.digits = document.querySelector('#digits').checked ? 1 : 0;
+  };
+  // změna voleb se propíše jen do adresy (deep link), hesla se generují až tlačítkem
+  root.addEventListener('change', () => {
+    readOptions();
+    save(state);
+  });
+
+  const render = () => {
+    readOptions();
+    const passwords = generate(state, randomInt).map(text => {
+      const line = document.createElement('p');
+      line.textContent = text;
+      return line;
+    });
+    document.querySelector('#passwords').replaceChildren(...passwords);
+  };
+  document.querySelector('#generate').addEventListener('click', render);
+  render();
 }
