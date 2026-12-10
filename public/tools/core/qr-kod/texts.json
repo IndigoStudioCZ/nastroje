@@ -1,0 +1,26 @@
+{
+  "cs": {
+    "text": "Odkaz nebo krátký text",
+    "download": "Stáhnout PNG",
+    "canvas": "Vygenerovaný QR kód",
+    "ready": "QR kód je připravený.",
+    "tooLong": "Text je pro QR kód příliš dlouhý.",
+    "filename": "qr-kod.png"
+  },
+  "en": {
+    "text": "Link or short text",
+    "download": "Download PNG",
+    "canvas": "Generated QR code",
+    "ready": "The QR code is ready.",
+    "tooLong": "The text is too long for a QR code.",
+    "filename": "qr-code.png"
+  },
+  "vi": {
+    "text": "Liên kết hoặc văn bản ngắn",
+    "download": "Tải xuống PNG",
+    "canvas": "Mã QR đã tạo",
+    "ready": "Mã QR đã sẵn sàng.",
+    "tooLong": "Văn bản quá dài để tạo mã QR.",
+    "filename": "ma-qr.png"
+  }
+}

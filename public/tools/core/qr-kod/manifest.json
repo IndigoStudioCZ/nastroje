@@ -1,0 +1,31 @@
+{
+  "slug": "qr-kod",
+  "version": 1,
+  "title": "QR kód",
+  "description": "Vytvořte QR kód z odkazu nebo textu a stáhněte ho jako PNG.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "text": { "type": "string", "title": "Odkaz nebo krátký text", "default": "https://indigostudio.cz", "maxLength": 500, "x-param": "text" }
+    },
+    "required": ["text"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "status": { "type": "string", "enum": ["empty", "ok", "too-long"], "title": "Stav" },
+      "bytes": { "type": "integer", "title": "Délka v bajtech UTF-8" },
+      "capacity": { "type": "integer", "title": "Kapacita v bajtech" }
+    }
+  },
+  "actions": [
+    { "id": "validate", "function": "validate", "title": "Zkontrolovat, jestli se text vejde do QR kódu", "input": "inputs.text + úroveň opravy chyb (M)", "output": "outputs" },
+    { "id": "layout", "function": "layout", "title": "Rozvržení modulů na plátno", "input": "počet modulů, strana plátna v px", "output": { "type": "object", "properties": { "cell": { "type": "integer" }, "offset": { "type": "integer" }, "size": { "type": "integer" } } } }
+  ],
+  "state": { "persist": true, "sensitive": false, "note": "Text QR kódu je krátký a je určený ke sdílení, pamatuje se a nese v adrese (?text=…)." },
+  "offline": "full",
+  "library": "/tools/qr.js — kódování QR (Kazuhiko Arase, MIT), úroveň opravy chyb M, UTF-8",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "full"
+}

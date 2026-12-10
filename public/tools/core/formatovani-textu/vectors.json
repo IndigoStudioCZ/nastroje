@@ -1,0 +1,85 @@
+{
+  "tool": "formatovani-textu",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. transform(text, akce, locale).",
+  "tolerance": 0,
+  "cases": [
+    {
+      "name": "velká písmena s diakritikou",
+      "fn": "transform",
+      "args": ["Příliš žluťoučký kůň", "upper", "cs-CZ"],
+      "expect": "PŘÍLIŠ ŽLUŤOUČKÝ KŮŇ"
+    },
+    {
+      "name": "malá písmena s diakritikou",
+      "fn": "transform",
+      "args": ["ÚPĚL ĎÁBELSKÉ ÓDY", "lower", "cs-CZ"],
+      "expect": "úpěl ďábelské ódy"
+    },
+    {
+      "name": "velké ß jsou dvě písmena",
+      "fn": "upper",
+      "args": ["Straße", "cs-CZ"],
+      "expect": "STRASSE"
+    },
+    {
+      "name": "začátky slov: nejdřív malá, mezery a řádky zůstanou",
+      "fn": "transform",
+      "args": ["dobrý DEN, jak  se máte?\nčeská republika", "title", "cs-CZ"],
+      "expect": "Dobrý Den, Jak  Se Máte?\nČeská Republika"
+    },
+    {
+      "name": "začátky slov: za spojovníkem a závorkou malé",
+      "fn": "titleCase",
+      "args": ["jean-luc (praha)", "cs-CZ"],
+      "expect": "Jean-luc (praha)"
+    },
+    {
+      "name": "začátky slov: emoji se nemění",
+      "fn": "transform",
+      "args": ["ahoj 👋 světe", "title", "cs-CZ"],
+      "expect": "Ahoj 👋 Světe"
+    },
+    {
+      "name": "začátky slov vietnamsky",
+      "fn": "transform",
+      "args": ["xin chào quý khách", "title", "vi-VN"],
+      "expect": "Xin Chào Quý Khách"
+    },
+    {
+      "name": "nadbytečné mezery a tabulátory",
+      "fn": "transform",
+      "args": ["  Ahoj \t  světe  \n   druhý   řádek  ", "trim", "cs-CZ"],
+      "expect": "Ahoj světe\ndruhý řádek"
+    },
+    {
+      "name": "nadbytečné mezery: prázdné řádky uprostřed zůstanou",
+      "fn": "collapseSpaces",
+      "args": ["a\n\n\nb"],
+      "expect": "a\n\n\nb"
+    },
+    {
+      "name": "prázdné řádky i řádky jen z mezer zmizí, odsazení zůstane",
+      "fn": "transform",
+      "args": ["první\n\n   \n\tdruhý\n\ntřetí\n", "lines", "cs-CZ"],
+      "expect": "první\n\tdruhý\ntřetí"
+    },
+    {
+      "name": "prázdný text",
+      "fn": "transform",
+      "args": ["", "upper", "cs-CZ"],
+      "expect": ""
+    },
+    {
+      "name": "prázdné řádky z prázdného textu",
+      "fn": "removeEmptyLines",
+      "args": [""],
+      "expect": ""
+    },
+    {
+      "name": "neznámá akce text nemění",
+      "fn": "transform",
+      "args": ["Beze Změny", "neznama", "cs-CZ"],
+      "expect": "Beze Změny"
+    }
+  ]
+}

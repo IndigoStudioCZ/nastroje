@@ -1,0 +1,91 @@
+{
+  "tool": "pocitadlo-slov",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Znak = kódový bod Unicode, bílé znaky = \\s v JavaScriptu (včetně nezlomitelné mezery).",
+  "tolerance": 0,
+  "cases": [
+    {
+      "name": "prázdný text",
+      "fn": "count",
+      "args": [""],
+      "expect": { "words": 0, "characters": 0, "charactersNoSpaces": 0, "sentences": 0, "readingMinutes": 1 }
+    },
+    {
+      "name": "jen bílé znaky",
+      "fn": "count",
+      "args": ["   \n\t "],
+      "expect": { "words": 0, "characters": 6, "charactersNoSpaces": 0, "sentences": 0, "readingMinutes": 1 }
+    },
+    {
+      "name": "česká diakritika je jeden znak",
+      "fn": "count",
+      "args": ["Příliš žluťoučký kůň úpěl ďábelské ódy."],
+      "expect": { "words": 6, "characters": 39, "charactersNoSpaces": 34, "sentences": 1, "readingMinutes": 1 }
+    },
+    {
+      "name": "více mezer a prázdné řádky",
+      "fn": "count",
+      "args": ["  jedna   dva\n\ntři  "],
+      "expect": { "words": 3, "characters": 20, "charactersNoSpaces": 11, "sentences": 0, "readingMinutes": 1 }
+    },
+    {
+      "name": "emoji je jeden znak a samo o sobě slovo",
+      "fn": "count",
+      "args": ["Ahoj 👋 světe 😀"],
+      "expect": { "words": 4, "characters": 14, "charactersNoSpaces": 11, "sentences": 0, "readingMinutes": 1 }
+    },
+    {
+      "name": "emoji s odstínem pleti jsou dva kódové body",
+      "fn": "count",
+      "args": ["👍🏽 ok"],
+      "expect": { "words": 2, "characters": 5, "charactersNoSpaces": 4, "sentences": 0, "readingMinutes": 1 }
+    },
+    {
+      "name": "zkratky se počítají jako konec věty (odhad)",
+      "fn": "count",
+      "args": ["Přijďte např. v 10 h. Děkujeme."],
+      "expect": { "words": 6, "characters": 31, "charactersNoSpaces": 26, "sentences": 3, "readingMinutes": 1 }
+    },
+    {
+      "name": "?! a tři tečky jsou jeden konec, desetinná tečka žádný",
+      "fn": "count",
+      "args": ["Opravdu?! Cena je 3.50 Kč... Ano!"],
+      "expect": { "words": 6, "characters": 33, "charactersNoSpaces": 28, "sentences": 3, "readingMinutes": 1 }
+    },
+    {
+      "name": "nezlomitelná mezera odděluje slova",
+      "fn": "count",
+      "args": ["100 Kč"],
+      "expect": { "words": 2, "characters": 6, "charactersNoSpaces": 5, "sentences": 0, "readingMinutes": 1 }
+    },
+    {
+      "name": "konec věty před koncem řádku",
+      "fn": "count",
+      "args": ["První věta.\nDruhá věta"],
+      "expect": { "words": 4, "characters": 22, "charactersNoSpaces": 19, "sentences": 1, "readingMinutes": 1 }
+    },
+    {
+      "name": "doba čtení: žádná slova = 1 minuta",
+      "fn": "readingMinutes",
+      "args": [0],
+      "expect": 1
+    },
+    {
+      "name": "doba čtení: 220 slov = 1 minuta",
+      "fn": "readingMinutes",
+      "args": [220],
+      "expect": 1
+    },
+    {
+      "name": "doba čtení: 221 slov = 2 minuty",
+      "fn": "readingMinutes",
+      "args": [221],
+      "expect": 2
+    },
+    {
+      "name": "doba čtení: 1000 slov = 5 minut",
+      "fn": "readingMinutes",
+      "args": [1000],
+      "expect": 5
+    }
+  ]
+}

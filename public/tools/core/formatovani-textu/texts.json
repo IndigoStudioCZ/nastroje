@@ -1,0 +1,41 @@
+{
+  "cs": {
+    "input": "Vstupní text",
+    "placeholder": "Vložte text…",
+    "upper": "VELKÁ PÍSMENA",
+    "lower": "malá písmena",
+    "title": "Začátky Slov",
+    "trim": "Odstranit nadbytečné mezery",
+    "lines": "Odstranit prázdné řádky",
+    "output": "Výsledek",
+    "copy": "Kopírovat výsledek",
+    "copied": "Zkopírováno.",
+    "copyFailed": "Kopírování se nezdařilo."
+  },
+  "en": {
+    "input": "Input text",
+    "placeholder": "Paste your text…",
+    "upper": "UPPERCASE",
+    "lower": "lowercase",
+    "title": "Title Case",
+    "trim": "Remove extra spaces",
+    "lines": "Remove empty lines",
+    "output": "Result",
+    "copy": "Copy result",
+    "copied": "Copied.",
+    "copyFailed": "Copying failed."
+  },
+  "vi": {
+    "input": "Văn bản đầu vào",
+    "placeholder": "Quý khách dán văn bản vào đây…",
+    "upper": "CHỮ IN HOA",
+    "lower": "chữ thường",
+    "title": "Viết Hoa Chữ Đầu",
+    "trim": "Xóa khoảng trắng thừa",
+    "lines": "Xóa dòng trống",
+    "output": "Kết quả",
+    "copy": "Sao chép kết quả",
+    "copied": "Đã sao chép.",
+    "copyFailed": "Không thể sao chép."
+  }
+}
