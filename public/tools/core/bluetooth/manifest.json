@@ -1,0 +1,34 @@
+{
+  "slug": "bluetooth",
+  "version": 1,
+  "title": "Bluetooth",
+  "description": "Vyhledejte zařízení Bluetooth LE a přečtěte jejich údaje.",
+  "inputs": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "outputs": {
+    "type": "object",
+    "title": "Údaje připojeného zařízení (jen zobrazené, nikdy uložené)",
+    "properties": {
+      "name": { "type": ["string", "null"], "title": "Název zařízení" },
+      "services": { "type": "array", "title": "Dostupné služby (klíče service.<klíč>, neznámé jako UUID)", "items": { "type": "string" } },
+      "battery": { "type": ["integer", "null"], "title": "Baterie (%)", "minimum": 0, "maximum": 100 },
+      "info": { "type": "object", "title": "Informace o zařízení (výrobce, model, firmware, hardware, software)", "additionalProperties": { "type": "string" } },
+      "heartRate": { "type": ["object", "null"], "title": "Tep: { bpm, contact, energy, rr (ms) }" }
+    }
+  },
+  "actions": [
+    { "id": "serviceName", "function": "serviceKey", "title": "Název standardní služby podle UUID", "input": "uuid (16bitové číslo nebo text)", "output": "klíč textu nebo null" },
+    { "id": "classify", "function": "classify", "title": "Druh charakteristiky (baterie, údaj o zařízení, tep, ostatní)", "input": "UUID služby, UUID charakteristiky" },
+    { "id": "readBattery", "function": "parseBatteryLevel", "title": "Přečíst úroveň baterie", "input": "bajty", "output": "outputs.battery" },
+    { "id": "readText", "function": "parseText", "title": "Přečíst text (výrobce, model…)", "input": "bajty", "output": "text" },
+    { "id": "readHeartRate", "function": "parseHeartRate", "title": "Přečíst měření tepu", "input": "bajty", "output": "outputs.heartRate" }
+  ],
+  "state": { "persist": false, "sensitive": true, "note": "Nalezená zařízení a jejich údaje se nikdy neukládají ani neodesílají." },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": ["bluetooth"],
+  "widget": "none"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "klakson",
+  "version": 1,
+  "title": "Klakson",
+  "description": "Zatrubte jako auto, kamion, vlak, loď nebo historický klaxon.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "volume": { "type": "integer", "title": "Hlasitost (%)", "default": 70, "minimum": 0, "maximum": 100, "x-param": "hlasitost" },
+      "pitch": { "type": "integer", "title": "Ladění (půltóny)", "default": 0, "minimum": -7, "maximum": 7, "x-param": "ladeni" },
+      "echo": { "type": "integer", "title": "Ozvěna mezi domy (0 = vypnuto, 1 = zapnuto)", "default": 0, "enum": [0, 1], "x-param": "ozvena" }
+    },
+    "required": ["volume", "pitch", "echo"]
+  },
+  "outputs": {
+    "type": "array",
+    "title": "Plán tónů klaksonu",
+    "items": {
+      "type": "object",
+      "properties": {
+        "start": { "type": "number", "title": "Začátek (s od stisku)" },
+        "duration": { "type": ["number", "null"], "title": "Délka (s), null = zní po dobu držení" },
+        "frequencies": { "type": "array", "title": "Tóny (Hz)", "items": { "type": "number" } }
+      }
+    }
+  },
+  "actions": [
+    { "id": "play", "function": "schedule", "title": "Zatroubit", "input": "id klaksonu (hornIds) a inputs.pitch", "output": "outputs" },
+    { "id": "pitch", "function": "pitchFactor", "title": "Násobek frekvence pro ladění", "input": "inputs.pitch" },
+    { "id": "volume", "function": "volumeGain", "title": "Zesílení pro hlasitost", "input": "inputs.volume" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": ["audio"],
+  "widget": "full"
+}

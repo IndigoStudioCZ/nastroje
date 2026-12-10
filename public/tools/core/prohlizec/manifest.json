@@ -1,0 +1,57 @@
+{
+  "slug": "prohlizec",
+  "version": 1,
+  "title": "Prohlížeč a zařízení",
+  "description": "Co o vašem zařízení ví prohlížeč a které funkce podporuje.",
+  "inputs": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "capabilities": {
+    "type": "object",
+    "description": "Údaje, které rozhraní zjistí v zařízení a předá funkci describe. Chybějící údaj = neuvedeno.",
+    "properties": {
+      "brands": { "type": "array", "title": "Značky prohlížeče (userAgentData.brands)", "items": { "type": "object", "properties": { "brand": { "type": "string" }, "version": { "type": "string" } } } },
+      "platform": { "type": "string", "title": "Systém" },
+      "languages": { "type": "array", "title": "Jazyky", "items": { "type": "string" } },
+      "timeZone": { "type": "string", "title": "Časové pásmo (IANA)" },
+      "cookieEnabled": { "type": "boolean", "title": "Cookies" },
+      "onLine": { "type": "boolean", "title": "Připojeno k internetu" },
+      "userAgent": { "type": "string", "title": "User agent" },
+      "screen": { "type": "object", "title": "Obrazovka", "properties": { "width": { "type": "number" }, "height": { "type": "number" }, "colorDepth": { "type": "number" }, "orientation": { "type": "string" } } },
+      "pixelRatio": { "type": "number", "title": "Hustota pixelů" },
+      "viewport": { "type": "object", "title": "Velikost okna stránky", "properties": { "width": { "type": "number" }, "height": { "type": "number" } } },
+      "darkMode": { "type": "boolean", "title": "Tmavý režim" },
+      "reducedMotion": { "type": "boolean", "title": "Omezit animace" },
+      "coarsePointer": { "type": "boolean", "title": "Hlavní ovládání dotykem" },
+      "maxTouchPoints": { "type": "number", "title": "Dotykové body" },
+      "hardwareConcurrency": { "type": "number", "title": "Vlákna procesoru" },
+      "deviceMemory": { "type": "number", "title": "Operační paměť (GB, dolní odhad)" },
+      "gpu": { "type": "string", "title": "Grafika" },
+      "connection": { "type": "object", "title": "Připojení", "properties": { "effectiveType": { "type": "string" }, "downlink": { "type": "number" }, "rtt": { "type": "number" } } },
+      "battery": { "type": "object", "title": "Baterie", "properties": { "level": { "type": "number", "minimum": 0, "maximum": 1 }, "charging": { "type": "boolean" } } },
+      "storageQuota": { "type": "number", "title": "Úložiště pro weby (B)" },
+      "features": { "type": "object", "title": "Podporované funkce", "additionalProperties": { "type": "boolean" } }
+    }
+  },
+  "outputs": {
+    "type": "array",
+    "title": "Sekce přehledu",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["browser", "screen", "device", "features"] },
+        "rows": { "type": "array", "title": "Řádky [klíč, hodnota]; hodnota null = neuvedeno, boolean = ano/ne, { text, … } = text value.<text>" }
+      }
+    }
+  },
+  "actions": [
+    { "id": "describe", "function": "describe", "title": "Přehled zařízení", "input": "capabilities", "output": "outputs" }
+  ],
+  "state": { "persist": false, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "none"
+}

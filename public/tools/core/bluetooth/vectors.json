@@ -1,0 +1,397 @@
+{
+  "tool": "bluetooth",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. UUID jako číslo jsou desítkově (6159 = 0x180F), bajty jako pole čísel 0–255.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "name": "128bitové UUID služby Baterie",
+      "fn": "shortUuid",
+      "args": [
+        "0000180f-0000-1000-8000-00805f9b34fb"
+      ],
+      "expect": 6159
+    },
+    {
+      "name": "128bitové UUID velkými písmeny",
+      "fn": "shortUuid",
+      "args": [
+        "0000180D-0000-1000-8000-00805F9B34FB"
+      ],
+      "expect": 6157
+    },
+    {
+      "name": "16bitové UUID jako číslo",
+      "fn": "shortUuid",
+      "args": [
+        10777
+      ],
+      "expect": 10777
+    },
+    {
+      "name": "16bitové UUID jako text 0x2a19",
+      "fn": "shortUuid",
+      "args": [
+        "0x2a19"
+      ],
+      "expect": 10777
+    },
+    {
+      "name": "vlastní 128bitové UUID výrobce (Nordic UART)",
+      "fn": "shortUuid",
+      "args": [
+        "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+      ],
+      "expect": null
+    },
+    {
+      "name": "32bitové UUID na základním UUID nemá 16bitovou podobu",
+      "fn": "shortUuid",
+      "args": [
+        "1234180f-0000-1000-8000-00805f9b34fb"
+      ],
+      "expect": null
+    },
+    {
+      "name": "prázdné UUID",
+      "fn": "shortUuid",
+      "args": [
+        ""
+      ],
+      "expect": null
+    },
+    {
+      "name": "číslo mimo 16 bitů",
+      "fn": "shortUuid",
+      "args": [
+        65536
+      ],
+      "expect": null
+    },
+    {
+      "name": "název služby Informace o zařízení",
+      "fn": "serviceKey",
+      "args": [
+        "0000180a-0000-1000-8000-00805f9b34fb"
+      ],
+      "expect": "deviceInformation"
+    },
+    {
+      "name": "neznámá 16bitová služba 0xFE9F",
+      "fn": "serviceKey",
+      "args": [
+        65183
+      ],
+      "expect": null
+    },
+    {
+      "name": "vlastní služba výrobce",
+      "fn": "serviceKey",
+      "args": [
+        "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+      ],
+      "expect": null
+    },
+    {
+      "name": "zobrazení UUID 0x180F",
+      "fn": "hex16",
+      "args": [
+        6159
+      ],
+      "expect": "0x180F"
+    },
+    {
+      "name": "zobrazení malého UUID s nulami",
+      "fn": "hex16",
+      "args": [
+        5
+      ],
+      "expect": "0x0005"
+    },
+    {
+      "name": "služby k vyžádání bez 0x1800 a 0x1801",
+      "fn": "optionalServices",
+      "args": [],
+      "expect": [
+        6146,
+        6147,
+        6148,
+        6149,
+        6152,
+        6153,
+        6154,
+        6157,
+        6159,
+        6160,
+        6164,
+        6166,
+        6168,
+        6170,
+        6172,
+        6173,
+        6182
+      ]
+    },
+    {
+      "name": "úroveň baterie ve službě Baterie",
+      "fn": "classify",
+      "args": [
+        "0000180f-0000-1000-8000-00805f9b34fb",
+        "00002a19-0000-1000-8000-00805f9b34fb"
+      ],
+      "expect": {
+        "kind": "battery"
+      }
+    },
+    {
+      "name": "výrobce ve službě Informace o zařízení",
+      "fn": "classify",
+      "args": [
+        "0000180a-0000-1000-8000-00805f9b34fb",
+        "00002a29-0000-1000-8000-00805f9b34fb"
+      ],
+      "expect": {
+        "kind": "info",
+        "key": "manufacturer"
+      }
+    },
+    {
+      "name": "měření tepu",
+      "fn": "classify",
+      "args": [
+        6157,
+        10807
+      ],
+      "expect": {
+        "kind": "heartRate"
+      }
+    },
+    {
+      "name": "úroveň baterie v cizí službě se jen vypíše",
+      "fn": "classify",
+      "args": [
+        "0000180a-0000-1000-8000-00805f9b34fb",
+        "00002a19-0000-1000-8000-00805f9b34fb"
+      ],
+      "expect": {
+        "kind": "other"
+      }
+    },
+    {
+      "name": "baterie 87 %",
+      "fn": "parseBatteryLevel",
+      "args": [
+        [
+          87
+        ]
+      ],
+      "expect": 87
+    },
+    {
+      "name": "baterie 100 % s bajtem navíc",
+      "fn": "parseBatteryLevel",
+      "args": [
+        [
+          100,
+          5
+        ]
+      ],
+      "expect": 100
+    },
+    {
+      "name": "baterie prázdná hodnota",
+      "fn": "parseBatteryLevel",
+      "args": [
+        []
+      ],
+      "expect": null
+    },
+    {
+      "name": "baterie neplatných 101 %",
+      "fn": "parseBatteryLevel",
+      "args": [
+        [
+          101
+        ]
+      ],
+      "expect": null
+    },
+    {
+      "name": "text s koncovými nulami",
+      "fn": "parseText",
+      "args": [
+        [
+          77,
+          105,
+          32,
+          66,
+          97,
+          110,
+          100,
+          0,
+          0
+        ]
+      ],
+      "expect": "Mi Band"
+    },
+    {
+      "name": "text UTF-8 s diakritikou",
+      "fn": "parseText",
+      "args": [
+        [
+          196,
+          140,
+          105,
+          112
+        ]
+      ],
+      "expect": "Čip"
+    },
+    {
+      "name": "prázdný text",
+      "fn": "parseText",
+      "args": [
+        []
+      ],
+      "expect": ""
+    },
+    {
+      "name": "tep 8 bitů bez dalších údajů",
+      "fn": "parseHeartRate",
+      "args": [
+        [
+          0,
+          72
+        ]
+      ],
+      "expect": {
+        "bpm": 72,
+        "contact": null,
+        "energy": null,
+        "rr": []
+      }
+    },
+    {
+      "name": "tep 16 bitů",
+      "fn": "parseHeartRate",
+      "args": [
+        [
+          1,
+          44,
+          1
+        ]
+      ],
+      "expect": {
+        "bpm": 300,
+        "contact": null,
+        "energy": null,
+        "rr": []
+      }
+    },
+    {
+      "name": "tep s kontaktem a intervalem RR",
+      "fn": "parseHeartRate",
+      "args": [
+        [
+          22,
+          60,
+          0,
+          4
+        ]
+      ],
+      "expect": {
+        "bpm": 60,
+        "contact": true,
+        "energy": null,
+        "rr": [
+          1000
+        ]
+      }
+    },
+    {
+      "name": "senzor bez kontaktu s kůží",
+      "fn": "parseHeartRate",
+      "args": [
+        [
+          4,
+          55
+        ]
+      ],
+      "expect": {
+        "bpm": 55,
+        "contact": false,
+        "energy": null,
+        "rr": []
+      }
+    },
+    {
+      "name": "tep s vydanou energií a dvěma RR",
+      "fn": "parseHeartRate",
+      "args": [
+        [
+          24,
+          70,
+          16,
+          0,
+          0,
+          2,
+          0,
+          3
+        ]
+      ],
+      "expect": {
+        "bpm": 70,
+        "contact": null,
+        "energy": 16,
+        "rr": [
+          500,
+          750
+        ]
+      }
+    },
+    {
+      "name": "zkrácený 16bitový tep",
+      "fn": "parseHeartRate",
+      "args": [
+        [
+          1,
+          80
+        ]
+      ],
+      "expect": null
+    },
+    {
+      "name": "jen bajt příznaků",
+      "fn": "parseHeartRate",
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expect": null
+    },
+    {
+      "name": "vlastnosti čtení a odběr",
+      "fn": "propertyList",
+      "args": [
+        {
+          "read": true,
+          "write": false,
+          "notify": true,
+          "indicate": true
+        }
+      ],
+      "expect": [
+        "read",
+        "notify"
+      ]
+    },
+    {
+      "name": "bez zobrazovaných vlastností",
+      "fn": "propertyList",
+      "args": [
+        {}
+      ],
+      "expect": []
+    }
+  ]
+}

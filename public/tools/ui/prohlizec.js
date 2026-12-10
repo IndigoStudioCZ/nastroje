@@ -1,22 +1,124 @@
-// prohlizec: uživatelské rozhraní nástroje (výpočty postupně do core/prohlizec/logic.js)
-import { root, nf, row, panel, escapeHtml } from '../kit.js';
+// Prohlížeč a zařízení: rozhraní nástroje. Údaje sbírá z navigator, screen a matchMedia,
+// přehled skládá core/prohlizec/logic.js, texty jsou v core/prohlizec/texts.json (cs, en, vi).
+// Nic se neukládá ani neodesílá.
+import { root, nf, row, escapeHtml, texts, embedded } from '../kit.js';
+import { describe } from '../core/prohlizec/logic.js';
+
+// Název grafické karty z WebGL; nedostupné WebGL = neuvedeno
+function gpuName() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    if (!gl) return null;
+    const name = gl.getParameter(gl.RENDERER);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return name;
+  } catch {
+    return null;
+  }
+}
+
+// Schopnosti zařízení jako prostý objekt pro describe()
+async function capabilities() {
+  const nav = navigator;
+  const media = query => matchMedia(query).matches;
+  const battery = await nav.getBattery?.().then(b => ({ level: b.level, charging: b.charging })).catch(() => null);
+  const estimate = await nav.storage?.estimate?.().catch(() => null);
+  return {
+    brands: nav.userAgentData?.brands ?? null,
+    platform: nav.userAgentData?.platform || nav.platform || null,
+    languages: nav.languages?.length ? [...nav.languages] : [nav.language],
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    cookieEnabled: nav.cookieEnabled,
+    onLine: nav.onLine,
+    userAgent: nav.userAgent,
+    screen: { width: screen.width, height: screen.height, colorDepth: screen.colorDepth, orientation: screen.orientation?.type ?? null },
+    pixelRatio: devicePixelRatio,
+    viewport: { width: innerWidth, height: innerHeight },
+    darkMode: media('(prefers-color-scheme: dark)'),
+    reducedMotion: media('(prefers-reduced-motion: reduce)'),
+    coarsePointer: media('(pointer: coarse)'),
+    maxTouchPoints: nav.maxTouchPoints ?? 0,
+    hardwareConcurrency: nav.hardwareConcurrency,
+    deviceMemory: nav.deviceMemory,
+    gpu: gpuName(),
+    connection: nav.connection ? { effectiveType: nav.connection.effectiveType, downlink: nav.connection.downlink, rtt: nav.connection.rtt } : null,
+    battery,
+    storageQuota: estimate?.quota ?? null,
+    features: {
+      bluetooth: 'bluetooth' in nav,
+      usb: 'usb' in nav,
+      serial: 'serial' in nav,
+      hid: 'hid' in nav,
+      nfc: 'NDEFReader' in window,
+      midi: 'requestMIDIAccess' in nav,
+      gamepads: 'getGamepads' in nav,
+      vibration: 'vibrate' in nav,
+      share: 'share' in nav,
+      clipboard: Boolean(nav.clipboard),
+      notifications: 'Notification' in window,
+      geolocation: 'geolocation' in nav,
+      camera: Boolean(nav.mediaDevices?.getUserMedia),
+      speechRecognition: 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window,
+      speechSynthesis: 'speechSynthesis' in window,
+      webauthn: 'PublicKeyCredential' in window,
+      payments: 'PaymentRequest' in window,
+      wakeLock: 'wakeLock' in nav,
+      fileSystem: 'showOpenFilePicker' in window,
+      eyeDropper: 'EyeDropper' in window,
+      webgpu: 'gpu' in nav,
+      wasm: typeof WebAssembly === 'object',
+      serviceWorker: 'serviceWorker' in nav,
+      containerQueries: CSS.supports('container-type: inline-size'),
+    },
+  };
+}
 
 export default async function deviceInfo() {
-  const nav = navigator, yes = ok => ok ? 'Ano' : 'Ne', media = q => matchMedia(q).matches;
-  const brands = nav.userAgentData?.brands?.filter(b => !/not.a.brand/i.test(b.brand)).map(b => `${b.brand} ${b.version}`).join(', ');
-  let gpu = 'Neuvedeno';
-  try { const gl = document.createElement('canvas').getContext('webgl'); if (gl) { gpu = gl.getParameter(gl.RENDERER); gl.getExtension('WEBGL_lose_context')?.loseContext(); } } catch {}
-  const battery = await nav.getBattery?.().then(b => `${Math.round(b.level * 100)} %${b.charging ? ', nabíjí se' : ''}`).catch(() => null);
-  const quota = await nav.storage?.estimate?.().then(s => `${nf.format(s.quota / 1024 ** 3)} GB`).catch(() => null);
-  const sections = [
-    ['Prohlížeč', [['Prohlížeč', brands || 'Neuvedeno'], ['Systém', nav.userAgentData?.platform || nav.platform || 'Neuvedeno'], ['Jazyky', (nav.languages || [nav.language]).join(', ')], ['Časové pásmo', Intl.DateTimeFormat().resolvedOptions().timeZone], ['Cookies', yes(nav.cookieEnabled)], ['Připojeno k internetu', yes(nav.onLine)], ['User agent', nav.userAgent]]],
-    ['Obrazovka', [['Rozlišení obrazovky', `${screen.width} × ${screen.height} px`], ['Hustota pixelů', `${nf.format(devicePixelRatio)}×`], ['Velikost okna stránky', `${innerWidth} × ${innerHeight} px`], ['Barevná hloubka', `${screen.colorDepth} bitů`], ['Orientace', screen.orientation?.type?.startsWith('portrait') ? 'Na výšku' : 'Na šířku'], ['Barevný režim', media('(prefers-color-scheme: dark)') ? 'Tmavý' : 'Světlý'], ['Omezit animace', yes(media('(prefers-reduced-motion: reduce)'))], ['Hlavní ovládání', media('(pointer: coarse)') ? 'Dotyk' : 'Myš nebo touchpad'], ['Dotykové body', nav.maxTouchPoints ?? 0]]],
-    ['Zařízení', [['Vlákna procesoru', nav.hardwareConcurrency || 'Neuvedeno'], ['Operační paměť', nav.deviceMemory ? `alespoň ${nav.deviceMemory} GB` : 'Neuvedeno'], ['Grafika', gpu], ['Připojení', nav.connection ? `${nav.connection.effectiveType || '?'}, přibližně ${nav.connection.downlink} Mb/s, odezva ${nav.connection.rtt} ms` : 'Neuvedeno'], ['Baterie', battery || 'Neuvedeno'], ['Úložiště pro weby', quota || 'Neuvedeno']]],
-    ['Podporované funkce', [['Bluetooth (Web Bluetooth)', 'bluetooth' in nav], ['USB (WebUSB)', 'usb' in nav], ['Sériový port (Web Serial)', 'serial' in nav], ['Vstupní zařízení (WebHID)', 'hid' in nav], ['NFC (Web NFC)', 'NDEFReader' in window], ['MIDI', 'requestMIDIAccess' in nav], ['Herní ovladače', 'getGamepads' in nav], ['Vibrace', 'vibrate' in nav], ['Sdílení (Web Share)', 'share' in nav], ['Schránka', Boolean(nav.clipboard)], ['Oznámení', 'Notification' in window], ['Poloha', 'geolocation' in nav], ['Kamera a mikrofon', Boolean(nav.mediaDevices?.getUserMedia)], ['Rozpoznávání řeči', 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window], ['Předčítání textu', 'speechSynthesis' in window], ['Přístupové klíče (WebAuthn)', 'PublicKeyCredential' in window], ['Platby (Payment Request)', 'PaymentRequest' in window], ['Zabránit uspání (Wake Lock)', 'wakeLock' in nav], ['Práce se soubory na disku', 'showOpenFilePicker' in window], ['Kapátko barev', 'EyeDropper' in window], ['WebGPU', 'gpu' in nav], ['WebAssembly', typeof WebAssembly === 'object'], ['Práce offline (Service Worker)', 'serviceWorker' in nav], ['Container queries', CSS.supports('container-type: inline-size')]].map(([n, ok]) => [n, yes(ok)])],
-  ];
+  const [t, caps] = await Promise.all([texts('prohlizec'), capabilities()]);
+
+  // Hodnota řádku jako text; rozměry v pixelech bez oddělovače tisíců (1920 × 1080 px)
+  const format = value => {
+    if (value === null || value === undefined) return t('value.unknown');
+    if (typeof value === 'boolean') return t(value ? 'value.yes' : 'value.no');
+    if (typeof value === 'number') return nf.format(value);
+    if (typeof value === 'string') return value;
+    const { text, ...vars } = value;
+    const shown = Object.fromEntries(Object.entries(vars).map(([key, v]) => [
+      key,
+      typeof v !== 'number' ? v : key === 'width' || key === 'height' ? String(v) : nf.format(v),
+    ]));
+    return t(`value.${text}`, shown);
+  };
+  const sections = describe(caps).map(section => ({
+    heading: t(`section.${section.id}`),
+    rows: section.rows.map(([key, value]) => [t(`row.${key}`), format(value)]),
+  }));
+
   // V náhledu na rozcestníku je rozbalená jen první sekce, aby karta nebyla příliš vysoká.
-  const embed = document.body.classList.contains('embed');
-  root.innerHTML=sections.map(([heading, rows], i) => `<details class="panel"${embed && i ? '' : ' open'}><summary><h2>${heading}</h2></summary><div class="breakdown${rows.length > 12 ? ' columns' : ''}">${rows.map(([n, v]) => row(n, escapeHtml(v))).join('')}</div></details>`).join('')+`<div class="actions"><button id="copy" class="button">Kopírovat přehled</button>${'vibrate' in nav ? '<button id="vibrate" class="button secondary">Vyzkoušet vibraci</button>' : ''}<span id="status" class="status" role="status"></span></div><p class="note">Údaje zjišťuje jen váš prohlížeč, stránka je nikam neodesílá. V náhledu na rozcestníku odpovídá velikost okna velikosti náhledu.</p>`;
-  document.querySelector('#copy').onclick = async () => { try { await nav.clipboard.writeText(sections.map(([h, rows]) => `${h}\n${rows.map(([n, v]) => `${n}: ${v}`).join('\n')}`).join('\n\n')); document.querySelector('#status').textContent = 'Zkopírováno.'; } catch { document.querySelector('#status').textContent = 'Kopírování se nezdařilo.'; } };
-  document.querySelector('#vibrate')?.addEventListener('click', () => nav.vibrate(200));
+  const panels = sections.map(({ heading, rows }, i) =>
+    `<details class="panel"${embedded && i ? '' : ' open'}>` +
+      `<summary><h2>${escapeHtml(heading)}</h2></summary>` +
+      `<div class="breakdown${rows.length > 12 ? ' columns' : ''}">${rows.map(([name, value]) => row(escapeHtml(name), escapeHtml(value))).join('')}</div>` +
+    `</details>`,
+  );
+  const canVibrate = 'vibrate' in navigator;
+  root.innerHTML = panels.join('') +
+    `<div class="actions">` +
+      `<button id="copy" class="button">${t('copy')}</button>` +
+      (canVibrate ? `<button id="vibrate" class="button secondary">${t('vibrate')}</button>` : '') +
+      `<span id="status" class="status" role="status"></span>` +
+    `</div>` +
+    `<p class="note">${t('note')}</p>`;
+
+  const status = document.querySelector('#status');
+  document.querySelector('#copy').addEventListener('click', async () => {
+    const text = sections.map(({ heading, rows }) => `${heading}\n${rows.map(([name, value]) => `${name}: ${value}`).join('\n')}`).join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = t('copied');
+    } catch {
+      status.textContent = t('copyFailed');
+    }
+  });
+  document.querySelector('#vibrate')?.addEventListener('click', () => navigator.vibrate(200));
 }
