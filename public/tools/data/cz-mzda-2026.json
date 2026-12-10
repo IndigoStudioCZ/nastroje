@@ -1,0 +1,27 @@
+{
+  "id": "cz-mzda-2026",
+  "title": "Parametry výpočtu čisté mzdy v ČR pro rok 2026 (zaměstnanec, pracovní poměr)",
+  "version": "2026-01-01",
+  "validFrom": "2026-01-01",
+  "source": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/zamestnanci-zamestnavatele/obecne-informace",
+  "sources": {
+    "tax": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/zamestnanci-zamestnavatele/obecne-informace",
+    "social": "https://www.cssz.gov.cz/web/cz/placeni-pojistneho-snadne-a-prehledne",
+    "health": "https://www.vzp.cz/platci/informace/povinnosti-platcu-metodika/2-4-platce-pojistneho-zamestnavatel"
+  },
+  "socialInsuranceRate": 0.071,
+  "healthInsuranceRate": 0.045,
+  "taxBaseRounding": 100,
+  "taxRate": 0.15,
+  "higherTaxRate": 0.23,
+  "averageWage": 48967,
+  "higherTaxThreshold": 146901,
+  "taxpayerDiscount": 2570,
+  "notes": {
+    "socialInsuranceRate": "Sociální pojištění zaměstnance: 6,5 % důchodové + 0,6 % nemocenské, zaokrouhleno na celé koruny nahoru.",
+    "healthInsuranceRate": "Zdravotní pojištění zaměstnance: třetina z 13,5 %, zaokrouhleno na celé koruny nahoru (shodné se třetinou zaokrouhleného celku).",
+    "taxBaseRounding": "Základ pro zálohu na daň se zaokrouhluje na celé stokoruny nahoru.",
+    "higherTaxThreshold": "Měsíční hranice pro sazbu 23 % = 3× průměrná mzda (nařízení vlády 365/2025 Sb.: 48 967 Kč).",
+    "taxpayerDiscount": "Sleva na poplatníka 30 840 Kč ročně = 2 570 Kč měsíčně, jen s podepsaným prohlášením poplatníka."
+  }
+}

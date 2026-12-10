@@ -1,0 +1,32 @@
+{
+  "slug": "splatky",
+  "version": 1,
+  "title": "Splátky",
+  "description": "Orientační výpočet měsíční splátky úvěru.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "principal": { "type": "number", "title": "Výše úvěru", "default": 1000000, "x-param": "uver" },
+      "rate": { "type": "number", "title": "Roční úrok (%)", "default": 5, "x-param": "urok" },
+      "years": { "type": "number", "title": "Doba splácení (roky)", "default": 10, "x-param": "roky" }
+    },
+    "required": ["principal", "rate", "years"]
+  },
+  "outputs": {
+    "type": ["object", "null"],
+    "properties": {
+      "months": { "type": "integer", "title": "Počet měsíčních splátek" },
+      "payment": { "type": "number", "title": "Měsíční splátka" },
+      "total": { "type": "number", "title": "Celkem zaplatíte" },
+      "interest": { "type": "number", "title": "Úroky celkem" }
+    }
+  },
+  "actions": [
+    { "id": "calculate", "function": "loanPayment", "title": "Spočítat splátku", "input": "inputs", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

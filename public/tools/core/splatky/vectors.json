@@ -1,0 +1,179 @@
+{
+  "tool": "splatky",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. Počet splátek = round(roky × 12), anuita P × r / (1 − (1 + r)^−n), r = roční úrok / 1200; při nulovém úroku P / n; null = méně než jedna splátka.",
+  "tolerance": 0.000001,
+  "cases": [
+    {
+      "name": "výchozí: 1 000 000 Kč, 5 %, 10 let",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 1000000,
+          "rate": 5,
+          "years": 10
+        }
+      ],
+      "expect": {
+        "months": 120,
+        "payment": 10606.55152390755,
+        "total": 1272786.182868906,
+        "interest": 272786.18286890606
+      }
+    },
+    {
+      "name": "hypotéka 3 000 000 Kč, 4,5 %, 30 let",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 3000000,
+          "rate": 4.5,
+          "years": 30
+        }
+      ],
+      "expect": {
+        "months": 360,
+        "payment": 15200.559294776574,
+        "total": 5472201.346119567,
+        "interest": 2472201.346119567
+      }
+    },
+    {
+      "name": "1 rok 12 % (1 % měsíčně)",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 100000,
+          "rate": 12,
+          "years": 1
+        }
+      ],
+      "expect": {
+        "months": 12,
+        "payment": 8884.878867834166,
+        "total": 106618.54641401,
+        "interest": 6618.546414009994
+      }
+    },
+    {
+      "name": "nulový úrok: jistina děleno měsíci",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 1200000,
+          "rate": 0,
+          "years": 10
+        }
+      ],
+      "expect": {
+        "months": 120,
+        "payment": 10000,
+        "total": 1200000,
+        "interest": 0
+      }
+    },
+    {
+      "name": "jedna splátka: jistina + měsíční úrok",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 10000,
+          "rate": 12,
+          "years": 0.08333333333333333
+        }
+      ],
+      "expect": {
+        "months": 1,
+        "payment": 10099.99999999999,
+        "total": 10099.99999999999,
+        "interest": 99.9999999999909
+      }
+    },
+    {
+      "name": "2,5 roku = 30 splátek bez úroku",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 30000,
+          "rate": 0,
+          "years": 2.5
+        }
+      ],
+      "expect": {
+        "months": 30,
+        "payment": 1000,
+        "total": 30000,
+        "interest": 0
+      }
+    },
+    {
+      "name": "půl roku = 6 splátek",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 60000,
+          "rate": 6,
+          "years": 0.5
+        }
+      ],
+      "expect": {
+        "months": 6,
+        "payment": 10175.727338646622,
+        "total": 61054.36403187973,
+        "interest": 1054.3640318797334
+      }
+    },
+    {
+      "name": "nulový úvěr",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 0,
+          "rate": 5,
+          "years": 10
+        }
+      ],
+      "expect": {
+        "months": 120,
+        "payment": 0,
+        "total": 0,
+        "interest": 0
+      }
+    },
+    {
+      "name": "doba pod půl měsíce: bez výsledku",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 100000,
+          "rate": 5,
+          "years": 0.04
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "nula let: bez výsledku",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 100000,
+          "rate": 5,
+          "years": 0
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "záporná doba: bez výsledku",
+      "fn": "loanPayment",
+      "args": [
+        {
+          "principal": 100000,
+          "rate": 5,
+          "years": -1
+        }
+      ],
+      "expect": null
+    }
+  ]
+}

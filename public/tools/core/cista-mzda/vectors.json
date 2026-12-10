@@ -1,0 +1,326 @@
+{
+  "tool": "cista-mzda",
+  "note": "Testovací příklady: každá implementace musí pro args vrátit expect. Druhý argument jsou referenční data (data/cz-mzda-2026.json). Očekávané hodnoty jsou spočtené ručně podle pravidel ČR 2026: pojistné 7,1 % a 4,5 % na celé koruny nahoru, základ zálohy na stokoruny nahoru, 15 % do 146 901 Kč a 23 % nad, záloha na koruny nahoru, sleva 2 570 Kč nejvýš do nuly.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "výchozí 45 000 Kč s prohlášením",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 45000,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 45000,
+        "socialInsurance": 3195,
+        "healthInsurance": 2025,
+        "taxBase": 45000,
+        "tax": 6750,
+        "discount": 2570,
+        "taxAdvance": 4180,
+        "net": 35600
+      }
+    },
+    {
+      "name": "45 000 Kč bez prohlášení (bez slevy)",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 45000,
+          "declaration": "no"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 45000,
+        "socialInsurance": 3195,
+        "healthInsurance": 2025,
+        "taxBase": 45000,
+        "tax": 6750,
+        "discount": 0,
+        "taxAdvance": 6750,
+        "net": 33030
+      }
+    },
+    {
+      "name": "minimální mzda 2026 (22 400 Kč)",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 22400,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 22400,
+        "socialInsurance": 1591,
+        "healthInsurance": 1008,
+        "taxBase": 22400,
+        "tax": 3360,
+        "discount": 2570,
+        "taxAdvance": 790,
+        "net": 19011
+      }
+    },
+    {
+      "name": "sleva vyšší než daň: záloha nula",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 15000,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 15000,
+        "socialInsurance": 1065,
+        "healthInsurance": 675,
+        "taxBase": 15000,
+        "tax": 2250,
+        "discount": 2570,
+        "taxAdvance": 0,
+        "net": 13260
+      }
+    },
+    {
+      "name": "zaokrouhlení pojistného a základu nahoru",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 45001,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 45001,
+        "socialInsurance": 3196,
+        "healthInsurance": 2026,
+        "taxBase": 45100,
+        "tax": 6765,
+        "discount": 2570,
+        "taxAdvance": 4195,
+        "net": 35584
+      }
+    },
+    {
+      "name": "těsně pod hranicí 23 %",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 146900,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 146900,
+        "socialInsurance": 10430,
+        "healthInsurance": 6611,
+        "taxBase": 146900,
+        "tax": 22035,
+        "discount": 2570,
+        "taxAdvance": 19465,
+        "net": 110394
+      }
+    },
+    {
+      "name": "na hranici: zaokrouhlený základ ji přesáhne",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 146901,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 146901,
+        "socialInsurance": 10430,
+        "healthInsurance": 6611,
+        "taxBase": 147000,
+        "tax": 22058,
+        "discount": 2570,
+        "taxAdvance": 19488,
+        "net": 110372
+      }
+    },
+    {
+      "name": "nad hranicí 23 % (200 000 Kč)",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 200000,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 200000,
+        "socialInsurance": 14200,
+        "healthInsurance": 9000,
+        "taxBase": 200000,
+        "tax": 34248,
+        "discount": 2570,
+        "taxAdvance": 31678,
+        "net": 145122
+      }
+    },
+    {
+      "name": "nad hranicí bez prohlášení",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 200000,
+          "declaration": "no"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 200000,
+        "socialInsurance": 14200,
+        "healthInsurance": 9000,
+        "taxBase": 200000,
+        "tax": 34248,
+        "discount": 0,
+        "taxAdvance": 34248,
+        "net": 142552
+      }
+    },
+    {
+      "name": "nulová mzda",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 0,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 0,
+        "socialInsurance": 0,
+        "healthInsurance": 0,
+        "taxBase": 0,
+        "tax": 0,
+        "discount": 2570,
+        "taxAdvance": 0,
+        "net": 0
+      }
+    },
+    {
+      "name": "záporná mzda se počítá jako nula",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": -5000,
+          "declaration": "no"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 146901,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 0,
+        "socialInsurance": 0,
+        "healthInsurance": 0,
+        "taxBase": 0,
+        "tax": 0,
+        "discount": 0,
+        "taxAdvance": 0,
+        "net": 0
+      }
+    }
+  ]
+}

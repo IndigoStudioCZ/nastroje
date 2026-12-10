@@ -1,0 +1,18 @@
+{
+  "tool": "uroky",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. Složené: P × (1 + r)^roky, jednoduché: P × (1 + r × roky); null = výpočet bez konečného výsledku.",
+  "tolerance": 1e-6,
+  "cases": [
+    { "name": "výchozí: složené 5 % na 5 let", "fn": "interest", "args": [{ "principal": 100000, "rate": 5, "years": 5, "kind": "compound" }], "expect": { "total": 127628.15625, "interest": 27628.15625 } },
+    { "name": "jednoduché 5 % na 5 let", "fn": "interest", "args": [{ "principal": 100000, "rate": 5, "years": 5, "kind": "simple" }], "expect": { "total": 125000, "interest": 25000 } },
+    { "name": "nulový úrok", "fn": "interest", "args": [{ "principal": 100000, "rate": 0, "years": 10, "kind": "compound" }], "expect": { "total": 100000, "interest": 0 } },
+    { "name": "nula let", "fn": "interest", "args": [{ "principal": 100000, "rate": 5, "years": 0, "kind": "compound" }], "expect": { "total": 100000, "interest": 0 } },
+    { "name": "jeden rok: složené = jednoduché", "fn": "interest", "args": [{ "principal": 2000, "rate": 10, "years": 1, "kind": "compound" }], "expect": { "total": 2200, "interest": 200 } },
+    { "name": "složené půl roku 21 %: odmocnina z 1,21", "fn": "interest", "args": [{ "principal": 1000, "rate": 21, "years": 0.5, "kind": "compound" }], "expect": { "total": 1100, "interest": 100 } },
+    { "name": "jednoduché půl roku", "fn": "interest", "args": [{ "principal": 1000, "rate": 21, "years": 0.5, "kind": "simple" }], "expect": { "total": 1105, "interest": 105 } },
+    { "name": "záporný úrok −2 % na 3 roky", "fn": "interest", "args": [{ "principal": 100000, "rate": -2, "years": 3, "kind": "compound" }], "expect": { "total": 94119.2, "interest": -5880.8 } },
+    { "name": "nulová částka", "fn": "interest", "args": [{ "principal": 0, "rate": 5, "years": 5, "kind": "compound" }], "expect": { "total": 0, "interest": 0 } },
+    { "name": "složené −150 % na půl roku: bez výsledku", "fn": "interest", "args": [{ "principal": 1000, "rate": -150, "years": 0.5, "kind": "compound" }], "expect": null },
+    { "name": "složené −100 % se zápornými roky: bez výsledku", "fn": "interest", "args": [{ "principal": 1000, "rate": -100, "years": -1, "kind": "compound" }], "expect": null }
+  ]
+}

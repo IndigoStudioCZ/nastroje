@@ -1,0 +1,35 @@
+{
+  "slug": "cista-mzda",
+  "version": 1,
+  "title": "Čistá mzda",
+  "description": "Orientační výpočet čisté mzdy pro běžný pracovní poměr v ČR v roce 2026.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "gross": { "type": "number", "title": "Hrubá měsíční mzda", "default": 45000, "x-param": "hruba" },
+      "declaration": { "type": "string", "title": "Prohlášení poplatníka", "enum": ["yes", "no"], "default": "yes", "x-param": "prohlaseni", "x-labels": { "yes": "Podepsané", "no": "Nepodepsané" } }
+    },
+    "required": ["gross", "declaration"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "gross": { "type": "number", "title": "Hrubá mzda (nezáporná)" },
+      "socialInsurance": { "type": "integer", "title": "Sociální pojištění" },
+      "healthInsurance": { "type": "integer", "title": "Zdravotní pojištění" },
+      "taxBase": { "type": "integer", "title": "Základ pro zálohu na daň" },
+      "tax": { "type": "integer", "title": "Záloha na daň před slevou" },
+      "discount": { "type": "integer", "title": "Sleva na poplatníka" },
+      "taxAdvance": { "type": "integer", "title": "Záloha na daň po slevě" },
+      "net": { "type": "number", "title": "Čistá mzda" }
+    }
+  },
+  "actions": [
+    { "id": "calculate", "function": "netSalary", "title": "Spočítat čistou mzdu", "input": "inputs + cz-mzda-2026", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": ["cz-mzda-2026"],
+  "permissions": [],
+  "widget": "alternative"
+}

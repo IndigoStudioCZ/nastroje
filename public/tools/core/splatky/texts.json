@@ -1,0 +1,29 @@
+{
+  "cs": {
+    "principal": "Výše úvěru",
+    "rate": "Roční úrok (%)",
+    "years": "Doba splácení (roky)",
+    "total": "Celkem zaplatíte",
+    "interest": "Úroky celkem",
+    "noTerm": "Zadejte dobu splácení.",
+    "note": "Anuitní splácení se stálou sazbou; bez poplatků a pojištění. Skutečná nabídka banky se může lišit."
+  },
+  "en": {
+    "principal": "Loan amount",
+    "rate": "Annual interest rate (%)",
+    "years": "Loan term (years)",
+    "total": "Total you pay",
+    "interest": "Total interest",
+    "noTerm": "Enter the loan term.",
+    "note": "Fixed monthly payments at a fixed rate, without fees or insurance. An actual bank offer may differ."
+  },
+  "vi": {
+    "principal": "Số tiền vay",
+    "rate": "Lãi suất năm (%)",
+    "years": "Thời hạn trả nợ (năm)",
+    "total": "Tổng số tiền phải trả",
+    "interest": "Tổng tiền lãi",
+    "noTerm": "Quý khách vui lòng nhập thời hạn trả nợ.",
+    "note": "Trả góp đều hằng tháng với lãi suất cố định, chưa gồm phí và bảo hiểm. Đề nghị thực tế của ngân hàng có thể khác."
+  }
+}
