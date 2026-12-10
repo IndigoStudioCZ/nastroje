@@ -1,0 +1,1971 @@
+{
+  "note": "Generuje scripts/registry.mjs, ručně neupravovat.",
+  "languages": [
+    "cs",
+    "en",
+    "vi"
+  ],
+  "tools": [
+    {
+      "slug": "kalkulacka",
+      "url": "https://kalkulacka.indigostudio.cz/",
+      "group": {
+        "cs": "Výpočty",
+        "en": "Calculations",
+        "vi": "Tính toán"
+      },
+      "title": {
+        "cs": "Kalkulačka",
+        "en": "Calculator",
+        "vi": "Máy tính"
+      },
+      "description": {
+        "cs": "Rychlé výpočty přímo v prohlížeči.",
+        "en": "Quick calculations right in your browser.",
+        "vi": "Tính toán nhanh ngay trên trình duyệt."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/kalkulacka/manifest.json",
+      "logic": "/tools/core/kalkulacka/logic.js",
+      "texts": "/tools/core/kalkulacka/texts.json",
+      "vectors": "/tools/core/kalkulacka/vectors.json",
+      "files": [
+        "/tools/ui/kalkulacka.js",
+        "/tools/core/kalkulacka/logic.js",
+        "/tools/core/kalkulacka/manifest.json",
+        "/tools/core/kalkulacka/texts.json"
+      ]
+    },
+    {
+      "slug": "procenta",
+      "url": "https://procenta.indigostudio.cz/",
+      "group": {
+        "cs": "Výpočty",
+        "en": "Calculations",
+        "vi": "Tính toán"
+      },
+      "title": {
+        "cs": "Procenta",
+        "en": "Percentages",
+        "vi": "Phần trăm"
+      },
+      "description": {
+        "cs": "Vypočítejte procenta, změnu i podíl.",
+        "en": "Work out percentages, changes and shares.",
+        "vi": "Tính phần trăm, mức thay đổi và tỷ lệ."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "presets",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/procenta/manifest.json",
+      "logic": "/tools/core/procenta/logic.js",
+      "texts": "/tools/core/procenta/texts.json",
+      "vectors": "/tools/core/procenta/vectors.json",
+      "files": [
+        "/tools/ui/procenta.js",
+        "/tools/core/procenta/logic.js",
+        "/tools/core/procenta/manifest.json",
+        "/tools/core/procenta/texts.json"
+      ]
+    },
+    {
+      "slug": "trojclenka",
+      "url": "https://trojclenka.indigostudio.cz/",
+      "group": {
+        "cs": "Výpočty",
+        "en": "Calculations",
+        "vi": "Tính toán"
+      },
+      "title": {
+        "cs": "Trojčlenka",
+        "en": "Rule of three",
+        "vi": "Quy tắc tam suất"
+      },
+      "description": {
+        "cs": "Přímá i nepřímá úměra bez zdržování.",
+        "en": "Direct and inverse proportion in seconds.",
+        "vi": "Tỷ lệ thuận và tỷ lệ nghịch trong vài giây."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "presets",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/trojclenka/manifest.json",
+      "logic": "/tools/core/trojclenka/logic.js",
+      "texts": "/tools/core/trojclenka/texts.json",
+      "vectors": "/tools/core/trojclenka/vectors.json",
+      "files": [
+        "/tools/ui/trojclenka.js",
+        "/tools/core/trojclenka/logic.js",
+        "/tools/core/trojclenka/manifest.json",
+        "/tools/core/trojclenka/texts.json"
+      ]
+    },
+    {
+      "slug": "dph",
+      "url": "https://dph.indigostudio.cz/",
+      "group": {
+        "cs": "Výpočty",
+        "en": "Calculations",
+        "vi": "Tính toán"
+      },
+      "title": {
+        "cs": "DPH",
+        "en": "Czech VAT",
+        "vi": "Thuế GTGT Séc"
+      },
+      "description": {
+        "cs": "Přičtěte nebo odečtěte českou DPH.",
+        "en": "Add or remove Czech VAT.",
+        "vi": "Cộng hoặc trừ thuế GTGT của Séc."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "presets",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [
+        "cz-dph"
+      ],
+      "manifest": "/tools/core/dph/manifest.json",
+      "logic": "/tools/core/dph/logic.js",
+      "texts": "/tools/core/dph/texts.json",
+      "vectors": "/tools/core/dph/vectors.json",
+      "files": [
+        "/tools/ui/dph.js",
+        "/tools/core/dph/logic.js",
+        "/tools/core/dph/manifest.json",
+        "/tools/core/dph/texts.json",
+        "/tools/data/cz-dph.json"
+      ]
+    },
+    {
+      "slug": "spropitne",
+      "url": "https://spropitne.indigostudio.cz/",
+      "group": {
+        "cs": "Výpočty",
+        "en": "Calculations",
+        "vi": "Tính toán"
+      },
+      "title": {
+        "cs": "Spropitné",
+        "en": "Tip",
+        "vi": "Tiền boa"
+      },
+      "description": {
+        "cs": "Rozdělte účet a spočítejte spropitné.",
+        "en": "Split the bill and work out the tip.",
+        "vi": "Chia hóa đơn và tính tiền boa."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "presets",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/spropitne/manifest.json",
+      "logic": "/tools/core/spropitne/logic.js",
+      "texts": "/tools/core/spropitne/texts.json",
+      "vectors": "/tools/core/spropitne/vectors.json",
+      "files": [
+        "/tools/ui/spropitne.js",
+        "/tools/core/spropitne/logic.js",
+        "/tools/core/spropitne/manifest.json",
+        "/tools/core/spropitne/texts.json"
+      ]
+    },
+    {
+      "slug": "prevody-jednotek",
+      "url": "https://prevody-jednotek.indigostudio.cz/",
+      "group": {
+        "cs": "Převody",
+        "en": "Conversions",
+        "vi": "Quy đổi"
+      },
+      "title": {
+        "cs": "Převody jednotek",
+        "en": "Unit converter",
+        "vi": "Đổi đơn vị"
+      },
+      "description": {
+        "cs": "Délka, hmotnost, objem, plocha a teplota.",
+        "en": "Length, weight, volume, area and temperature.",
+        "vi": "Chiều dài, khối lượng, thể tích, diện tích và nhiệt độ."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "presets",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/prevody-jednotek/manifest.json",
+      "logic": "/tools/core/prevody-jednotek/logic.js",
+      "texts": "/tools/core/prevody-jednotek/texts.json",
+      "vectors": "/tools/core/prevody-jednotek/vectors.json",
+      "files": [
+        "/tools/ui/prevody-jednotek.js",
+        "/tools/core/prevody-jednotek/logic.js",
+        "/tools/core/prevody-jednotek/manifest.json",
+        "/tools/core/prevody-jednotek/texts.json"
+      ]
+    },
+    {
+      "slug": "prevody-men",
+      "url": "https://prevody-men.indigostudio.cz/",
+      "group": {
+        "cs": "Převody",
+        "en": "Conversions",
+        "vi": "Quy đổi"
+      },
+      "title": {
+        "cs": "Převody měn",
+        "en": "Currency converter",
+        "vi": "Đổi tiền tệ"
+      },
+      "description": {
+        "cs": "Orientační převody podle referenčních kurzů ECB.",
+        "en": "Indicative conversions using ECB reference rates.",
+        "vi": "Quy đổi tham khảo theo tỷ giá tham chiếu của ECB."
+      },
+      "version": 1,
+      "offline": "cached-data",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [
+        "ecb-kurzy"
+      ],
+      "manifest": "/tools/core/prevody-men/manifest.json",
+      "logic": "/tools/core/prevody-men/logic.js",
+      "texts": "/tools/core/prevody-men/texts.json",
+      "vectors": "/tools/core/prevody-men/vectors.json",
+      "files": [
+        "/tools/ui/prevody-men.js",
+        "/tools/core/prevody-men/logic.js",
+        "/tools/core/prevody-men/manifest.json",
+        "/tools/core/prevody-men/texts.json"
+      ]
+    },
+    {
+      "slug": "casova-pasma",
+      "url": "https://casova-pasma.indigostudio.cz/",
+      "group": {
+        "cs": "Převody",
+        "en": "Conversions",
+        "vi": "Quy đổi"
+      },
+      "title": {
+        "cs": "Časová pásma",
+        "en": "Time zones",
+        "vi": "Múi giờ"
+      },
+      "description": {
+        "cs": "Zjistěte čas v různých městech světa.",
+        "en": "See the time in cities around the world.",
+        "vi": "Xem giờ tại các thành phố trên thế giới."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/casova-pasma/manifest.json",
+      "logic": "/tools/core/casova-pasma/logic.js",
+      "texts": "/tools/core/casova-pasma/texts.json",
+      "vectors": "/tools/core/casova-pasma/vectors.json",
+      "files": [
+        "/tools/ui/casova-pasma.js",
+        "/tools/core/casova-pasma/logic.js",
+        "/tools/core/casova-pasma/manifest.json",
+        "/tools/core/casova-pasma/texts.json"
+      ]
+    },
+    {
+      "slug": "velikosti-obleceni",
+      "url": "https://velikosti-obleceni.indigostudio.cz/",
+      "group": {
+        "cs": "Převody",
+        "en": "Conversions",
+        "vi": "Quy đổi"
+      },
+      "title": {
+        "cs": "Velikosti oblečení",
+        "en": "Clothing sizes",
+        "vi": "Cỡ quần áo"
+      },
+      "description": {
+        "cs": "Orientační převod běžných velikostí.",
+        "en": "Indicative conversion of common sizes.",
+        "vi": "Quy đổi tham khảo các cỡ thông dụng."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [
+        "velikosti-obleceni"
+      ],
+      "manifest": "/tools/core/velikosti-obleceni/manifest.json",
+      "logic": "/tools/core/velikosti-obleceni/logic.js",
+      "texts": "/tools/core/velikosti-obleceni/texts.json",
+      "vectors": "/tools/core/velikosti-obleceni/vectors.json",
+      "files": [
+        "/tools/ui/velikosti-obleceni.js",
+        "/tools/core/velikosti-obleceni/logic.js",
+        "/tools/core/velikosti-obleceni/manifest.json",
+        "/tools/core/velikosti-obleceni/texts.json",
+        "/tools/data/velikosti-obleceni.json"
+      ]
+    },
+    {
+      "slug": "cista-mzda",
+      "url": "https://cista-mzda.indigostudio.cz/",
+      "group": {
+        "cs": "Práce a finance",
+        "en": "Work and finance",
+        "vi": "Công việc và tài chính"
+      },
+      "title": {
+        "cs": "Čistá mzda",
+        "en": "Czech net salary",
+        "vi": "Lương thực nhận tại Séc"
+      },
+      "description": {
+        "cs": "Orientační výpočet čisté mzdy v ČR pro rok 2026.",
+        "en": "Indicative Czech net salary for 2026.",
+        "vi": "Ước tính lương thực nhận tại Séc năm 2026."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [
+        "cz-mzda-2026"
+      ],
+      "manifest": "/tools/core/cista-mzda/manifest.json",
+      "logic": "/tools/core/cista-mzda/logic.js",
+      "texts": "/tools/core/cista-mzda/texts.json",
+      "vectors": "/tools/core/cista-mzda/vectors.json",
+      "files": [
+        "/tools/ui/cista-mzda.js",
+        "/tools/core/cista-mzda/logic.js",
+        "/tools/core/cista-mzda/manifest.json",
+        "/tools/core/cista-mzda/texts.json",
+        "/tools/data/cz-mzda-2026.json"
+      ]
+    },
+    {
+      "slug": "hodinova-sazba",
+      "url": "https://hodinova-sazba.indigostudio.cz/",
+      "group": {
+        "cs": "Práce a finance",
+        "en": "Work and finance",
+        "vi": "Công việc và tài chính"
+      },
+      "title": {
+        "cs": "Hodinová sazba",
+        "en": "Hourly rate",
+        "vi": "Đơn giá theo giờ"
+      },
+      "description": {
+        "cs": "Přepočet měsíčního cíle na hodinovou sazbu.",
+        "en": "Turn a monthly target into an hourly rate.",
+        "vi": "Quy đổi mục tiêu thu nhập tháng thành đơn giá theo giờ."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "presets",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/hodinova-sazba/manifest.json",
+      "logic": "/tools/core/hodinova-sazba/logic.js",
+      "texts": "/tools/core/hodinova-sazba/texts.json",
+      "vectors": "/tools/core/hodinova-sazba/vectors.json",
+      "files": [
+        "/tools/ui/hodinova-sazba.js",
+        "/tools/core/hodinova-sazba/logic.js",
+        "/tools/core/hodinova-sazba/manifest.json",
+        "/tools/core/hodinova-sazba/texts.json"
+      ]
+    },
+    {
+      "slug": "fakturace",
+      "url": "https://fakturace.indigostudio.cz/",
+      "group": {
+        "cs": "Práce a finance",
+        "en": "Work and finance",
+        "vi": "Công việc và tài chính"
+      },
+      "title": {
+        "cs": "Fakturace",
+        "en": "Invoice",
+        "vi": "Hóa đơn"
+      },
+      "description": {
+        "cs": "Jednoduchá faktura k vytištění nebo uložení jako PDF.",
+        "en": "A simple invoice to print or save as PDF.",
+        "vi": "Hóa đơn đơn giản để in hoặc lưu thành PDF."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [
+        "cz-dph"
+      ],
+      "manifest": "/tools/core/fakturace/manifest.json",
+      "logic": "/tools/core/fakturace/logic.js",
+      "texts": "/tools/core/fakturace/texts.json",
+      "vectors": "/tools/core/fakturace/vectors.json",
+      "files": [
+        "/tools/ui/fakturace.js",
+        "/tools/core/fakturace/logic.js",
+        "/tools/core/fakturace/manifest.json",
+        "/tools/core/fakturace/texts.json",
+        "/tools/data/cz-dph.json"
+      ]
+    },
+    {
+      "slug": "uroky",
+      "url": "https://uroky.indigostudio.cz/",
+      "group": {
+        "cs": "Práce a finance",
+        "en": "Work and finance",
+        "vi": "Công việc và tài chính"
+      },
+      "title": {
+        "cs": "Úroky",
+        "en": "Interest",
+        "vi": "Lãi suất"
+      },
+      "description": {
+        "cs": "Výpočet jednoduchého a složeného úročení.",
+        "en": "Simple and compound interest.",
+        "vi": "Tính lãi đơn và lãi kép."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/uroky/manifest.json",
+      "logic": "/tools/core/uroky/logic.js",
+      "texts": "/tools/core/uroky/texts.json",
+      "vectors": "/tools/core/uroky/vectors.json",
+      "files": [
+        "/tools/ui/uroky.js",
+        "/tools/core/uroky/logic.js",
+        "/tools/core/uroky/manifest.json",
+        "/tools/core/uroky/texts.json"
+      ]
+    },
+    {
+      "slug": "splatky",
+      "url": "https://splatky.indigostudio.cz/",
+      "group": {
+        "cs": "Práce a finance",
+        "en": "Work and finance",
+        "vi": "Công việc và tài chính"
+      },
+      "title": {
+        "cs": "Splátky",
+        "en": "Loan payments",
+        "vi": "Trả góp"
+      },
+      "description": {
+        "cs": "Orientační výpočet měsíční splátky úvěru.",
+        "en": "Indicative monthly loan payment.",
+        "vi": "Ước tính khoản trả góp hằng tháng."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/splatky/manifest.json",
+      "logic": "/tools/core/splatky/logic.js",
+      "texts": "/tools/core/splatky/texts.json",
+      "vectors": "/tools/core/splatky/vectors.json",
+      "files": [
+        "/tools/ui/splatky.js",
+        "/tools/core/splatky/logic.js",
+        "/tools/core/splatky/manifest.json",
+        "/tools/core/splatky/texts.json"
+      ]
+    },
+    {
+      "slug": "kalendar",
+      "url": "https://kalendar.indigostudio.cz/",
+      "group": {
+        "cs": "Čas a plánování",
+        "en": "Time and planning",
+        "vi": "Thời gian và kế hoạch"
+      },
+      "title": {
+        "cs": "Kalendář",
+        "en": "Calendar",
+        "vi": "Lịch"
+      },
+      "description": {
+        "cs": "Přehledný měsíční kalendář.",
+        "en": "A clear monthly calendar.",
+        "vi": "Lịch tháng rõ ràng."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": false,
+        "sensitive": false,
+        "note": "Zobrazený měsíc se neukládá (kalendář se vždy otevře na aktuálním měsíci), jde jen do odkazu."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/kalendar/manifest.json",
+      "logic": "/tools/core/kalendar/logic.js",
+      "texts": "/tools/core/kalendar/texts.json",
+      "vectors": "/tools/core/kalendar/vectors.json",
+      "files": [
+        "/tools/ui/kalendar.js",
+        "/tools/core/kalendar/logic.js",
+        "/tools/core/kalendar/manifest.json",
+        "/tools/core/kalendar/texts.json"
+      ]
+    },
+    {
+      "slug": "datum",
+      "url": "https://datum.indigostudio.cz/",
+      "group": {
+        "cs": "Čas a plánování",
+        "en": "Time and planning",
+        "vi": "Thời gian và kế hoạch"
+      },
+      "title": {
+        "cs": "Datum",
+        "en": "Dates",
+        "vi": "Ngày tháng"
+      },
+      "description": {
+        "cs": "Rozdíl mezi daty a posun o dny.",
+        "en": "Difference between dates and adding days.",
+        "vi": "Khoảng cách giữa hai ngày và cộng thêm ngày."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/datum/manifest.json",
+      "logic": "/tools/core/datum/logic.js",
+      "texts": "/tools/core/datum/texts.json",
+      "vectors": "/tools/core/datum/vectors.json",
+      "files": [
+        "/tools/ui/datum.js",
+        "/tools/core/datum/logic.js",
+        "/tools/core/datum/manifest.json",
+        "/tools/core/datum/texts.json"
+      ]
+    },
+    {
+      "slug": "pracovni-dny",
+      "url": "https://pracovni-dny.indigostudio.cz/",
+      "group": {
+        "cs": "Čas a plánování",
+        "en": "Time and planning",
+        "vi": "Thời gian và kế hoạch"
+      },
+      "title": {
+        "cs": "Pracovní dny",
+        "en": "Czech working days",
+        "vi": "Ngày làm việc tại Séc"
+      },
+      "description": {
+        "cs": "Počet pracovních dnů mezi dvěma daty.",
+        "en": "Working days between two dates in the Czech Republic.",
+        "vi": "Số ngày làm việc giữa hai ngày tại Cộng hòa Séc."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [
+        "cz-svatky"
+      ],
+      "manifest": "/tools/core/pracovni-dny/manifest.json",
+      "logic": "/tools/core/pracovni-dny/logic.js",
+      "texts": "/tools/core/pracovni-dny/texts.json",
+      "vectors": "/tools/core/pracovni-dny/vectors.json",
+      "files": [
+        "/tools/ui/pracovni-dny.js",
+        "/tools/core/pracovni-dny/logic.js",
+        "/tools/core/pracovni-dny/manifest.json",
+        "/tools/core/pracovni-dny/texts.json",
+        "/tools/data/cz-svatky.json"
+      ]
+    },
+    {
+      "slug": "odpocet",
+      "url": "https://odpocet.indigostudio.cz/",
+      "group": {
+        "cs": "Čas a plánování",
+        "en": "Time and planning",
+        "vi": "Thời gian và kế hoạch"
+      },
+      "title": {
+        "cs": "Odpočet",
+        "en": "Countdown",
+        "vi": "Đếm ngược"
+      },
+      "description": {
+        "cs": "Odpočet do vybraného dne a času.",
+        "en": "Count down to a chosen day and time.",
+        "vi": "Đếm ngược đến ngày giờ đã chọn."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false,
+        "note": "Ukládá se cílové datum a čas."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/odpocet/manifest.json",
+      "logic": "/tools/core/odpocet/logic.js",
+      "texts": "/tools/core/odpocet/texts.json",
+      "vectors": "/tools/core/odpocet/vectors.json",
+      "files": [
+        "/tools/ui/odpocet.js",
+        "/tools/core/odpocet/logic.js",
+        "/tools/core/odpocet/manifest.json",
+        "/tools/core/odpocet/texts.json"
+      ]
+    },
+    {
+      "slug": "stopky",
+      "url": "https://stopky.indigostudio.cz/",
+      "group": {
+        "cs": "Čas a plánování",
+        "en": "Time and planning",
+        "vi": "Thời gian và kế hoạch"
+      },
+      "title": {
+        "cs": "Stopky",
+        "en": "Stopwatch",
+        "vi": "Đồng hồ bấm giờ"
+      },
+      "description": {
+        "cs": "Jednoduché stopky s mezičasy.",
+        "en": "A simple stopwatch with laps.",
+        "vi": "Đồng hồ bấm giờ đơn giản có ghi vòng."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false,
+        "runtime": "StopwatchState: { elapsedMs, startedAt, laps }"
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/stopky/manifest.json",
+      "logic": "/tools/core/stopky/logic.js",
+      "texts": "/tools/core/stopky/texts.json",
+      "vectors": "/tools/core/stopky/vectors.json",
+      "files": [
+        "/tools/ui/stopky.js",
+        "/tools/core/stopky/logic.js",
+        "/tools/core/stopky/manifest.json",
+        "/tools/core/stopky/texts.json"
+      ]
+    },
+    {
+      "slug": "casovac",
+      "url": "https://casovac.indigostudio.cz/",
+      "group": {
+        "cs": "Čas a plánování",
+        "en": "Time and planning",
+        "vi": "Thời gian và kế hoạch"
+      },
+      "title": {
+        "cs": "Časovač",
+        "en": "Timer",
+        "vi": "Hẹn giờ"
+      },
+      "description": {
+        "cs": "Odpočet nastaveného času s upozorněním.",
+        "en": "Count down a set time with an alert.",
+        "vi": "Đếm ngược khoảng thời gian đã đặt kèm thông báo."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false,
+        "runtime": "TimerState: { durationMs, remainingMs, endsAt }"
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/casovac/manifest.json",
+      "logic": "/tools/core/casovac/logic.js",
+      "texts": "/tools/core/casovac/texts.json",
+      "vectors": "/tools/core/casovac/vectors.json",
+      "files": [
+        "/tools/ui/casovac.js",
+        "/tools/core/casovac/logic.js",
+        "/tools/core/casovac/manifest.json",
+        "/tools/core/casovac/texts.json"
+      ]
+    },
+    {
+      "slug": "pocitadlo-slov",
+      "url": "https://pocitadlo-slov.indigostudio.cz/",
+      "group": {
+        "cs": "Text a obsah",
+        "en": "Text and content",
+        "vi": "Văn bản và nội dung"
+      },
+      "title": {
+        "cs": "Počítadlo slov",
+        "en": "Word counter",
+        "vi": "Đếm từ"
+      },
+      "description": {
+        "cs": "Počet slov, znaků, vět a odhad čtení.",
+        "en": "Words, characters, sentences and reading time.",
+        "vi": "Số từ, ký tự, câu và thời gian đọc ước tính."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": false,
+        "sensitive": false,
+        "note": "Text se nikam neukládá ani nevkládá do adresy: bývá dlouhý a může být soukromý, počítání je okamžité. Nástroj nemá žádné volby, deep link proto nemá parametry."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/pocitadlo-slov/manifest.json",
+      "logic": "/tools/core/pocitadlo-slov/logic.js",
+      "texts": "/tools/core/pocitadlo-slov/texts.json",
+      "vectors": "/tools/core/pocitadlo-slov/vectors.json",
+      "files": [
+        "/tools/ui/pocitadlo-slov.js",
+        "/tools/core/pocitadlo-slov/logic.js",
+        "/tools/core/pocitadlo-slov/manifest.json",
+        "/tools/core/pocitadlo-slov/texts.json"
+      ]
+    },
+    {
+      "slug": "formatovani-textu",
+      "url": "https://formatovani-textu.indigostudio.cz/",
+      "group": {
+        "cs": "Text a obsah",
+        "en": "Text and content",
+        "vi": "Văn bản và nội dung"
+      },
+      "title": {
+        "cs": "Formátování textu",
+        "en": "Text formatting",
+        "vi": "Định dạng văn bản"
+      },
+      "description": {
+        "cs": "Úprava velikosti písmen, mezer a řádků.",
+        "en": "Change letter case, spaces and lines.",
+        "vi": "Đổi chữ hoa thường, khoảng trắng và dòng."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [
+        "clipboard-write"
+      ],
+      "state": {
+        "persist": false,
+        "sensitive": false,
+        "note": "Text se nikam neukládá ani nevkládá do adresy: vkládá se, upraví a zkopíruje, obnovovat ho není potřeba a může být soukromý. Nástroj nemá volby, deep link proto nemá parametry."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/formatovani-textu/manifest.json",
+      "logic": "/tools/core/formatovani-textu/logic.js",
+      "texts": "/tools/core/formatovani-textu/texts.json",
+      "vectors": "/tools/core/formatovani-textu/vectors.json",
+      "files": [
+        "/tools/ui/formatovani-textu.js",
+        "/tools/core/formatovani-textu/logic.js",
+        "/tools/core/formatovani-textu/manifest.json",
+        "/tools/core/formatovani-textu/texts.json"
+      ]
+    },
+    {
+      "slug": "qr-kod",
+      "url": "https://qr-kod.indigostudio.cz/",
+      "group": {
+        "cs": "Text a obsah",
+        "en": "Text and content",
+        "vi": "Văn bản và nội dung"
+      },
+      "title": {
+        "cs": "QR kód",
+        "en": "QR code",
+        "vi": "Mã QR"
+      },
+      "description": {
+        "cs": "Vytvořte QR kód pro odkaz nebo krátký text.",
+        "en": "Create a QR code for a link or short text.",
+        "vi": "Tạo mã QR cho liên kết hoặc văn bản ngắn."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false,
+        "note": "Text QR kódu je krátký a je určený ke sdílení, pamatuje se a nese v adrese (?text=…)."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/qr-kod/manifest.json",
+      "logic": "/tools/core/qr-kod/logic.js",
+      "texts": "/tools/core/qr-kod/texts.json",
+      "vectors": "/tools/core/qr-kod/vectors.json",
+      "files": [
+        "/tools/ui/qr-kod.js",
+        "/tools/core/qr-kod/logic.js",
+        "/tools/core/qr-kod/manifest.json",
+        "/tools/core/qr-kod/texts.json"
+      ]
+    },
+    {
+      "slug": "generator-hesel",
+      "url": "https://generator-hesel.indigostudio.cz/",
+      "group": {
+        "cs": "Text a obsah",
+        "en": "Text and content",
+        "vi": "Văn bản và nội dung"
+      },
+      "title": {
+        "cs": "Generátor hesel",
+        "en": "Password generator",
+        "vi": "Tạo mật khẩu"
+      },
+      "description": {
+        "cs": "Bezpečná hesla vytvořená ve vašem zařízení.",
+        "en": "Strong passwords created on your device.",
+        "vi": "Mật khẩu mạnh được tạo ngay trên thiết bị của Quý khách."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": false,
+        "sensitive": true,
+        "note": "Hesla se nikdy neukládají, nejsou v adrese ani v historii. Volby (délka, počet, sady znaků) nesou jen v adrese (?delka=32&znaky=0), do zařízení se neukládá nic."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/generator-hesel/manifest.json",
+      "logic": "/tools/core/generator-hesel/logic.js",
+      "texts": "/tools/core/generator-hesel/texts.json",
+      "vectors": "/tools/core/generator-hesel/vectors.json",
+      "files": [
+        "/tools/ui/generator-hesel.js",
+        "/tools/core/generator-hesel/logic.js",
+        "/tools/core/generator-hesel/manifest.json",
+        "/tools/core/generator-hesel/texts.json"
+      ]
+    },
+    {
+      "slug": "barvy",
+      "url": "https://barvy.indigostudio.cz/",
+      "group": {
+        "cs": "Web a soubory",
+        "en": "Web and files",
+        "vi": "Web và tệp"
+      },
+      "title": {
+        "cs": "Barvy",
+        "en": "Colors",
+        "vi": "Màu sắc"
+      },
+      "description": {
+        "cs": "Barvy, odstíny a kódy HEX, RGB a HSL.",
+        "en": "Colors, shades and HEX, RGB and HSL codes.",
+        "vi": "Màu, sắc độ và mã HEX, RGB, HSL."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/barvy/manifest.json",
+      "logic": "/tools/core/barvy/logic.js",
+      "texts": "/tools/core/barvy/texts.json",
+      "vectors": "/tools/core/barvy/vectors.json",
+      "files": [
+        "/tools/ui/barvy.js",
+        "/tools/core/barvy/logic.js",
+        "/tools/core/barvy/manifest.json",
+        "/tools/core/barvy/texts.json",
+        "/tools/core/kontrast/logic.js"
+      ]
+    },
+    {
+      "slug": "kontrast",
+      "url": "https://kontrast.indigostudio.cz/",
+      "group": {
+        "cs": "Web a soubory",
+        "en": "Web and files",
+        "vi": "Web và tệp"
+      },
+      "title": {
+        "cs": "Kontrast",
+        "en": "Contrast",
+        "vi": "Độ tương phản"
+      },
+      "description": {
+        "cs": "Porovnejte čitelnost dvou barev podle WCAG.",
+        "en": "Compare the legibility of two colors against WCAG.",
+        "vi": "So sánh độ dễ đọc của hai màu theo WCAG."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/kontrast/manifest.json",
+      "logic": "/tools/core/kontrast/logic.js",
+      "texts": "/tools/core/kontrast/texts.json",
+      "vectors": "/tools/core/kontrast/vectors.json",
+      "files": [
+        "/tools/ui/kontrast.js",
+        "/tools/core/kontrast/logic.js",
+        "/tools/core/kontrast/manifest.json",
+        "/tools/core/kontrast/texts.json",
+        "/tools/core/barvy/logic.js"
+      ]
+    },
+    {
+      "slug": "rozmery-obrazku",
+      "url": "https://rozmery-obrazku.indigostudio.cz/",
+      "group": {
+        "cs": "Web a soubory",
+        "en": "Web and files",
+        "vi": "Web và tệp"
+      },
+      "title": {
+        "cs": "Rozměry obrázku",
+        "en": "Image dimensions",
+        "vi": "Kích thước ảnh"
+      },
+      "description": {
+        "cs": "Zjistěte rozměry a poměr stran obrázku.",
+        "en": "Find an image's dimensions and aspect ratio.",
+        "vi": "Xem kích thước và tỷ lệ khung hình của ảnh."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": false,
+        "sensitive": true
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/rozmery-obrazku/manifest.json",
+      "logic": "/tools/core/rozmery-obrazku/logic.js",
+      "texts": "/tools/core/rozmery-obrazku/texts.json",
+      "vectors": "/tools/core/rozmery-obrazku/vectors.json",
+      "files": [
+        "/tools/ui/rozmery-obrazku.js",
+        "/tools/core/rozmery-obrazku/logic.js",
+        "/tools/core/rozmery-obrazku/manifest.json",
+        "/tools/core/rozmery-obrazku/texts.json"
+      ]
+    },
+    {
+      "slug": "komprese-obrazku",
+      "url": "https://komprese-obrazku.indigostudio.cz/",
+      "group": {
+        "cs": "Web a soubory",
+        "en": "Web and files",
+        "vi": "Web và tệp"
+      },
+      "title": {
+        "cs": "Komprese obrázku",
+        "en": "Image compression",
+        "vi": "Nén ảnh"
+      },
+      "description": {
+        "cs": "Zmenšete obrázek v prohlížeči.",
+        "en": "Shrink an image in your browser.",
+        "vi": "Giảm dung lượng ảnh ngay trên trình duyệt."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false,
+        "files": "never"
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/komprese-obrazku/manifest.json",
+      "logic": "/tools/core/komprese-obrazku/logic.js",
+      "texts": "/tools/core/komprese-obrazku/texts.json",
+      "vectors": "/tools/core/komprese-obrazku/vectors.json",
+      "files": [
+        "/tools/ui/komprese-obrazku.js",
+        "/tools/core/komprese-obrazku/logic.js",
+        "/tools/core/komprese-obrazku/manifest.json",
+        "/tools/core/komprese-obrazku/texts.json"
+      ]
+    },
+    {
+      "slug": "metadata",
+      "url": "https://metadata.indigostudio.cz/",
+      "group": {
+        "cs": "Web a soubory",
+        "en": "Web and files",
+        "vi": "Web và tệp"
+      },
+      "title": {
+        "cs": "Metadata souboru",
+        "en": "File metadata",
+        "vi": "Siêu dữ liệu tệp"
+      },
+      "description": {
+        "cs": "Základní údaje a metadata vybraného souboru.",
+        "en": "Basic details and metadata of a file.",
+        "vi": "Thông tin cơ bản và siêu dữ liệu của tệp."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": false,
+        "sensitive": true,
+        "note": "Soubor ani jeho metadata se nikdy neukládají."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/metadata/manifest.json",
+      "logic": "/tools/core/metadata/logic.js",
+      "texts": "/tools/core/metadata/texts.json",
+      "vectors": "/tools/core/metadata/vectors.json",
+      "files": [
+        "/tools/ui/metadata.js",
+        "/tools/core/metadata/logic.js",
+        "/tools/core/metadata/manifest.json",
+        "/tools/core/metadata/texts.json"
+      ]
+    },
+    {
+      "slug": "exif",
+      "url": "https://exif.indigostudio.cz/",
+      "group": {
+        "cs": "Web a soubory",
+        "en": "Web and files",
+        "vi": "Web và tệp"
+      },
+      "title": {
+        "cs": "EXIF fotografií",
+        "en": "Photo EXIF",
+        "vi": "EXIF của ảnh"
+      },
+      "description": {
+        "cs": "Přečtěte a upravte údaje EXIF ve fotografii přímo v prohlížeči.",
+        "en": "Read and edit EXIF data in a photo right in your browser.",
+        "vi": "Đọc và chỉnh sửa dữ liệu EXIF của ảnh ngay trên trình duyệt."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": false,
+        "sensitive": true,
+        "note": "Fotografie, EXIF ani poloha se nikdy neukládají."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/exif/manifest.json",
+      "logic": "/tools/core/exif/logic.js",
+      "texts": "/tools/core/exif/texts.json",
+      "vectors": "/tools/core/exif/vectors.json",
+      "files": [
+        "/tools/ui/exif.js",
+        "/tools/core/exif/logic.js",
+        "/tools/core/exif/manifest.json",
+        "/tools/core/exif/texts.json"
+      ]
+    },
+    {
+      "slug": "upravy-obrazku",
+      "url": "https://upravy-obrazku.indigostudio.cz/",
+      "group": {
+        "cs": "Web a soubory",
+        "en": "Web and files",
+        "vi": "Web và tệp"
+      },
+      "title": {
+        "cs": "Úpravy obrázku",
+        "en": "Image editor",
+        "vi": "Chỉnh sửa ảnh"
+      },
+      "description": {
+        "cs": "Otočte, ořízněte, zmenšete nebo převeďte obrázek v prohlížeči.",
+        "en": "Rotate, crop, resize or convert an image in your browser.",
+        "vi": "Xoay, cắt, đổi cỡ hoặc chuyển định dạng ảnh ngay trên trình duyệt."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false,
+        "note": "Ukládá se jen formát a kvalita uložení; obrázek ani úpravy nikdy."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/upravy-obrazku/manifest.json",
+      "logic": "/tools/core/upravy-obrazku/logic.js",
+      "texts": "/tools/core/upravy-obrazku/texts.json",
+      "vectors": "/tools/core/upravy-obrazku/vectors.json",
+      "files": [
+        "/tools/ui/upravy-obrazku.js",
+        "/tools/core/upravy-obrazku/logic.js",
+        "/tools/core/upravy-obrazku/manifest.json",
+        "/tools/core/upravy-obrazku/texts.json"
+      ]
+    },
+    {
+      "slug": "prevod-formatu",
+      "url": "https://prevod-formatu.indigostudio.cz/",
+      "group": {
+        "cs": "Vývoj a zařízení",
+        "en": "Development and devices",
+        "vi": "Lập trình và thiết bị"
+      },
+      "title": {
+        "cs": "Převod formátů",
+        "en": "Format converter",
+        "vi": "Chuyển đổi định dạng"
+      },
+      "description": {
+        "cs": "Převod dat mezi JSON, YAML, CSV, XML a dalšími formáty.",
+        "en": "Convert data between JSON, YAML, CSV, XML and more.",
+        "vi": "Chuyển dữ liệu giữa JSON, YAML, CSV, XML và các định dạng khác."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "alternative",
+      "permissions": [],
+      "state": {
+        "persist": true,
+        "sensitive": false,
+        "note": "Ukládá se jen volba formátů, vložená data nikdy."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/prevod-formatu/manifest.json",
+      "logic": "/tools/core/prevod-formatu/logic.js",
+      "texts": "/tools/core/prevod-formatu/texts.json",
+      "vectors": "/tools/core/prevod-formatu/vectors.json",
+      "files": [
+        "/tools/ui/prevod-formatu.js",
+        "/tools/core/prevod-formatu/logic.js",
+        "/tools/core/prevod-formatu/manifest.json",
+        "/tools/core/prevod-formatu/texts.json",
+        "/tools/js-yaml.js"
+      ]
+    },
+    {
+      "slug": "prohlizec",
+      "url": "https://prohlizec.indigostudio.cz/",
+      "group": {
+        "cs": "Vývoj a zařízení",
+        "en": "Development and devices",
+        "vi": "Lập trình và thiết bị"
+      },
+      "title": {
+        "cs": "Prohlížeč a zařízení",
+        "en": "Browser and device",
+        "vi": "Trình duyệt và thiết bị"
+      },
+      "description": {
+        "cs": "Co o vašem zařízení ví prohlížeč a které funkce podporuje.",
+        "en": "What your browser knows about your device and which features it supports.",
+        "vi": "Những gì trình duyệt biết về thiết bị của Quý khách và các tính năng được hỗ trợ."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "none",
+      "permissions": [],
+      "state": {
+        "persist": false,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/prohlizec/manifest.json",
+      "logic": "/tools/core/prohlizec/logic.js",
+      "texts": "/tools/core/prohlizec/texts.json",
+      "vectors": "/tools/core/prohlizec/vectors.json",
+      "files": [
+        "/tools/ui/prohlizec.js",
+        "/tools/core/prohlizec/logic.js",
+        "/tools/core/prohlizec/manifest.json",
+        "/tools/core/prohlizec/texts.json"
+      ]
+    },
+    {
+      "slug": "bluetooth",
+      "url": "https://bluetooth.indigostudio.cz/",
+      "group": {
+        "cs": "Vývoj a zařízení",
+        "en": "Development and devices",
+        "vi": "Lập trình và thiết bị"
+      },
+      "title": {
+        "cs": "Bluetooth",
+        "en": "Bluetooth",
+        "vi": "Bluetooth"
+      },
+      "description": {
+        "cs": "Vyhledejte zařízení Bluetooth LE a přečtěte jejich údaje.",
+        "en": "Find Bluetooth LE devices and read their data.",
+        "vi": "Tìm thiết bị Bluetooth LE và đọc dữ liệu của chúng."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "none",
+      "permissions": [
+        "bluetooth"
+      ],
+      "state": {
+        "persist": false,
+        "sensitive": true,
+        "note": "Nalezená zařízení a jejich údaje se nikdy neukládají ani neodesílají."
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/bluetooth/manifest.json",
+      "logic": "/tools/core/bluetooth/logic.js",
+      "texts": "/tools/core/bluetooth/texts.json",
+      "vectors": "/tools/core/bluetooth/vectors.json",
+      "files": [
+        "/tools/ui/bluetooth.js",
+        "/tools/core/bluetooth/logic.js",
+        "/tools/core/bluetooth/manifest.json",
+        "/tools/core/bluetooth/texts.json"
+      ]
+    },
+    {
+      "slug": "klakson",
+      "url": "https://klakson.indigostudio.cz/",
+      "group": {
+        "cs": "Zábava",
+        "en": "Fun",
+        "vi": "Giải trí"
+      },
+      "title": {
+        "cs": "Klakson",
+        "en": "Horn",
+        "vi": "Còi xe"
+      },
+      "description": {
+        "cs": "Zatrubte jako auto, kamion, vlak, loď nebo historický klaxon.",
+        "en": "Honk like a car, truck, train, ship or a vintage klaxon.",
+        "vi": "Bấm còi như ô tô, xe tải, tàu hỏa, tàu thủy hoặc còi cổ."
+      },
+      "version": 1,
+      "offline": "full",
+      "widget": "full",
+      "permissions": [
+        "audio"
+      ],
+      "state": {
+        "persist": true,
+        "sensitive": false
+      },
+      "referenceData": [],
+      "manifest": "/tools/core/klakson/manifest.json",
+      "logic": "/tools/core/klakson/logic.js",
+      "texts": "/tools/core/klakson/texts.json",
+      "vectors": "/tools/core/klakson/vectors.json",
+      "files": [
+        "/tools/ui/klakson.js",
+        "/tools/core/klakson/logic.js",
+        "/tools/core/klakson/manifest.json",
+        "/tools/core/klakson/texts.json"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "kalkulacka.calculate",
+      "tool": "kalkulacka",
+      "function": "calculate",
+      "module": "/tools/core/kalkulacka/logic.js",
+      "title": "Spočítat výraz"
+    },
+    {
+      "id": "kalkulacka.evaluate",
+      "tool": "kalkulacka",
+      "function": "evaluate",
+      "module": "/tools/core/kalkulacka/logic.js",
+      "title": "Hodnota výrazu"
+    },
+    {
+      "id": "kalkulacka.press",
+      "tool": "kalkulacka",
+      "function": "press",
+      "module": "/tools/core/kalkulacka/logic.js",
+      "title": "Stisk tlačítka (C, ⌫, číslice, operátor)"
+    },
+    {
+      "id": "procenta.calculate",
+      "tool": "procenta",
+      "function": "calculate",
+      "module": "/tools/core/procenta/logic.js",
+      "title": "Spočítat"
+    },
+    {
+      "id": "procenta.percentOf",
+      "tool": "procenta",
+      "function": "percentOf",
+      "module": "/tools/core/procenta/logic.js",
+      "title": "Kolik je % z čísla"
+    },
+    {
+      "id": "procenta.share",
+      "tool": "procenta",
+      "function": "share",
+      "module": "/tools/core/procenta/logic.js",
+      "title": "Jaký je podíl"
+    },
+    {
+      "id": "procenta.change",
+      "tool": "procenta",
+      "function": "change",
+      "module": "/tools/core/procenta/logic.js",
+      "title": "Procentní změna"
+    },
+    {
+      "id": "trojclenka.solve",
+      "tool": "trojclenka",
+      "function": "solve",
+      "module": "/tools/core/trojclenka/logic.js",
+      "title": "Spočítat trojčlenku"
+    },
+    {
+      "id": "dph.calculate",
+      "tool": "dph",
+      "function": "calculate",
+      "module": "/tools/core/dph/logic.js",
+      "title": "Spočítat DPH"
+    },
+    {
+      "id": "spropitne.split",
+      "tool": "spropitne",
+      "function": "split",
+      "module": "/tools/core/spropitne/logic.js",
+      "title": "Spočítat spropitné"
+    },
+    {
+      "id": "prevody-jednotek.convert",
+      "tool": "prevody-jednotek",
+      "function": "convert",
+      "module": "/tools/core/prevody-jednotek/logic.js",
+      "title": "Převést hodnotu"
+    },
+    {
+      "id": "prevody-jednotek.units",
+      "tool": "prevody-jednotek",
+      "function": "unitsOf",
+      "module": "/tools/core/prevody-jednotek/logic.js",
+      "title": "Jednotky veličiny"
+    },
+    {
+      "id": "prevody-men.convert",
+      "tool": "prevody-men",
+      "function": "convert",
+      "module": "/tools/core/prevody-men/logic.js",
+      "title": "Převést částku"
+    },
+    {
+      "id": "casova-pasma.clock",
+      "tool": "casova-pasma",
+      "function": "clock",
+      "module": "/tools/core/casova-pasma/logic.js",
+      "title": "Aktuální čas ve městě"
+    },
+    {
+      "id": "casova-pasma.convert",
+      "tool": "casova-pasma",
+      "function": "convert",
+      "module": "/tools/core/casova-pasma/logic.js",
+      "title": "Převést čas v Praze do vybraného pásma"
+    },
+    {
+      "id": "casova-pasma.offset",
+      "tool": "casova-pasma",
+      "function": "zoneOffset",
+      "module": "/tools/core/casova-pasma/logic.js",
+      "title": "Posun pásma proti UTC"
+    },
+    {
+      "id": "velikosti-obleceni.lookup",
+      "tool": "velikosti-obleceni",
+      "function": "lookup",
+      "module": "/tools/core/velikosti-obleceni/logic.js",
+      "title": "Převést velikost"
+    },
+    {
+      "id": "velikosti-obleceni.sizes",
+      "tool": "velikosti-obleceni",
+      "function": "sizesOf",
+      "module": "/tools/core/velikosti-obleceni/logic.js",
+      "title": "Velikosti kategorie"
+    },
+    {
+      "id": "cista-mzda.calculate",
+      "tool": "cista-mzda",
+      "function": "netSalary",
+      "module": "/tools/core/cista-mzda/logic.js",
+      "title": "Spočítat čistou mzdu"
+    },
+    {
+      "id": "hodinova-sazba.calculate",
+      "tool": "hodinova-sazba",
+      "function": "hourlyRate",
+      "module": "/tools/core/hodinova-sazba/logic.js",
+      "title": "Spočítat hodinovou sazbu"
+    },
+    {
+      "id": "fakturace.totals",
+      "tool": "fakturace",
+      "function": "invoiceTotals",
+      "module": "/tools/core/fakturace/logic.js",
+      "title": "Spočítat fakturu"
+    },
+    {
+      "id": "fakturace.dueDate",
+      "tool": "fakturace",
+      "function": "addDays",
+      "module": "/tools/core/fakturace/logic.js",
+      "title": "Datum splatnosti"
+    },
+    {
+      "id": "uroky.calculate",
+      "tool": "uroky",
+      "function": "interest",
+      "module": "/tools/core/uroky/logic.js",
+      "title": "Spočítat úroky"
+    },
+    {
+      "id": "splatky.calculate",
+      "tool": "splatky",
+      "function": "loanPayment",
+      "module": "/tools/core/splatky/logic.js",
+      "title": "Spočítat splátku"
+    },
+    {
+      "id": "kalendar.grid",
+      "tool": "kalendar",
+      "function": "monthGrid",
+      "module": "/tools/core/kalendar/logic.js",
+      "title": "Mřížka měsíce"
+    },
+    {
+      "id": "kalendar.previous",
+      "tool": "kalendar",
+      "function": "shiftMonth",
+      "module": "/tools/core/kalendar/logic.js",
+      "title": "Předchozí měsíc"
+    },
+    {
+      "id": "kalendar.next",
+      "tool": "kalendar",
+      "function": "shiftMonth",
+      "module": "/tools/core/kalendar/logic.js",
+      "title": "Následující měsíc"
+    },
+    {
+      "id": "datum.calculate",
+      "tool": "datum",
+      "function": "calculate",
+      "module": "/tools/core/datum/logic.js",
+      "title": "Spočítat rozdíl a posun"
+    },
+    {
+      "id": "datum.diff",
+      "tool": "datum",
+      "function": "diffDays",
+      "module": "/tools/core/datum/logic.js",
+      "title": "Rozdíl dvou dat ve dnech"
+    },
+    {
+      "id": "datum.add",
+      "tool": "datum",
+      "function": "addDays",
+      "module": "/tools/core/datum/logic.js",
+      "title": "Posunout datum o dny"
+    },
+    {
+      "id": "pracovni-dny.count",
+      "tool": "pracovni-dny",
+      "function": "workingDays",
+      "module": "/tools/core/pracovni-dny/logic.js",
+      "title": "Spočítat pracovní dny"
+    },
+    {
+      "id": "pracovni-dny.holidays",
+      "tool": "pracovni-dny",
+      "function": "holidays",
+      "module": "/tools/core/pracovni-dny/logic.js",
+      "title": "Svátky v roce"
+    },
+    {
+      "id": "pracovni-dny.easter",
+      "tool": "pracovni-dny",
+      "function": "easter",
+      "module": "/tools/core/pracovni-dny/logic.js",
+      "title": "Velikonoční neděle"
+    },
+    {
+      "id": "odpocet.target",
+      "tool": "odpocet",
+      "function": "targetInstant",
+      "module": "/tools/core/odpocet/logic.js",
+      "title": "Okamžik cíle z data, času a pásma"
+    },
+    {
+      "id": "odpocet.countdown",
+      "tool": "odpocet",
+      "function": "countdown",
+      "module": "/tools/core/odpocet/logic.js",
+      "title": "Zbývající čas"
+    },
+    {
+      "id": "stopky.start",
+      "tool": "stopky",
+      "function": "reduce",
+      "module": "/tools/core/stopky/logic.js",
+      "title": "Spustit stopky"
+    },
+    {
+      "id": "stopky.pause",
+      "tool": "stopky",
+      "function": "reduce",
+      "module": "/tools/core/stopky/logic.js",
+      "title": "Pozastavit stopky"
+    },
+    {
+      "id": "stopky.toggle",
+      "tool": "stopky",
+      "function": "reduce",
+      "module": "/tools/core/stopky/logic.js",
+      "title": "Spustit nebo pozastavit"
+    },
+    {
+      "id": "stopky.lap",
+      "tool": "stopky",
+      "function": "reduce",
+      "module": "/tools/core/stopky/logic.js",
+      "title": "Zapsat mezičas"
+    },
+    {
+      "id": "stopky.reset",
+      "tool": "stopky",
+      "function": "reduce",
+      "module": "/tools/core/stopky/logic.js",
+      "title": "Vynulovat stopky"
+    },
+    {
+      "id": "casovac.start",
+      "tool": "casovac",
+      "function": "reduce",
+      "module": "/tools/core/casovac/logic.js",
+      "title": "Spustit časovač"
+    },
+    {
+      "id": "casovac.pause",
+      "tool": "casovac",
+      "function": "reduce",
+      "module": "/tools/core/casovac/logic.js",
+      "title": "Pozastavit časovač"
+    },
+    {
+      "id": "casovac.toggle",
+      "tool": "casovac",
+      "function": "reduce",
+      "module": "/tools/core/casovac/logic.js",
+      "title": "Spustit nebo pozastavit"
+    },
+    {
+      "id": "casovac.reset",
+      "tool": "casovac",
+      "function": "reduce",
+      "module": "/tools/core/casovac/logic.js",
+      "title": "Vynulovat časovač"
+    },
+    {
+      "id": "pocitadlo-slov.count",
+      "tool": "pocitadlo-slov",
+      "function": "count",
+      "module": "/tools/core/pocitadlo-slov/logic.js",
+      "title": "Spočítat slova a znaky"
+    },
+    {
+      "id": "pocitadlo-slov.readingMinutes",
+      "tool": "pocitadlo-slov",
+      "function": "readingMinutes",
+      "module": "/tools/core/pocitadlo-slov/logic.js",
+      "title": "Doba čtení z počtu slov"
+    },
+    {
+      "id": "formatovani-textu.transform",
+      "tool": "formatovani-textu",
+      "function": "transform",
+      "module": "/tools/core/formatovani-textu/logic.js",
+      "title": "Upravit text"
+    },
+    {
+      "id": "formatovani-textu.upper",
+      "tool": "formatovani-textu",
+      "function": "upper",
+      "module": "/tools/core/formatovani-textu/logic.js",
+      "title": "VELKÁ PÍSMENA"
+    },
+    {
+      "id": "formatovani-textu.lower",
+      "tool": "formatovani-textu",
+      "function": "lower",
+      "module": "/tools/core/formatovani-textu/logic.js",
+      "title": "malá písmena"
+    },
+    {
+      "id": "formatovani-textu.title",
+      "tool": "formatovani-textu",
+      "function": "titleCase",
+      "module": "/tools/core/formatovani-textu/logic.js",
+      "title": "Začátky Slov"
+    },
+    {
+      "id": "formatovani-textu.trim",
+      "tool": "formatovani-textu",
+      "function": "collapseSpaces",
+      "module": "/tools/core/formatovani-textu/logic.js",
+      "title": "Odstranit nadbytečné mezery"
+    },
+    {
+      "id": "formatovani-textu.lines",
+      "tool": "formatovani-textu",
+      "function": "removeEmptyLines",
+      "module": "/tools/core/formatovani-textu/logic.js",
+      "title": "Odstranit prázdné řádky"
+    },
+    {
+      "id": "qr-kod.validate",
+      "tool": "qr-kod",
+      "function": "validate",
+      "module": "/tools/core/qr-kod/logic.js",
+      "title": "Zkontrolovat, jestli se text vejde do QR kódu"
+    },
+    {
+      "id": "qr-kod.layout",
+      "tool": "qr-kod",
+      "function": "layout",
+      "module": "/tools/core/qr-kod/logic.js",
+      "title": "Rozvržení modulů na plátno"
+    },
+    {
+      "id": "generator-hesel.generate",
+      "tool": "generator-hesel",
+      "function": "generate",
+      "module": "/tools/core/generator-hesel/logic.js",
+      "title": "Vygenerovat hesla"
+    },
+    {
+      "id": "barvy.describe",
+      "tool": "barvy",
+      "function": "describe",
+      "module": "/tools/core/barvy/logic.js",
+      "title": "Převést barvu"
+    },
+    {
+      "id": "barvy.shades",
+      "tool": "barvy",
+      "function": "shades",
+      "module": "/tools/core/barvy/logic.js",
+      "title": "Světlejší a tmavší odstíny"
+    },
+    {
+      "id": "kontrast.check",
+      "tool": "kontrast",
+      "function": "check",
+      "module": "/tools/core/kontrast/logic.js",
+      "title": "Ověřit kontrast"
+    },
+    {
+      "id": "rozmery-obrazku.describe",
+      "tool": "rozmery-obrazku",
+      "function": "describe",
+      "module": "/tools/core/rozmery-obrazku/logic.js",
+      "title": "Údaje o obrázku"
+    },
+    {
+      "id": "rozmery-obrazku.scale",
+      "tool": "rozmery-obrazku",
+      "function": "scaleTo",
+      "module": "/tools/core/rozmery-obrazku/logic.js",
+      "title": "Přepočítat rozměry se stejným poměrem stran"
+    },
+    {
+      "id": "komprese-obrazku.plan",
+      "tool": "komprese-obrazku",
+      "function": "plan",
+      "module": "/tools/core/komprese-obrazku/logic.js",
+      "title": "Rozměry a kvalita výsledku"
+    },
+    {
+      "id": "komprese-obrazku.savings",
+      "tool": "komprese-obrazku",
+      "function": "savings",
+      "module": "/tools/core/komprese-obrazku/logic.js",
+      "title": "Úspora velikosti"
+    },
+    {
+      "id": "metadata.describe",
+      "tool": "metadata",
+      "function": "describeFile",
+      "module": "/tools/core/metadata/logic.js",
+      "title": "Zobrazit údaje souboru"
+    },
+    {
+      "id": "metadata.dimensions",
+      "tool": "metadata",
+      "function": "dimensions",
+      "module": "/tools/core/metadata/logic.js",
+      "title": "Rozměry obrázku"
+    },
+    {
+      "id": "exif.read",
+      "tool": "exif",
+      "function": "readFields",
+      "module": "/tools/core/exif/logic.js",
+      "title": "Přečíst EXIF"
+    },
+    {
+      "id": "exif.edit",
+      "tool": "exif",
+      "function": "edit",
+      "module": "/tools/core/exif/logic.js",
+      "title": "Uložit upravenou kopii"
+    },
+    {
+      "id": "exif.strip",
+      "tool": "exif",
+      "function": "strip",
+      "module": "/tools/core/exif/logic.js",
+      "title": "Uložit kopii bez metadat"
+    },
+    {
+      "id": "upravy-obrazku.crop",
+      "tool": "upravy-obrazku",
+      "function": "cropArea",
+      "module": "/tools/core/upravy-obrazku/logic.js",
+      "title": "Ořez a otočení"
+    },
+    {
+      "id": "upravy-obrazku.rotate",
+      "tool": "upravy-obrazku",
+      "function": "rotate",
+      "module": "/tools/core/upravy-obrazku/logic.js",
+      "title": "Otočit o 90°"
+    },
+    {
+      "id": "upravy-obrazku.resize",
+      "tool": "upravy-obrazku",
+      "function": "lockAspect",
+      "module": "/tools/core/upravy-obrazku/logic.js",
+      "title": "Změnit velikost se zachováním poměru stran"
+    },
+    {
+      "id": "upravy-obrazku.flip",
+      "tool": "upravy-obrazku",
+      "function": "flipAxis",
+      "module": "/tools/core/upravy-obrazku/logic.js",
+      "title": "Převrátit"
+    },
+    {
+      "id": "upravy-obrazku.filter",
+      "tool": "upravy-obrazku",
+      "function": "cssFilter",
+      "module": "/tools/core/upravy-obrazku/logic.js",
+      "title": "Jas, kontrast, sytost a barvy"
+    },
+    {
+      "id": "upravy-obrazku.quality",
+      "tool": "upravy-obrazku",
+      "function": "qualityFactor",
+      "module": "/tools/core/upravy-obrazku/logic.js",
+      "title": "Kvalita uložení"
+    },
+    {
+      "id": "prevod-formatu.convert",
+      "tool": "prevod-formatu",
+      "function": "convert",
+      "module": "/tools/core/prevod-formatu/logic.js",
+      "title": "Převést data",
+      "note": "YAML potřebuje knihovnu js-yaml (druhý argument { yaml })."
+    },
+    {
+      "id": "prevod-formatu.detect",
+      "tool": "prevod-formatu",
+      "function": "detectFormat",
+      "module": "/tools/core/prevod-formatu/logic.js",
+      "title": "Rozpoznat formát"
+    },
+    {
+      "id": "prohlizec.describe",
+      "tool": "prohlizec",
+      "function": "describe",
+      "module": "/tools/core/prohlizec/logic.js",
+      "title": "Přehled zařízení"
+    },
+    {
+      "id": "bluetooth.serviceName",
+      "tool": "bluetooth",
+      "function": "serviceKey",
+      "module": "/tools/core/bluetooth/logic.js",
+      "title": "Název standardní služby podle UUID"
+    },
+    {
+      "id": "bluetooth.classify",
+      "tool": "bluetooth",
+      "function": "classify",
+      "module": "/tools/core/bluetooth/logic.js",
+      "title": "Druh charakteristiky (baterie, údaj o zařízení, tep, ostatní)"
+    },
+    {
+      "id": "bluetooth.readBattery",
+      "tool": "bluetooth",
+      "function": "parseBatteryLevel",
+      "module": "/tools/core/bluetooth/logic.js",
+      "title": "Přečíst úroveň baterie"
+    },
+    {
+      "id": "bluetooth.readText",
+      "tool": "bluetooth",
+      "function": "parseText",
+      "module": "/tools/core/bluetooth/logic.js",
+      "title": "Přečíst text (výrobce, model…)"
+    },
+    {
+      "id": "bluetooth.readHeartRate",
+      "tool": "bluetooth",
+      "function": "parseHeartRate",
+      "module": "/tools/core/bluetooth/logic.js",
+      "title": "Přečíst měření tepu"
+    },
+    {
+      "id": "klakson.play",
+      "tool": "klakson",
+      "function": "schedule",
+      "module": "/tools/core/klakson/logic.js",
+      "title": "Zatroubit"
+    },
+    {
+      "id": "klakson.pitch",
+      "tool": "klakson",
+      "function": "pitchFactor",
+      "module": "/tools/core/klakson/logic.js",
+      "title": "Násobek frekvence pro ladění"
+    },
+    {
+      "id": "klakson.volume",
+      "tool": "klakson",
+      "function": "volumeGain",
+      "module": "/tools/core/klakson/logic.js",
+      "title": "Zesílení pro hlasitost"
+    }
+  ]
+}

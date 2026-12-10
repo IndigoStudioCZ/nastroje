@@ -79,12 +79,13 @@ npm run dev                                             # the overview on http:/
 npx wrangler dev --local-upstream dph.indigostudio.cz   # one tool, here DPH
 npm test                                                # tool core against its test cases
 npm run check                                           # what CI runs before every deploy
+npm run a11y                                            # accessibility of every page (needs Chrome)
 (cd native/apple && swift test)                         # the Swift core against the same test cases (macOS)
 ```
 
 `wrangler dev` serves one hostname at a time, and the Worker chooses the page by hostname. The overview embeds the tools from production, so open a single tool with `--local-upstream` while you work on it.
 
-`npm run dev` on the overview also serves the three prototype tools under `/dph`, `/casovac` and `/prevody-men`, with the service worker. `npm run check` verifies that the domains in `wrangler.toml`, the catalog and the share images match `src/tools-data.js`, checks the syntax of the scripts, and starts the Worker locally on all 37 hostnames.
+`npm run dev` on the overview also serves every tool under `/<slug>` (`/en/<slug>`, `/vi/<slug>`), with the service worker. The service worker cache is called `nastroje-dev` locally, so after changing a file clear it in DevTools (Application → Storage) or open a private window. `npm run check` verifies that the domains in `wrangler.toml`, the catalog and the share images match `src/tools-data.js`, checks the syntax of the scripts, and starts the Worker locally on all 37 hostnames.
 
 ## Add a tool
 
@@ -106,12 +107,13 @@ Steps:
 3. **Sensitive tools** (passwords, file contents) set `"state": { "persist": false, "sensitive": true }` and never store input.
 4. **[`wrangler.toml`](wrangler.toml):** add `{ pattern = "<slug>.indigostudio.cz", custom_domain = true }`.
 5. **`npm run og`:** generate the share image `public/tools/og/<slug>.png`. It needs `rsvg-convert` (on macOS `brew install librsvg`).
-6. **`npm test`** (vectors, manifests, translations, reference data) and **`npm run check`**, then open a pull request. The deploy creates the DNS record and the certificate for the new subdomain.
+6. **`node scripts/registry.mjs`** updates [`public/tools/registry.json`](public/tools/registry.json), the list of tools and their actions for the native apps; after changing colours in `style.css` run `node scripts/tokens.mjs` (see [DESIGN.md](DESIGN.md)).
+7. **`npm test`** (vectors, manifests, translations, reference data), **`npm run check`** and **`npm run a11y`**, then open a pull request. The deploy creates the DNS record and the certificate for the new subdomain.
 
 ## Notes for maintainers
 
 - **Brand colors:** the default accent is Indigo `#2A018A` from the Indigo Studio logo. Tool groups keep their own accents. The mark in the top bar is `public/logo-mark.svg` used as a CSS mask, so it takes the `--brand` color (light indigo `#B899FF` on the dark tools).
-- **Čistá mzda** (net salary) covers a standard employment contract in the Czech Republic for 2026. Check the rates and thresholds in `public/tools/app.js` before the next year.
+- **Čistá mzda** (net salary) covers a standard employment contract in the Czech Republic for 2026. The rates and thresholds are reference data in [`public/tools/data/cz-mzda-2026.json`](public/tools/data/cz-mzda-2026.json): add a file for the next year before January. The same goes for VAT (`cz-dph.json`) and public holidays (`cz-svatky.json`).
 - **Převody měn** shows the date of the ECB reference rates it used. The ECB publishes them on working days.
 - **EXIF fotografií** reads and writes JPEG metadata without libraries ([`public/tools/core/exif/logic.js`](public/tools/core/exif/logic.js)) and copies the manufacturer's MakerNote unchanged.
 - **Bluetooth** relies on Web Bluetooth, which only Chrome and Edge support. The overview allows it in the preview with `allow="bluetooth"`.
@@ -123,7 +125,8 @@ Steps:
 
 [GitHub Actions](.github/workflows/ci.yml) runs on every push and pull request:
 
-- **Every push and pull request:** `npm run check` and `wrangler deploy --dry-run`.
+- **Every push and pull request:** `npm test`, `npm run check` and `wrangler deploy --dry-run`.
+- **Pull requests only:** accessibility of every page (`npm run a11y`) and the Swift core against the shared test cases.
 - **Push to `main`, including a merged pull request:** `wrangler deploy` to the *production* environment. Deploys run one after another, never in parallel.
 
 Pull requests are merged with **Rebase and merge**. Merge commits and squashing are turned off and `main` requires a linear history.
