@@ -113,7 +113,7 @@ Steps:
 - **Brand colors:** the default accent is Indigo `#2A018A` from the Indigo Studio logo. Tool groups keep their own accents. The mark in the top bar is `public/logo-mark.svg` used as a CSS mask, so it takes the `--brand` color (light indigo `#B899FF` on the dark tools).
 - **Čistá mzda** (net salary) covers a standard employment contract in the Czech Republic for 2026. Check the rates and thresholds in `public/tools/app.js` before the next year.
 - **Převody měn** shows the date of the ECB reference rates it used. The ECB publishes them on working days.
-- **EXIF fotografií** reads and writes JPEG metadata without libraries ([`public/tools/exif.js`](public/tools/exif.js)) and copies the manufacturer's MakerNote unchanged.
+- **EXIF fotografií** reads and writes JPEG metadata without libraries ([`public/tools/core/exif/logic.js`](public/tools/core/exif/logic.js)) and copies the manufacturer's MakerNote unchanged.
 - **Bluetooth** relies on Web Bluetooth, which only Chrome and Edge support. The overview allows it in the preview with `allow="bluetooth"`.
 - **Layout** follows the width of `.tool` through container queries, not the window, so short fields stay in columns even in a narrow card. Each preview reports its height to the overview with `postMessage`, so the cards grow without scrollbars.
 - **The rail** on the right of the overview has a dot for every card (`renderToolNav` in the Worker). Cards have anchors by slug, for example `#klakson`.
@@ -141,12 +141,15 @@ src/
   ceska-republika-data.js    links in the Czech services directory
   ceska-republika.page.html  the directory page
 public/
-  tools/app.js               every tool, one renderer per slug
-  tools/style.css            shared styles
-  tools/qr.js, exif.js, js-yaml.js   code used by single tools
-  tools/core/<slug>/         tool logic, manifest and test cases (DPH, Časovač, Převody měn)
+  tools/app.js               loader: picks ui/<slug>.js, embed height, offline, measurement
+  tools/kit.js               shared helpers for tool UIs (fields, results, state, texts, plurals)
+  tools/ui/<slug>.js         one tool's interface (DOM only)
+  tools/style.css            shared styles; palettes per tool (see DESIGN.md)
+  tools/design/tokens.json   palettes for the native apps, generated from style.css
+  tools/qr.js, js-yaml.js    third-party code used by single tools
+  tools/core/<slug>/         pure logic, manifest, test cases and texts (cs, en, vi) of every tool
   tools/core/manifest.js     defaults, input checks and deep links from a manifest
-  tools/data/                reference data (VAT rates)
+  tools/data/                reference data with source and validity (VAT, payroll, holidays, sizes)
   tools/icons/               app icons
   tools/fonts/               DM Sans and Literata
   tools/og/                  share images, one per subdomain

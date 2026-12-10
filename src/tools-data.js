@@ -94,8 +94,10 @@ export const TOOL_FILES = {
   fakturace: ["/tools/core/fakturace/logic.js", "/tools/core/fakturace/manifest.json", "/tools/core/fakturace/texts.json", "/tools/data/cz-dph.json"],
   uroky: ["/tools/core/uroky/logic.js", "/tools/core/uroky/manifest.json", "/tools/core/uroky/texts.json"],
   splatky: ["/tools/core/splatky/logic.js", "/tools/core/splatky/manifest.json", "/tools/core/splatky/texts.json"],
-  exif: ["/tools/exif.js"],
-  "prevod-formatu": ["/tools/js-yaml.js"],
+  exif: ["/tools/core/exif/logic.js", "/tools/core/exif/manifest.json", "/tools/core/exif/texts.json"],
+  metadata: ["/tools/core/metadata/logic.js", "/tools/core/metadata/manifest.json", "/tools/core/metadata/texts.json"],
+  "upravy-obrazku": ["/tools/core/upravy-obrazku/logic.js", "/tools/core/upravy-obrazku/manifest.json", "/tools/core/upravy-obrazku/texts.json"],
+  "prevod-formatu": ["/tools/core/prevod-formatu/logic.js", "/tools/core/prevod-formatu/manifest.json", "/tools/core/prevod-formatu/texts.json", "/tools/js-yaml.js"],
 };
 
 // Jazykové verze: čeština na kořeni, angličtina pod /en/, vietnamština pod /vi/ (stejně jako web studia).
