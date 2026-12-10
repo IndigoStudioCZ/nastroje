@@ -1,44 +1,110 @@
-// bluetooth: uživatelské rozhraní nástroje (výpočty postupně do core/bluetooth/logic.js)
-import { root, out, row, panel, result, escapeHtml } from '../kit.js';
+// Bluetooth: rozhraní nástroje (Web Bluetooth). Názvy služeb a čtení hodnot z bajtů jsou
+// v core/bluetooth/logic.js, texty v core/bluetooth/texts.json (cs, en, vi).
+// Nalezené zařízení ani jeho údaje se neukládají ani neodesílají.
+import { root, out, row, panel, result, escapeHtml, texts } from '../kit.js';
+import {
+  shortUuid, hex16, serviceKey, optionalServices, classify,
+  parseBatteryLevel, parseText, parseHeartRate, propertyList,
+} from '../core/bluetooth/logic.js';
 
-const BLE_SERVICES = { 0x1800:'Obecný přístup', 0x1801:'Obecné atributy', 0x1802:'Okamžité upozornění', 0x1803:'Ztráta spojení', 0x1804:'Vysílací výkon', 0x1805:'Aktuální čas', 0x1808:'Glukóza', 0x1809:'Teploměr', 0x180A:'Informace o zařízení', 0x180D:'Tepová frekvence', 0x180F:'Baterie', 0x1810:'Krevní tlak', 0x1814:'Běh', 0x1816:'Cyklistika, rychlost a kadence', 0x1818:'Cyklistika, výkon', 0x181A:'Senzory prostředí', 0x181C:'Uživatelská data', 0x181D:'Váha', 0x1826:'Fitness stroj' };
-
-const BLE_INFO = { 0x2A29:'Výrobce', 0x2A24:'Model', 0x2A26:'Firmware', 0x2A27:'Hardware', 0x2A28:'Software' };
+// Hodnota charakteristiky (DataView) jako pole bajtů pro logic.js
+const bytesOf = view => [...new Uint8Array(view.buffer, view.byteOffset, view.byteLength)];
 
 export default async function bluetooth() {
-  root.innerHTML=panel(`<p id="ble-support" class="hint" style="margin-top:0"></p><div class="actions"><button id="scan" class="button">Vyhledat zařízení</button><button id="disconnect" class="button secondary" hidden>Odpojit</button></div>${result()}`)+'<p class="note">Web Bluetooth funguje v Chrome a Edge na počítači a v Chrome na Androidu, Safari ani Firefox jej nepodporují. Zařízení vybíráte sami v okně prohlížeče. Stránka čte jen standardní služby (baterie, informace o zařízení, tep a další) a nic neodesílá.</p>';
-  const support = document.querySelector('#ble-support'), scan = document.querySelector('#scan'), disconnect = document.querySelector('#disconnect');
-  const short = uuid => /^0000[0-9a-f]{4}-0000-1000-8000-00805f9b34fb$/.test(uuid) ? parseInt(uuid.slice(4, 8), 16) : null;
-  const hex = n => `0x${n.toString(16).toUpperCase().padStart(4, '0')}`;
-  if (!navigator.bluetooth) { support.textContent = 'Tento prohlížeč Web Bluetooth nepodporuje.'; scan.disabled = true; return; }
+  const t = await texts('bluetooth');
+  root.innerHTML = panel(
+    `<p id="ble-support" class="hint" style="margin-top:0"></p>` +
+    `<div class="actions">` +
+      `<button id="scan" class="button">${t('scan')}</button>` +
+      `<button id="disconnect" class="button secondary" hidden>${t('disconnect')}</button>` +
+    `</div>${result()}`,
+  ) + `<p class="note">${t('note')}</p>`;
+
+  const support = document.querySelector('#ble-support');
+  const scan = document.querySelector('#scan');
+  const disconnect = document.querySelector('#disconnect');
+  if (!navigator.bluetooth) {
+    support.textContent = t('unsupported');
+    scan.disabled = true;
+    return;
+  }
   const available = await navigator.bluetooth.getAvailability?.().catch(() => true) ?? true;
-  support.textContent = available ? 'Bluetooth je k dispozici. Zapněte na zařízení párovací nebo vysílací režim a vyhledejte ho.' : 'Bluetooth je vypnutý nebo zařízení nemá adaptér.';
+  support.textContent = t(available ? 'available' : 'unavailable');
+
+  // Název služby pro uživatele: standardní přeložená, ostatní jako UUID
+  const serviceName = uuid => {
+    const key = serviceKey(uuid);
+    return key ? t(`service.${key}`) : uuid;
+  };
+
   let device;
-  const rows = new Map(), render = () => out(escapeHtml(device.name || 'Zařízení bez názvu'), [...rows.values()].join(''));
-  disconnect.onclick = () => device?.gatt.connected && device.gatt.disconnect();
-  scan.onclick = async () => {
-    try { device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: Object.keys(BLE_SERVICES).map(Number).filter(n => n > 0x1801) }); }
-    catch (error) { if (error.name !== 'NotFoundError') out('Hledání se nezdařilo.', row('Důvod', escapeHtml(error.message))); return; }
-    rows.clear(); rows.set('state', row('Stav', 'Připojuji…')); render();
-    device.addEventListener('gattserverdisconnected', () => { rows.set('state', row('Stav', 'Odpojeno')); disconnect.hidden = true; render(); });
+  const rows = new Map();
+  const render = () => out(escapeHtml(device.name || t('unnamed')), [...rows.values()].join(''));
+  const setState = text => rows.set('state', row(t('state'), text));
+
+  disconnect.addEventListener('click', () => device?.gatt.connected && device.gatt.disconnect());
+
+  // Jedna charakteristika: baterie, údaj o zařízení, živý tep, nebo jen co umí
+  async function readCharacteristic(service, characteristic) {
+    const kind = classify(service.uuid, characteristic.uuid);
+    if (kind.kind === 'battery') {
+      const level = parseBatteryLevel(bytesOf(await characteristic.readValue()));
+      if (level !== null) rows.set('battery', row(t('battery'), t('batteryValue', { percent: level })));
+    } else if (kind.kind === 'info') {
+      const text = parseText(bytesOf(await characteristic.readValue()));
+      rows.set(kind.key, row(t(`info.${kind.key}`), escapeHtml(text)));
+    } else if (kind.kind === 'heartRate') {
+      characteristic.addEventListener('characteristicvaluechanged', event => {
+        const measurement = parseHeartRate(bytesOf(event.target.value));
+        if (!measurement) return;
+        rows.set('hr', row(t('heartRate'), t('heartRateValue', { bpm: measurement.bpm })));
+        render();
+      });
+      await characteristic.startNotifications();
+      rows.set('hr', row(t('heartRate'), t('waiting')));
+    } else {
+      const serviceId = shortUuid(service.uuid), id = shortUuid(characteristic.uuid);
+      const label = `${escapeHtml(serviceKey(service.uuid) ? serviceName(service.uuid) : hex16(serviceId ?? 0))} · ${id === null ? escapeHtml(characteristic.uuid) : hex16(id)}`;
+      const properties = propertyList(characteristic.properties).map(name => t(name)).join(', ');
+      rows.set(characteristic.uuid, row(label, properties || t('infoOnly')));
+    }
+  }
+
+  scan.addEventListener('click', async () => {
+    try {
+      device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: optionalServices() });
+    } catch (error) {
+      if (error.name !== 'NotFoundError') out(t('scanFailed'), row(t('reason'), escapeHtml(error.message)));
+      return;
+    }
+    rows.clear();
+    setState(t('connecting'));
+    render();
+    device.addEventListener('gattserverdisconnected', () => {
+      setState(t('disconnected'));
+      disconnect.hidden = true;
+      render();
+    });
     try {
       const server = await device.gatt.connect();
-      rows.set('state', row('Stav', 'Připojeno')); disconnect.hidden = false; render();
+      setState(t('connected'));
+      disconnect.hidden = false;
+      render();
       const services = await server.getPrimaryServices().catch(() => []);
-      rows.set('services', row('Dostupné služby', services.length ? services.map(s => escapeHtml(BLE_SERVICES[short(s.uuid)] || s.uuid)).join(', ') : 'Žádná ze standardních služeb')); render();
+      rows.set('services', row(t('services'), services.length ? services.map(s => escapeHtml(serviceName(s.uuid))).join(', ') : t('noServices')));
+      render();
       for (const service of services) {
-        const id = short(service.uuid), characteristics = await service.getCharacteristics().catch(() => []);
-        for (const c of characteristics) {
-          const cid = short(c.uuid);
+        const characteristics = await service.getCharacteristics().catch(() => []);
+        for (const characteristic of characteristics) {
           try {
-            if (id === 0x180F && cid === 0x2A19) rows.set('battery', row('Baterie', `${(await c.readValue()).getUint8(0)} %`));
-            else if (id === 0x180A && BLE_INFO[cid]) rows.set(cid, row(BLE_INFO[cid], escapeHtml(new TextDecoder().decode(await c.readValue()).replace(/\0+$/, ''))));
-            else if (id === 0x180D && cid === 0x2A37) { c.addEventListener('characteristicvaluechanged', e => { const v = e.target.value, bpm = v.getUint8(0) & 1 ? v.getUint16(1, true) : v.getUint8(1); rows.set('hr', row('Tep', `${bpm} tepů/min`)); render(); }); await c.startNotifications(); rows.set('hr', row('Tep', 'Čekám na měření…')); }
-            else rows.set(c.uuid, row(`${escapeHtml(BLE_SERVICES[id] || hex(id ?? 0))} · ${cid === null ? escapeHtml(c.uuid) : hex(cid)}`, Object.entries({ read: 'čtení', write: 'zápis', notify: 'odběr' }).filter(([p]) => c.properties[p]).map(([, t]) => t).join(', ') || 'jen informace'));
+            await readCharacteristic(service, characteristic);
           } catch {}
           render();
         }
       }
-    } catch (error) { rows.set('state', row('Stav', `Spojení se nezdařilo: ${escapeHtml(error.message)}`)); render(); }
-  };
+    } catch (error) {
+      setState(t('connectFailed', { reason: escapeHtml(error.message) }));
+      render();
+    }
+  });
 }

@@ -1,0 +1,891 @@
+{
+  "tool": "prohlizec",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "name": "značky Chrome bez zástupné značky",
+      "fn": "browserBrands",
+      "args": [
+        [
+          {
+            "brand": "Not_A Brand",
+            "version": "8"
+          },
+          {
+            "brand": "Chromium",
+            "version": "120"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "120"
+          }
+        ]
+      ],
+      "expect": "Chromium 120, Google Chrome 120"
+    },
+    {
+      "name": "jen zástupná značka = neuvedeno",
+      "fn": "browserBrands",
+      "args": [
+        [
+          {
+            "brand": "Not)A;Brand",
+            "version": "99"
+          }
+        ]
+      ],
+      "expect": null
+    },
+    {
+      "name": "Safari a Firefox značky nehlásí",
+      "fn": "browserBrands",
+      "args": [
+        null
+      ],
+      "expect": null
+    },
+    {
+      "name": "baterie 87,4 % se zaokrouhlí",
+      "fn": "batteryValue",
+      "args": [
+        {
+          "level": 0.874,
+          "charging": false
+        }
+      ],
+      "expect": {
+        "text": "battery",
+        "percent": 87
+      }
+    },
+    {
+      "name": "baterie plná, nabíjí se",
+      "fn": "batteryValue",
+      "args": [
+        {
+          "level": 1,
+          "charging": true
+        }
+      ],
+      "expect": {
+        "text": "batteryCharging",
+        "percent": 100
+      }
+    },
+    {
+      "name": "baterie neznámá",
+      "fn": "batteryValue",
+      "args": [
+        null
+      ],
+      "expect": null
+    },
+    {
+      "name": "úložiště 64 GiB",
+      "fn": "storageValue",
+      "args": [
+        68719476736
+      ],
+      "expect": {
+        "text": "gigabytes",
+        "gb": 64
+      }
+    },
+    {
+      "name": "úložiště půl GiB",
+      "fn": "storageValue",
+      "args": [
+        536870912
+      ],
+      "expect": {
+        "text": "gigabytes",
+        "gb": 0.5
+      }
+    },
+    {
+      "name": "úložiště neznámé",
+      "fn": "storageValue",
+      "args": [
+        null
+      ],
+      "expect": null
+    },
+    {
+      "name": "připojení bez typu sítě",
+      "fn": "connectionValue",
+      "args": [
+        {
+          "downlink": 1.45,
+          "rtt": 50
+        }
+      ],
+      "expect": {
+        "text": "connection",
+        "type": "?",
+        "downlink": 1.45,
+        "rtt": 50
+      }
+    },
+    {
+      "name": "připojení neznámé",
+      "fn": "connectionValue",
+      "args": [
+        null
+      ],
+      "expect": null
+    },
+    {
+      "name": "chybí všechny údaje",
+      "fn": "describe",
+      "args": [
+        {}
+      ],
+      "expect": [
+        {
+          "id": "browser",
+          "rows": [
+            [
+              "browser",
+              null
+            ],
+            [
+              "system",
+              null
+            ],
+            [
+              "languages",
+              null
+            ],
+            [
+              "timeZone",
+              null
+            ],
+            [
+              "cookies",
+              false
+            ],
+            [
+              "online",
+              false
+            ],
+            [
+              "userAgent",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "screen",
+          "rows": [
+            [
+              "resolution",
+              null
+            ],
+            [
+              "pixelRatio",
+              null
+            ],
+            [
+              "viewport",
+              null
+            ],
+            [
+              "colorDepth",
+              null
+            ],
+            [
+              "orientation",
+              {
+                "text": "landscape"
+              }
+            ],
+            [
+              "colorScheme",
+              {
+                "text": "light"
+              }
+            ],
+            [
+              "reducedMotion",
+              false
+            ],
+            [
+              "pointer",
+              {
+                "text": "mouse"
+              }
+            ],
+            [
+              "touchPoints",
+              0
+            ]
+          ]
+        },
+        {
+          "id": "device",
+          "rows": [
+            [
+              "cpuThreads",
+              null
+            ],
+            [
+              "memory",
+              null
+            ],
+            [
+              "gpu",
+              null
+            ],
+            [
+              "connection",
+              null
+            ],
+            [
+              "battery",
+              null
+            ],
+            [
+              "storage",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "features",
+          "rows": [
+            [
+              "bluetooth",
+              false
+            ],
+            [
+              "usb",
+              false
+            ],
+            [
+              "serial",
+              false
+            ],
+            [
+              "hid",
+              false
+            ],
+            [
+              "nfc",
+              false
+            ],
+            [
+              "midi",
+              false
+            ],
+            [
+              "gamepads",
+              false
+            ],
+            [
+              "vibration",
+              false
+            ],
+            [
+              "share",
+              false
+            ],
+            [
+              "clipboard",
+              false
+            ],
+            [
+              "notifications",
+              false
+            ],
+            [
+              "geolocation",
+              false
+            ],
+            [
+              "camera",
+              false
+            ],
+            [
+              "speechRecognition",
+              false
+            ],
+            [
+              "speechSynthesis",
+              false
+            ],
+            [
+              "webauthn",
+              false
+            ],
+            [
+              "payments",
+              false
+            ],
+            [
+              "wakeLock",
+              false
+            ],
+            [
+              "fileSystem",
+              false
+            ],
+            [
+              "eyeDropper",
+              false
+            ],
+            [
+              "webgpu",
+              false
+            ],
+            [
+              "wasm",
+              false
+            ],
+            [
+              "serviceWorker",
+              false
+            ],
+            [
+              "containerQueries",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "telefon s Androidem na výšku",
+      "fn": "describe",
+      "args": [
+        {
+          "brands": [
+            {
+              "brand": "Google Chrome",
+              "version": "131"
+            },
+            {
+              "brand": "Chromium",
+              "version": "131"
+            },
+            {
+              "brand": "Not_A Brand",
+              "version": "24"
+            }
+          ],
+          "platform": "Android",
+          "languages": [
+            "cs-CZ",
+            "en"
+          ],
+          "timeZone": "Europe/Prague",
+          "cookieEnabled": true,
+          "onLine": true,
+          "userAgent": "Mozilla/5.0 (Linux; Android 10; K)",
+          "screen": {
+            "width": 412,
+            "height": 915,
+            "colorDepth": 24,
+            "orientation": "portrait-primary"
+          },
+          "pixelRatio": 2.625,
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "darkMode": true,
+          "reducedMotion": false,
+          "coarsePointer": true,
+          "maxTouchPoints": 5,
+          "hardwareConcurrency": 8,
+          "deviceMemory": 8,
+          "gpu": "Adreno (TM) 640",
+          "connection": {
+            "effectiveType": "4g",
+            "downlink": 10,
+            "rtt": 50
+          },
+          "battery": {
+            "level": 0.5,
+            "charging": true
+          },
+          "storageQuota": 2147483648,
+          "features": {
+            "bluetooth": true,
+            "nfc": true,
+            "vibration": true,
+            "share": true,
+            "wasm": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "id": "browser",
+          "rows": [
+            [
+              "browser",
+              "Google Chrome 131, Chromium 131"
+            ],
+            [
+              "system",
+              "Android"
+            ],
+            [
+              "languages",
+              "cs-CZ, en"
+            ],
+            [
+              "timeZone",
+              "Europe/Prague"
+            ],
+            [
+              "cookies",
+              true
+            ],
+            [
+              "online",
+              true
+            ],
+            [
+              "userAgent",
+              "Mozilla/5.0 (Linux; Android 10; K)"
+            ]
+          ]
+        },
+        {
+          "id": "screen",
+          "rows": [
+            [
+              "resolution",
+              {
+                "text": "pixels",
+                "width": 412,
+                "height": 915
+              }
+            ],
+            [
+              "pixelRatio",
+              {
+                "text": "ratio",
+                "ratio": 2.625
+              }
+            ],
+            [
+              "viewport",
+              {
+                "text": "pixels",
+                "width": 412,
+                "height": 839
+              }
+            ],
+            [
+              "colorDepth",
+              {
+                "text": "bits",
+                "bits": 24
+              }
+            ],
+            [
+              "orientation",
+              {
+                "text": "portrait"
+              }
+            ],
+            [
+              "colorScheme",
+              {
+                "text": "dark"
+              }
+            ],
+            [
+              "reducedMotion",
+              false
+            ],
+            [
+              "pointer",
+              {
+                "text": "touch"
+              }
+            ],
+            [
+              "touchPoints",
+              5
+            ]
+          ]
+        },
+        {
+          "id": "device",
+          "rows": [
+            [
+              "cpuThreads",
+              8
+            ],
+            [
+              "memory",
+              {
+                "text": "memory",
+                "gb": 8
+              }
+            ],
+            [
+              "gpu",
+              "Adreno (TM) 640"
+            ],
+            [
+              "connection",
+              {
+                "text": "connection",
+                "type": "4g",
+                "downlink": 10,
+                "rtt": 50
+              }
+            ],
+            [
+              "battery",
+              {
+                "text": "batteryCharging",
+                "percent": 50
+              }
+            ],
+            [
+              "storage",
+              {
+                "text": "gigabytes",
+                "gb": 2
+              }
+            ]
+          ]
+        },
+        {
+          "id": "features",
+          "rows": [
+            [
+              "bluetooth",
+              true
+            ],
+            [
+              "usb",
+              false
+            ],
+            [
+              "serial",
+              false
+            ],
+            [
+              "hid",
+              false
+            ],
+            [
+              "nfc",
+              true
+            ],
+            [
+              "midi",
+              false
+            ],
+            [
+              "gamepads",
+              false
+            ],
+            [
+              "vibration",
+              true
+            ],
+            [
+              "share",
+              true
+            ],
+            [
+              "clipboard",
+              false
+            ],
+            [
+              "notifications",
+              false
+            ],
+            [
+              "geolocation",
+              false
+            ],
+            [
+              "camera",
+              false
+            ],
+            [
+              "speechRecognition",
+              false
+            ],
+            [
+              "speechSynthesis",
+              false
+            ],
+            [
+              "webauthn",
+              false
+            ],
+            [
+              "payments",
+              false
+            ],
+            [
+              "wakeLock",
+              false
+            ],
+            [
+              "fileSystem",
+              false
+            ],
+            [
+              "eyeDropper",
+              false
+            ],
+            [
+              "webgpu",
+              false
+            ],
+            [
+              "wasm",
+              true
+            ],
+            [
+              "serviceWorker",
+              false
+            ],
+            [
+              "containerQueries",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nulová vlákna a paměť = neuvedeno, orientace na šířku",
+      "fn": "describe",
+      "args": [
+        {
+          "hardwareConcurrency": 0,
+          "deviceMemory": 0,
+          "screen": {
+            "orientation": "landscape-primary"
+          },
+          "languages": [],
+          "brands": []
+        }
+      ],
+      "expect": [
+        {
+          "id": "browser",
+          "rows": [
+            [
+              "browser",
+              null
+            ],
+            [
+              "system",
+              null
+            ],
+            [
+              "languages",
+              null
+            ],
+            [
+              "timeZone",
+              null
+            ],
+            [
+              "cookies",
+              false
+            ],
+            [
+              "online",
+              false
+            ],
+            [
+              "userAgent",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "screen",
+          "rows": [
+            [
+              "resolution",
+              null
+            ],
+            [
+              "pixelRatio",
+              null
+            ],
+            [
+              "viewport",
+              null
+            ],
+            [
+              "colorDepth",
+              null
+            ],
+            [
+              "orientation",
+              {
+                "text": "landscape"
+              }
+            ],
+            [
+              "colorScheme",
+              {
+                "text": "light"
+              }
+            ],
+            [
+              "reducedMotion",
+              false
+            ],
+            [
+              "pointer",
+              {
+                "text": "mouse"
+              }
+            ],
+            [
+              "touchPoints",
+              0
+            ]
+          ]
+        },
+        {
+          "id": "device",
+          "rows": [
+            [
+              "cpuThreads",
+              null
+            ],
+            [
+              "memory",
+              null
+            ],
+            [
+              "gpu",
+              null
+            ],
+            [
+              "connection",
+              null
+            ],
+            [
+              "battery",
+              null
+            ],
+            [
+              "storage",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "features",
+          "rows": [
+            [
+              "bluetooth",
+              false
+            ],
+            [
+              "usb",
+              false
+            ],
+            [
+              "serial",
+              false
+            ],
+            [
+              "hid",
+              false
+            ],
+            [
+              "nfc",
+              false
+            ],
+            [
+              "midi",
+              false
+            ],
+            [
+              "gamepads",
+              false
+            ],
+            [
+              "vibration",
+              false
+            ],
+            [
+              "share",
+              false
+            ],
+            [
+              "clipboard",
+              false
+            ],
+            [
+              "notifications",
+              false
+            ],
+            [
+              "geolocation",
+              false
+            ],
+            [
+              "camera",
+              false
+            ],
+            [
+              "speechRecognition",
+              false
+            ],
+            [
+              "speechSynthesis",
+              false
+            ],
+            [
+              "webauthn",
+              false
+            ],
+            [
+              "payments",
+              false
+            ],
+            [
+              "wakeLock",
+              false
+            ],
+            [
+              "fileSystem",
+              false
+            ],
+            [
+              "eyeDropper",
+              false
+            ],
+            [
+              "webgpu",
+              false
+            ],
+            [
+              "wasm",
+              false
+            ],
+            [
+              "serviceWorker",
+              false
+            ],
+            [
+              "containerQueries",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
