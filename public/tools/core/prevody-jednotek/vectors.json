@@ -1,0 +1,248 @@
+{
+  "tool": "prevody-jednotek",
+  "note": "Testovací příklady: každá implementace musí pro args vrátit expect, čísla s odchylkou nejvýš tolerance. Id jednotek jako v manifestu (cm2 = cm², mps = m/s, C = °C). null = jednotka k veličině nepatří.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "1 mm na cm",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "length",
+          "value": 1,
+          "from": "mm",
+          "to": "cm"
+        }
+      ],
+      "expect": 0.1
+    },
+    {
+      "name": "míle na km",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "length",
+          "value": 1,
+          "from": "mi",
+          "to": "km"
+        }
+      ],
+      "expect": 1.609344
+    },
+    {
+      "name": "záporná délka: −3 ft na palce",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "length",
+          "value": -3,
+          "from": "ft",
+          "to": "in"
+        }
+      ],
+      "expect": -36
+    },
+    {
+      "name": "libra na gramy",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "mass",
+          "value": 1,
+          "from": "lb",
+          "to": "g"
+        }
+      ],
+      "expect": 453.59237
+    },
+    {
+      "name": "km² na hektary",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "area",
+          "value": 1,
+          "from": "km2",
+          "to": "ha"
+        }
+      ],
+      "expect": 100
+    },
+    {
+      "name": "10 galonů (US) na litry",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "volume",
+          "value": 10,
+          "from": "gal",
+          "to": "l"
+        }
+      ],
+      "expect": 37.85411784
+    },
+    {
+      "name": "100 km/h na m/s",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "speed",
+          "value": 100,
+          "from": "kmh",
+          "to": "mps"
+        }
+      ],
+      "expect": 27.77777777777778
+    },
+    {
+      "name": "60 mph na km/h",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "speed",
+          "value": 60,
+          "from": "mph",
+          "to": "kmh"
+        }
+      ],
+      "expect": 96.56064
+    },
+    {
+      "name": "teplota: var vody °C na °F",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "temperature",
+          "value": 100,
+          "from": "C",
+          "to": "F"
+        }
+      ],
+      "expect": 212
+    },
+    {
+      "name": "teplota: −40 °F = −40 °C",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "temperature",
+          "value": -40,
+          "from": "F",
+          "to": "C"
+        }
+      ],
+      "expect": -40
+    },
+    {
+      "name": "teplota: absolutní nula K na °C",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "temperature",
+          "value": 0,
+          "from": "K",
+          "to": "C"
+        }
+      ],
+      "expect": -273.15
+    },
+    {
+      "name": "teplota: 98,6 °F na K",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "temperature",
+          "value": 98.6,
+          "from": "F",
+          "to": "K"
+        }
+      ],
+      "expect": 310.15
+    },
+    {
+      "name": "nula",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "mass",
+          "value": 0,
+          "from": "t",
+          "to": "kg"
+        }
+      ],
+      "expect": 0
+    },
+    {
+      "name": "stejná jednotka",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "mass",
+          "value": 5,
+          "from": "kg",
+          "to": "kg"
+        }
+      ],
+      "expect": 5
+    },
+    {
+      "name": "stejná jednotka teploty",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "temperature",
+          "value": 20,
+          "from": "C",
+          "to": "C"
+        }
+      ],
+      "expect": 20
+    },
+    {
+      "name": "jednotka jiné veličiny",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "length",
+          "value": 1,
+          "from": "kg",
+          "to": "m"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "neznámá veličina",
+      "fn": "convert",
+      "args": [
+        {
+          "kind": "time",
+          "value": 1,
+          "from": "s",
+          "to": "min"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "jednotky teploty",
+      "fn": "unitsOf",
+      "args": [
+        "temperature"
+      ],
+      "expect": [
+        "C",
+        "F",
+        "K"
+      ]
+    },
+    {
+      "name": "jednotky neznámé veličiny",
+      "fn": "unitsOf",
+      "args": [
+        "time"
+      ],
+      "expect": []
+    }
+  ]
+}

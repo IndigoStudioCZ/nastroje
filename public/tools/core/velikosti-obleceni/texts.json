@@ -1,0 +1,23 @@
+{
+  "cs": {
+    "category": "Oblečení",
+    "size": "Velikost",
+    "category.women": "Dámské",
+    "category.men": "Pánské",
+    "note": "Velikosti se mezi značkami liší. Před nákupem zkontrolujte tabulku konkrétního výrobce."
+  },
+  "en": {
+    "category": "Clothing",
+    "size": "Size",
+    "category.women": "Women's",
+    "category.men": "Men's",
+    "note": "Sizes vary between brands. Check the manufacturer's size chart before you buy."
+  },
+  "vi": {
+    "category": "Quần áo",
+    "size": "Cỡ",
+    "category.women": "Nữ",
+    "category.men": "Nam",
+    "note": "Cỡ quần áo khác nhau giữa các thương hiệu. Quý khách vui lòng kiểm tra bảng cỡ của nhà sản xuất trước khi mua."
+  }
+}

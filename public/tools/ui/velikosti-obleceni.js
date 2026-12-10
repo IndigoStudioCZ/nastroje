@@ -1,8 +1,32 @@
-// velikosti-obleceni: uživatelské rozhraní nástroje (výpočty postupně do core/velikosti-obleceni/logic.js)
-import { root, val, out, row, select, panel, result, updateOnInput } from '../kit.js';
+// Velikosti oblečení: rozhraní nástroje. Tabulka velikostí je v data/velikosti-obleceni.json,
+// vyhledání v core/velikosti-obleceni/logic.js, texty v core/velikosti-obleceni/texts.json (cs, en, vi).
+import { root, val, out, row, select, panel, result, updateOnInput, loadJson, toolState, memoryNote, texts } from '../kit.js';
+import { sizesOf, lookup } from '../core/velikosti-obleceni/logic.js';
 
-export default function clothing() {
-  const sizes={damske:[['XS','EU 32–34','UK 4–6','US 0–2'],['S','EU 36–38','UK 8–10','US 4–6'],['M','EU 40–42','UK 12–14','US 8–10'],['L','EU 44–46','UK 16–18','US 12–14'],['XL','EU 48–50','UK 20–22','US 16–18']],panske:[['XS','EU 44','UK/US 34'],['S','EU 46–48','UK/US 36–38'],['M','EU 50–52','UK/US 40–42'],['L','EU 54–56','UK/US 44–46'],['XL','EU 58–60','UK/US 48–50']]};
-  root.innerHTML=panel(`<div class="grid">${select('kind','Oblečení',[['damske','Dámské'],['panske','Pánské']])}${select('size','Velikost',sizes.damske.map(x=>[x[0],x[0]]))}</div>${result()}`)+'<p class="note">Velikosti se mezi značkami liší. Před nákupem zkontrolujte tabulku konkrétního výrobce.</p>';
-  const update=()=>{let data=sizes[val('kind')],v=val('size');if(!data.some(x=>x[0]===v)){document.querySelector('#size').innerHTML=data.map(x=>`<option>${x[0]}</option>`).join('');v=val('size');}out(v,data.find(x=>x[0]===v).slice(1).map(x=>row(x.split(' ')[0],x)).join(''));};updateOnInput(update);
+export default async function clothing() {
+  const [{ state, save }, table, t] = await Promise.all([toolState('velikosti-obleceni'), loadJson('/tools/data/velikosti-obleceni.json'), texts('velikosti-obleceni')]);
+  const categories = table.categories.map(item => item.id);
+  if (!categories.includes(state.category)) state.category = categories[0];
+  const sizeOptions = category => sizesOf({ table, category }).map(size => [size, size]);
+
+  root.innerHTML = panel(
+    `<div class="grid">${select('kind', t('category'), categories.map(id => [id, t(`category.${id}`)]))}${select('size', t('size'), sizeOptions(state.category))}</div>${result()}`,
+  ) + `<p class="note">${t('note')}</p>`;
+  document.querySelector('#kind').value = state.category;
+  document.querySelector('#size').value = state.size;
+
+  const update = () => {
+    state.category = val('kind');
+    // jiná kategorie bez vybrané velikosti: nabídnout její velikosti a vzít první
+    if (!sizesOf({ table, category: state.category }).includes(val('size'))) {
+      document.querySelector('#size').innerHTML = sizeOptions(state.category).map(([size]) => `<option value="${size}">${size}</option>`).join('');
+    }
+    state.size = val('size');
+    const found = lookup({ table, ...state });
+    if (!found) return;
+    out(found.size, found.values.map(({ system, value }) => row(system, `${system} ${value}`)).join(''));
+    save(state);
+  };
+  updateOnInput(update);
+  memoryNote('nastroje:velikosti-obleceni');
 }

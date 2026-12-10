@@ -1,0 +1,35 @@
+{
+  "slug": "casova-pasma",
+  "version": 1,
+  "title": "Časová pásma",
+  "description": "Zjistěte čas v různých městech světa.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "zone": { "type": "string", "title": "Město", "enum": ["Europe/Prague", "Europe/London", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Asia/Dubai", "Australia/Sydney", "UTC"], "default": "Europe/Prague", "x-param": "mesto", "x-labels": { "Europe/Prague": "Praha", "Europe/London": "Londýn", "America/New_York": "New York", "America/Los_Angeles": "Los Angeles", "Asia/Tokyo": "Tokio", "Asia/Dubai": "Dubaj", "Australia/Sydney": "Sydney", "UTC": "UTC" } },
+      "date": { "type": "string", "title": "Vybraný den (today = dnešní den zařízení)", "pattern": "^(today|\\d{4}-\\d{2}-\\d{2})$", "default": "today", "x-param": "den" },
+      "time": { "type": "string", "title": "Čas v Praze (HH:MM)", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "default": "12:00", "x-param": "cas" }
+    },
+    "required": ["zone", "date", "time"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "instant": { "type": "integer", "title": "Okamžik (ms od 1970 UTC)" },
+      "date": { "type": "string", "title": "Datum ve vybraném pásmu (YYYY-MM-DD)" },
+      "time": { "type": "string", "title": "Čas ve vybraném pásmu (HH:MM:SS)" },
+      "offset": { "type": "integer", "title": "Posun pásma proti UTC (minuty)" }
+    }
+  },
+  "actions": [
+    { "id": "clock", "function": "clock", "title": "Aktuální čas ve městě", "input": "{ zone, now }", "output": "outputs bez instant" },
+    { "id": "convert", "function": "convert", "title": "Převést čas v Praze do vybraného pásma", "input": "{ date, time, to: zone }", "output": "outputs" },
+    { "id": "offset", "function": "zoneOffset", "title": "Posun pásma proti UTC", "input": "{ zone, now }", "output": "minuty" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "clock": "Aktuální čas: volající předává now (ms). Pravidla letního času z databáze pásem systému.",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "full"
+}

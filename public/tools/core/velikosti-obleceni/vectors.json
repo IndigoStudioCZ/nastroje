@@ -1,0 +1,886 @@
+{
+  "tool": "velikosti-obleceni",
+  "note": "Tabulka v args má tvar public/tools/data/velikosti-obleceni.json (zkrácená). null = kategorie nebo velikost v tabulce není.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "dámské S",
+      "fn": "lookup",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "women",
+          "size": "S"
+        }
+      ],
+      "expect": {
+        "size": "S",
+        "values": [
+          {
+            "system": "EU",
+            "value": "36–38"
+          },
+          {
+            "system": "UK",
+            "value": "8–10"
+          },
+          {
+            "system": "US",
+            "value": "4–6"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dámské XS (nejmenší)",
+      "fn": "lookup",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "women",
+          "size": "XS"
+        }
+      ],
+      "expect": {
+        "size": "XS",
+        "values": [
+          {
+            "system": "EU",
+            "value": "32–34"
+          },
+          {
+            "system": "UK",
+            "value": "4–6"
+          },
+          {
+            "system": "US",
+            "value": "0–2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pánské XS: jedna hodnota, ne rozsah",
+      "fn": "lookup",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "men",
+          "size": "XS"
+        }
+      ],
+      "expect": {
+        "size": "XS",
+        "values": [
+          {
+            "system": "EU",
+            "value": "44"
+          },
+          {
+            "system": "UK/US",
+            "value": "34"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pánské S: UK a US společně",
+      "fn": "lookup",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "men",
+          "size": "S"
+        }
+      ],
+      "expect": {
+        "size": "S",
+        "values": [
+          {
+            "system": "EU",
+            "value": "46–48"
+          },
+          {
+            "system": "UK/US",
+            "value": "36–38"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chybějící soustava se vynechá, pořadí podle systems",
+      "fn": "lookup",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "partial",
+          "size": "M"
+        }
+      ],
+      "expect": {
+        "size": "M",
+        "values": [
+          {
+            "system": "EU",
+            "value": "40–42"
+          },
+          {
+            "system": "US",
+            "value": "8–10"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neznámá velikost",
+      "fn": "lookup",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "women",
+          "size": "XXL"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "velikost rozlišuje velká a malá písmena",
+      "fn": "lookup",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "women",
+          "size": "s"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "neznámá kategorie",
+      "fn": "lookup",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "kids",
+          "size": "S"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "velikosti kategorie v pořadí tabulky",
+      "fn": "sizesOf",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "men"
+        }
+      ],
+      "expect": [
+        "XS",
+        "S"
+      ]
+    },
+    {
+      "name": "velikosti neznámé kategorie",
+      "fn": "sizesOf",
+      "args": [
+        {
+          "table": {
+            "categories": [
+              {
+                "id": "women",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "32–34",
+                      "UK": "4–6",
+                      "US": "0–2"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "36–38",
+                      "UK": "8–10",
+                      "US": "4–6"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "men",
+                "systems": [
+                  "EU",
+                  "UK/US"
+                ],
+                "sizes": [
+                  {
+                    "size": "XS",
+                    "values": {
+                      "EU": "44",
+                      "UK/US": "34"
+                    }
+                  },
+                  {
+                    "size": "S",
+                    "values": {
+                      "EU": "46–48",
+                      "UK/US": "36–38"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "partial",
+                "systems": [
+                  "EU",
+                  "UK",
+                  "US"
+                ],
+                "sizes": [
+                  {
+                    "size": "M",
+                    "values": {
+                      "US": "8–10",
+                      "EU": "40–42"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "category": "kids"
+        }
+      ],
+      "expect": []
+    }
+  ]
+}

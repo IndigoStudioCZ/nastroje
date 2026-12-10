@@ -1,0 +1,30 @@
+{
+  "slug": "velikosti-obleceni",
+  "version": 1,
+  "title": "Velikosti oblečení",
+  "description": "Orientační převod běžných velikostí.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "category": { "type": "string", "title": "Oblečení", "enum": ["women", "men"], "default": "women", "x-param": "obleceni", "x-labels": { "women": "Dámské", "men": "Pánské" }, "x-reference": "velikosti-obleceni" },
+      "size": { "type": "string", "title": "Velikost", "enum": ["XS", "S", "M", "L", "XL"], "default": "XS", "x-param": "velikost", "x-reference": "velikosti-obleceni" }
+    },
+    "required": ["category", "size"]
+  },
+  "outputs": {
+    "type": ["object", "null"],
+    "properties": {
+      "size": { "type": "string", "title": "Velikost" },
+      "values": { "type": "array", "title": "Hodnoty v soustavách (EU, UK, US)", "items": { "type": "object", "properties": { "system": { "type": "string" }, "value": { "type": "string" } } } }
+    }
+  },
+  "actions": [
+    { "id": "lookup", "function": "lookup", "title": "Převést velikost", "input": "inputs + table", "output": "outputs" },
+    { "id": "sizes", "function": "sizesOf", "title": "Velikosti kategorie", "input": "{ table, category }", "output": "seznam velikostí" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": ["velikosti-obleceni"],
+  "permissions": [],
+  "widget": "alternative"
+}

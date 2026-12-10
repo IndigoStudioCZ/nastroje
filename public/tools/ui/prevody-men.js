@@ -1,27 +1,61 @@
-// prevody-men: uživatelské rozhraní nástroje (výpočty postupně do core/prevody-men/logic.js)
-import { root, nf, num, val, out, field, select, panel, result, updateOnInput, escapeHtml, today, storage, toolState, memoryNote } from '../kit.js';
-import { convert, isStale, MAX_AGE_DAYS } from '../core/prevody-men/logic.js';
+// Převody měn: rozhraní nástroje. Výpočet a stáří kurzů jsou v core/prevody-men/logic.js,
+// kurzy ECB dodává Worker (/api/kurzy), texty a názvy měn jsou v core/prevody-men/texts.json.
+import { root, nf, num, val, out, field, panel, result, updateOnInput, escapeHtml, today, storage, toolState, memoryNote, texts, locale } from '../kit.js';
+import { CURRENCIES, convert, isStale, MAX_AGE_DAYS } from '../core/prevody-men/logic.js';
 
 const RATES_KEY = 'nastroje:kurzy';
+const ECB_SOURCE = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html';
+
+// Kurzy ze sítě; bez připojení poslední uložené i s datem (referenční data s viditelnou platností).
+async function loadRates() {
+  try {
+    const response = await fetch('/api/kurzy');
+    if (!response.ok) throw Error(response.status);
+    const data = await response.json();
+    storage.set(RATES_KEY, data);
+    return { data, offline: false };
+  } catch {
+    return { data: storage.get(RATES_KEY), offline: true };
+  }
+}
 
 export default async function currencies() {
-  const names={CZK:'Česká koruna',EUR:'Euro',USD:'Americký dolar',GBP:'Britská libra',PLN:'Polský zlotý',CHF:'Švýcarský frank',HUF:'Maďarský forint',JPY:'Japonský jen',SEK:'Švédská koruna',NOK:'Norská koruna',DKK:'Dánská koruna'};
-  const { state, save } = await toolState('prevody-men');
-  root.innerHTML=panel(`<div class="grid three">${field('amount','Částka',state.amount)}<label class="field"><span>Z měny</span><select id="from"></select></label><label class="field"><span>Na měnu</span><select id="to"></select></label></div>${result()}<p id="rate-note" class="hint">Načítám kurzy ECB…</p>`);
-  // Kurzy ze sítě; bez připojení poslední uložené i s datem (referenční data s viditelnou platností).
-  let data=null,offline=false;
-  try {const response=await fetch('/api/kurzy');if(!response.ok)throw Error();data=await response.json();storage.set(RATES_KEY,data);}
-  catch {data=storage.get(RATES_KEY);offline=true;}
-  if (!data?.rates) {document.querySelector('#rate-note').textContent='Kurzy se nepodařilo načíst. Zkuste to později.';out('Nedostupné');return;}
-  const {date,rates}=data;
-  const options=Object.entries(names).filter(([code])=>rates[code]).map(([code,name])=>`<option value="${code}">${code} · ${name}</option>`).join('');
-  document.querySelector('#from').innerHTML=options;document.querySelector('#to').innerHTML=options;
-  document.querySelector('#from').value=rates[state.from]&&names[state.from]?state.from:'CZK';
-  document.querySelector('#to').value=rates[state.to]&&names[state.to]?state.to:'EUR';
-  const when=escapeHtml(new Intl.DateTimeFormat('cs-CZ',{dateStyle:'long'}).format(new Date(`${date}T12:00:00`)));
-  const age=isStale({date,today:today()})?` Kurzy jsou starší než ${MAX_AGE_DAYS} dní.`:'';
-  document.querySelector('#rate-note').innerHTML=`${offline?'Bez připojení: uložený referenční':'Referenční'} kurz ECB k ${when}.${age} Pro skutečnou směnu se může lišit. <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Zdroj kurzů</a>.`;
-  const update=()=>{state.amount=num('amount');state.from=val('from');state.to=val('to');const result=convert({...state,rates});out(result?`${nf.format(result.value)} ${state.to}`:'Nedostupné');save(state);};
+  const [{ state, save }, t] = await Promise.all([toolState('prevody-men'), texts('prevody-men')]);
+  const currencySelect = (id, label) => `<label class="field"><span>${label}</span><select id="${id}"></select></label>`;
+
+  root.innerHTML = panel(
+    `<div class="grid three">${field('amount', t('amount'), state.amount)}${currencySelect('from', t('from'))}${currencySelect('to', t('to'))}</div>` +
+    `${result()}<p id="rate-note" class="hint">${t('loading')}</p>`,
+  );
+  const note = document.querySelector('#rate-note');
+
+  const { data, offline } = await loadRates();
+  if (!data?.rates) {
+    note.textContent = t('failed');
+    out(t('unavailable'));
+    return;
+  }
+  const { date, rates } = data;
+
+  // nabízí se jen měny, pro které ECB kurz vydala
+  const offered = CURRENCIES.filter(code => rates[code]);
+  const options = offered.map(code => `<option value="${code}">${code} · ${t(`currency.${code}`)}</option>`).join('');
+  for (const id of ['from', 'to']) document.querySelector(`#${id}`).innerHTML = options;
+  document.querySelector('#from').value = offered.includes(state.from) ? state.from : 'CZK';
+  document.querySelector('#to').value = offered.includes(state.to) ? state.to : 'EUR';
+
+  const when = escapeHtml(new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(`${date}T12:00:00`)));
+  const stale = isStale({ date, today: today() }) ? ` ${t('stale', { days: MAX_AGE_DAYS })}` : '';
+  note.innerHTML = `${t(offline ? 'rateDateOffline' : 'rateDate', { date: when })}${stale} ${t('differs')} <a href="${ECB_SOURCE}">${t('source')}</a>.`;
+
+  const update = () => {
+    state.amount = num('amount');
+    state.from = val('from');
+    state.to = val('to');
+    const converted = convert({ ...state, rates });
+    out(converted ? `${nf.format(converted.value)} ${state.to}` : t('unavailable'));
+    save(state);
+  };
   updateOnInput(update);
   memoryNote('nastroje:prevody-men', RATES_KEY);
 }

@@ -27,5 +27,5 @@
   "referenceData": ["ecb-kurzy"],
   "network": "/api/kurzy — referenční kurzy ECB přes Worker; bez připojení poslední uložené kurzy s datem",
   "permissions": [],
-  "widget": "presets"
+  "widget": "full"
 }

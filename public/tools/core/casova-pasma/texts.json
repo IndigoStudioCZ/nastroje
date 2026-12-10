@@ -1,0 +1,44 @@
+{
+  "cs": {
+    "city": "Město",
+    "date": "Vybraný den",
+    "clock": "Čas v Praze",
+    "atMoment": "Ve vybraném pásmu v uvedený okamžik",
+    "city.Europe/Prague": "Praha",
+    "city.Europe/London": "Londýn",
+    "city.America/New_York": "New York",
+    "city.America/Los_Angeles": "Los Angeles",
+    "city.Asia/Tokyo": "Tokio",
+    "city.Asia/Dubai": "Dubaj",
+    "city.Australia/Sydney": "Sydney",
+    "city.UTC": "UTC"
+  },
+  "en": {
+    "city": "City",
+    "date": "Selected day",
+    "clock": "Time in Prague",
+    "atMoment": "In the selected time zone at that moment",
+    "city.Europe/Prague": "Prague",
+    "city.Europe/London": "London",
+    "city.America/New_York": "New York",
+    "city.America/Los_Angeles": "Los Angeles",
+    "city.Asia/Tokyo": "Tokyo",
+    "city.Asia/Dubai": "Dubai",
+    "city.Australia/Sydney": "Sydney",
+    "city.UTC": "UTC"
+  },
+  "vi": {
+    "city": "Thành phố",
+    "date": "Ngày đã chọn",
+    "clock": "Giờ tại Praha",
+    "atMoment": "Tại múi giờ đã chọn vào thời điểm đó",
+    "city.Europe/Prague": "Praha",
+    "city.Europe/London": "Luân Đôn",
+    "city.America/New_York": "New York",
+    "city.America/Los_Angeles": "Los Angeles",
+    "city.Asia/Tokyo": "Tokyo",
+    "city.Asia/Dubai": "Dubai",
+    "city.Australia/Sydney": "Sydney",
+    "city.UTC": "UTC"
+  }
+}
