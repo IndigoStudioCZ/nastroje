@@ -1,0 +1,35 @@
+{
+  "slug": "metadata",
+  "version": 1,
+  "title": "Metadata souboru",
+  "description": "Základní údaje a metadata vybraného souboru.",
+  "inputs": { "type": "object", "properties": {}, "required": [] },
+  "files": {
+    "type": "object",
+    "properties": {
+      "file": { "type": "string", "contentEncoding": "binary", "title": "Soubor", "x-file": "*/*", "sensitive": true, "description": "Čte se jen v zařízení: název, typ, velikost, čas změny, u obrázku rozměry. Nikdy se neukládá ani neodesílá." }
+    },
+    "required": ["file"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string", "title": "Název souboru" },
+      "type": { "type": ["string", "null"], "title": "Typ (MIME), null = neznámý" },
+      "isImage": { "type": "boolean", "title": "Obrázek" },
+      "size": { "type": "integer", "title": "Velikost (B)" },
+      "sizeKb": { "type": "number", "title": "Velikost (kB, 1 kB = 1024 B)" },
+      "lastModified": { "type": ["integer", "null"], "title": "Poslední změna (ms od 1970)" },
+      "dimensions": { "type": ["object", "null"], "title": "Rozměry obrázku (px)", "properties": { "width": { "type": "integer" }, "height": { "type": "integer" } } }
+    }
+  },
+  "actions": [
+    { "id": "describe", "function": "describeFile", "title": "Zobrazit údaje souboru", "input": "files.file (název, typ, velikost, čas změny)", "output": "outputs" },
+    { "id": "dimensions", "function": "dimensions", "title": "Rozměry obrázku", "input": "šířka a výška dekódovaného obrázku", "output": "outputs.dimensions" }
+  ],
+  "state": { "persist": false, "sensitive": true, "note": "Soubor ani jeho metadata se nikdy neukládají." },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

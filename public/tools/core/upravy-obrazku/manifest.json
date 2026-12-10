@@ -1,0 +1,59 @@
+{
+  "slug": "upravy-obrazku",
+  "version": 1,
+  "title": "Úpravy obrázku",
+  "description": "Otočte, ořízněte, zmenšete nebo převeďte obrázek v prohlížeči.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "format": { "type": "string", "title": "Uložit jako", "enum": ["jpeg", "png", "webp"], "default": "jpeg", "x-param": "format", "x-labels": { "jpeg": "JPEG", "png": "PNG", "webp": "WebP" } },
+      "quality": { "type": "integer", "title": "Kvalita (%)", "default": 90, "minimum": 10, "maximum": 100, "x-param": "kvalita" }
+    },
+    "required": ["format", "quality"]
+  },
+  "files": {
+    "type": "object",
+    "properties": {
+      "image": { "type": "string", "contentEncoding": "binary", "title": "Obrázek", "x-file": "image/*", "sensitive": true, "description": "Upravuje se jen v zařízení. Nikdy se neukládá ani neodesílá." }
+    },
+    "required": ["image"]
+  },
+  "edits": {
+    "type": "object",
+    "description": "Úpravy platí jen pro otevřený obrázek a neukládají se.",
+    "properties": {
+      "turn": { "type": "integer", "title": "Otočení (°)", "enum": [0, 90, 180, 270], "default": 0 },
+      "flipX": { "type": "boolean", "title": "Převráceno vodorovně", "default": false },
+      "flipY": { "type": "boolean", "title": "Převráceno svisle", "default": false },
+      "ratio": { "type": "number", "title": "Ořez (šířka / výška, 0 = bez ořezu)", "enum": [0, 1, 1.3333, 1.5, 1.7778, 0.5625], "default": 0 },
+      "width": { "type": "integer", "title": "Šířka (px)", "minimum": 1, "maximum": 16000 },
+      "height": { "type": "integer", "title": "Výška (px)", "minimum": 1, "maximum": 16000 },
+      "brightness": { "type": "integer", "title": "Jas (%)", "minimum": 0, "maximum": 200, "default": 100 },
+      "contrast": { "type": "integer", "title": "Kontrast (%)", "minimum": 0, "maximum": 200, "default": 100 },
+      "saturation": { "type": "integer", "title": "Sytost (%)", "minimum": 0, "maximum": 200, "default": 100 },
+      "grayscale": { "type": "boolean", "title": "Černobílý", "default": false },
+      "sepia": { "type": "boolean", "title": "Sépie", "default": false }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "area": { "type": "object", "title": "Výřez ze zdroje a rozměry výsledku", "properties": { "cx": { "type": "number" }, "cy": { "type": "number" }, "cw": { "type": "integer" }, "ch": { "type": "integer" }, "sideways": { "type": "boolean" }, "ow": { "type": "integer" }, "oh": { "type": "integer" } } },
+      "size": { "type": "array", "title": "Rozměry výsledku [šířka, výška] (px)", "items": { "type": "number" } },
+      "file": { "type": "string", "contentEncoding": "binary", "title": "Upravený obrázek ke stažení", "x-file": "image/jpeg, image/png, image/webp" }
+    }
+  },
+  "actions": [
+    { "id": "crop", "function": "cropArea", "title": "Ořez a otočení", "input": "rozměry obrázku + edits.turn + edits.ratio", "output": "outputs.area" },
+    { "id": "rotate", "function": "rotate", "title": "Otočit o 90°", "input": "edits.turn + změna", "output": "edits.turn" },
+    { "id": "resize", "function": "lockAspect", "title": "Změnit velikost se zachováním poměru stran", "input": "outputs.area + upravený rozměr", "output": "outputs.size" },
+    { "id": "flip", "function": "flipAxis", "title": "Převrátit", "input": "osa + edits.turn", "output": "osa zdroje" },
+    { "id": "filter", "function": "cssFilter", "title": "Jas, kontrast, sytost a barvy", "input": "edits", "output": "CSS filter" },
+    { "id": "quality", "function": "qualityFactor", "title": "Kvalita uložení", "input": "inputs.quality", "output": "0,1–1" }
+  ],
+  "state": { "persist": true, "sensitive": false, "note": "Ukládá se jen formát a kvalita uložení; obrázek ani úpravy nikdy." },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

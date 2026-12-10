@@ -1,0 +1,142 @@
+{
+  "tool": "prevod-formatu",
+  "note": "Převod formátů: rozpoznání, CSV/TSV, XML, query string a celý převod. YAML zajišťuje knihovna (js-yaml), bez ní převod hlásí yamlUnavailable. error.code 'syntax' = chyba hlášená knihovnou JSON/YAML.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "rozpoznání: JSON", "fn": "detectFormat", "args": ["  [1, 2]"], "expect": "json" },
+    { "name": "rozpoznání: adresa s query", "fn": "detectFormat", "args": ["https://example.com/?a=1&b=2"], "expect": "query" },
+    { "name": "rozpoznání: TSV", "fn": "detectFormat", "args": ["name\tage\nJana\t30"], "expect": "tsv" },
+    { "name": "rozpoznání: CSV se středníkem", "fn": "detectFormat", "args": ["a;b\n1;2"], "expect": "csv" },
+    { "name": "rozpoznání: YAML", "fn": "detectFormat", "args": ["name: Jana\nage: 30"], "expect": "yaml" },
+    { "name": "rozpoznání: XML", "fn": "detectFormat", "args": ["<a/>"], "expect": "xml" },
+    {
+      "name": "CSV: oddělovač v uvozovkách, konec řádku v uvozovkách, zdvojené uvozovky, prázdná poslední buňka",
+      "fn": "parseDelimited",
+      "args": ["name,note\n\"Novák, Jan\",\"řádek 1\nřádek 2\"\n\"Eva \"\"Evička\"\"\",", ","],
+      "expect": [
+        { "name": "Novák, Jan", "note": "řádek 1\nřádek 2" },
+        { "name": "Eva \"Evička\"", "note": "" }
+      ]
+    },
+    {
+      "name": "CSV: prázdné buňky a typy (čísla, true/false, nula na začátku zůstane text)",
+      "fn": "parseDelimited",
+      "args": ["a,b,c,d\n1,,true,007\n-2.5,0,false,1e3", ","],
+      "expect": [
+        { "a": 1, "b": "", "c": true, "d": "007" },
+        { "a": -2.5, "b": 0, "c": false, "d": "1e3" }
+      ]
+    },
+    {
+      "name": "TSV: konce řádků CRLF a prázdné řádky na konci",
+      "fn": "parseDelimited",
+      "args": ["a\tb\r\n1\t2\r\n\r\n", "\t"],
+      "expect": [{ "a": 1, "b": 2 }]
+    },
+    {
+      "name": "CSV s BOM a středníkem (export z Excelu)",
+      "fn": "parse",
+      "args": ["﻿name;age\nJana;30", "csv"],
+      "expect": [{ "name": "Jana", "age": 30 }]
+    },
+    {
+      "name": "zápis CSV: uvozovky kolem oddělovače a uvozovek, chybějící klíč, vnořená hodnota jako JSON",
+      "fn": "toDelimited",
+      "args": [[{ "name": "Novák, Jan", "note": "a \"b\"" }, { "name": "Eva", "tags": [1, 2] }], ","],
+      "expect": "name,note,tags\n\"Novák, Jan\",\"a \"\"b\"\"\",\nEva,,\"[1,2]\""
+    },
+    {
+      "name": "zápis CSV: seznam samotných hodnot dostane sloupec podle názvu",
+      "fn": "toDelimited",
+      "args": [[1, "a"], ";", "value"],
+      "expect": "value\n1\na"
+    },
+    {
+      "name": "XML: atributy, opakované prvky, entita, prázdný prvek",
+      "fn": "fromXml",
+      "args": ["<katalog verze=\"2\"><nastroj id=\"1\">Kalkulačka</nastroj><nastroj id=\"2\">QR &amp; kód</nastroj><prazdny/></katalog>"],
+      "expect": {
+        "katalog": {
+          "@verze": 2,
+          "nastroj": [
+            { "@id": 1, "#text": "Kalkulačka" },
+            { "@id": 2, "#text": "QR & kód" }
+          ],
+          "prazdny": ""
+        }
+      }
+    },
+    {
+      "name": "XML: deklarace, komentář, CDATA a odsazení",
+      "fn": "fromXml",
+      "args": ["<?xml version=\"1.0\"?>\n<!-- komentář -->\n<a>\n  <b><![CDATA[x < y]]></b>\n  <c>true</c>\n</a>\n"],
+      "expect": { "a": { "b": "x < y", "c": true } }
+    },
+    {
+      "name": "zápis XML: atribut, seznam jako opakovaný prvek, escapování",
+      "fn": "toXml",
+      "args": [{ "a": { "@id": 1, "b": [1, 2], "c": "x & y" } }],
+      "expect": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<a id=\"1\">\n  <b>1</b>\n  <b>2</b>\n  <c>x &amp; y</c>\n</a>"
+    },
+    {
+      "name": "zápis XML: seznam na nejvyšší úrovni dostane kořen root",
+      "fn": "toXml",
+      "args": [[1, 2]],
+      "expect": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root>\n  <item>1</item>\n  <item>2</item>\n</root>"
+    },
+    {
+      "name": "query: celá adresa, opakovaný klíč, kotva se zahodí",
+      "fn": "parseQuery",
+      "args": ["https://example.com/hledat?q=k%C3%A1va&tag=a&tag=b&n=5#x"],
+      "expect": { "q": "káva", "tag": ["a", "b"], "n": 5 }
+    },
+    {
+      "name": "zápis query: mezery, diakritika, seznam, vnořený objekt, null",
+      "fn": "toQuery",
+      "args": [{ "q": "káva a čaj", "tag": ["a", "b"], "f": { "x": 1 }, "e": null }],
+      "expect": "q=k%C3%A1va+a+%C4%8Daj&tag=a&tag=b&f=%7B%22x%22%3A1%7D&e="
+    },
+    {
+      "name": "převod CSV na JSON s rozpoznáním",
+      "fn": "convert",
+      "args": [{ "text": "a,b\n1,x", "from": "auto", "to": "json" }],
+      "expect": { "output": "[\n  {\n    \"a\": 1,\n    \"b\": \"x\"\n  }\n]", "detected": "csv", "error": null }
+    },
+    {
+      "name": "neplatné XML (křížené prvky)",
+      "fn": "convert",
+      "args": [{ "text": "<a><b></a>", "from": "xml", "to": "json" }],
+      "expect": { "output": "", "detected": "xml", "error": { "stage": "parse", "code": "invalidXml" } }
+    },
+    {
+      "name": "neplatné XML (neznámá entita)",
+      "fn": "convert",
+      "args": [{ "text": "<a>&nbsp;</a>", "from": "auto", "to": "json" }],
+      "expect": { "output": "", "detected": "xml", "error": { "stage": "parse", "code": "invalidXml" } }
+    },
+    {
+      "name": "neplatný JSON: chyba hlášená knihovnou",
+      "fn": "convert",
+      "args": [{ "text": "{\"a\":", "from": "auto", "to": "xml" }],
+      "expect": { "output": "", "detected": "json", "error": { "stage": "parse", "code": "syntax" } }
+    },
+    {
+      "name": "query string potřebuje objekt",
+      "fn": "convert",
+      "args": [{ "text": "[1, 2]", "from": "json", "to": "query" }],
+      "expect": { "output": "", "detected": "json", "error": { "stage": "serialize", "code": "queryNeedsObject" } }
+    },
+    {
+      "name": "YAML bez knihovny",
+      "fn": "convert",
+      "args": [{ "text": "a: 1", "from": "auto", "to": "json" }],
+      "expect": { "output": "", "detected": "yaml", "error": { "stage": "parse", "code": "yamlUnavailable" } }
+    },
+    {
+      "name": "prázdný vstup",
+      "fn": "convert",
+      "args": [{ "text": "  \n", "from": "auto", "to": "json" }],
+      "expect": { "output": "", "detected": null, "error": null }
+    }
+  ]
+}

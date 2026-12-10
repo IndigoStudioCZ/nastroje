@@ -1,0 +1,52 @@
+{
+  "slug": "exif",
+  "version": 1,
+  "title": "EXIF fotografií",
+  "description": "Přečtěte a upravte údaje EXIF ve fotografii přímo v prohlížeči.",
+  "inputs": { "type": "object", "properties": {}, "required": [] },
+  "files": {
+    "type": "object",
+    "properties": {
+      "photo": { "type": "string", "contentEncoding": "binary", "title": "Fotografie JPEG", "x-file": "image/jpeg", "sensitive": true, "description": "Čte a upravuje se jen v zařízení. Fotografie, EXIF ani poloha se nikdy neukládají ani neodesílají." }
+    },
+    "required": ["photo"]
+  },
+  "edits": {
+    "type": "object",
+    "description": "Úpravy pro akci edit; vynechané pole se nemění, prázdný text položku odstraní. Neukládají se.",
+    "properties": {
+      "artist": { "type": "string", "title": "Autor", "x-tag": "ifd0 0x013B" },
+      "copyright": { "type": "string", "title": "Autorská práva", "x-tag": "ifd0 0x8298" },
+      "taken": { "type": "string", "title": "Datum pořízení", "format": "datetime-local", "x-tag": "exif 0x9003" },
+      "make": { "type": "string", "title": "Výrobce", "x-tag": "ifd0 0x010F" },
+      "model": { "type": "string", "title": "Model", "x-tag": "ifd0 0x0110" },
+      "description": { "type": "string", "title": "Popis", "x-tag": "ifd0 0x010E" },
+      "dropGps": { "type": "boolean", "title": "Odstranit polohu GPS", "default": false }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "hasExif": { "type": "boolean", "title": "Fotografie obsahuje EXIF" },
+      "little": { "type": "boolean", "title": "Pořadí bajtů little-endian" },
+      "ifd0": { "type": "object", "title": "Snímek (klíč = značka 0x…)" },
+      "exif": { "type": "object", "title": "EXIF" },
+      "gps": { "type": "object", "title": "GPS" },
+      "interop": { "type": "object", "title": "Kompatibilita" },
+      "ifd1": { "type": "object", "title": "Náhled" },
+      "position": { "type": ["array", "null"], "title": "Poloha [šířka, délka]", "items": { "type": "string" } },
+      "bytes": { "type": "array", "title": "Nový soubor JPEG (bajty)", "x-file": "image/jpeg", "sensitive": true },
+      "error": { "type": "string", "title": "Chyba", "enum": ["notJpeg", "brokenJpeg", "badExifHeader", "exifTooLarge"] }
+    }
+  },
+  "actions": [
+    { "id": "read", "function": "readFields", "title": "Přečíst EXIF", "input": "files.photo", "output": "outputs (bez bytes)" },
+    { "id": "edit", "function": "edit", "title": "Uložit upravenou kopii", "input": "files.photo + edits", "output": "outputs.bytes" },
+    { "id": "strip", "function": "strip", "title": "Uložit kopii bez metadat", "input": "files.photo", "output": "outputs.bytes" }
+  ],
+  "state": { "persist": false, "sensitive": true, "note": "Fotografie, EXIF ani poloha se nikdy neukládají." },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}
