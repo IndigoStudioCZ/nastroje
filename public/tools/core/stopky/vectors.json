@@ -1,0 +1,274 @@
+{
+  "tool": "stopky",
+  "note": "Stopky jako stav a akce; now = ms od 1970, dodá volající. Mezičasy = celkový čas v okamžiku mezičasu.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "name": "nové stopky",
+      "fn": "create",
+      "args": [],
+      "expect": {
+        "elapsedMs": 0,
+        "startedAt": null,
+        "laps": []
+      }
+    },
+    {
+      "name": "spuštění",
+      "fn": "reduce",
+      "args": [
+        {
+          "elapsedMs": 0,
+          "startedAt": null,
+          "laps": []
+        },
+        {
+          "type": "start",
+          "now": 1000
+        }
+      ],
+      "expect": {
+        "elapsedMs": 0,
+        "startedAt": 1000,
+        "laps": []
+      }
+    },
+    {
+      "name": "pozastavení",
+      "fn": "reduce",
+      "args": [
+        {
+          "elapsedMs": 0,
+          "startedAt": 1000,
+          "laps": []
+        },
+        {
+          "type": "pause",
+          "now": 6500
+        }
+      ],
+      "expect": {
+        "elapsedMs": 5500,
+        "startedAt": null,
+        "laps": []
+      }
+    },
+    {
+      "name": "pokračování po pauze",
+      "fn": "reduce",
+      "args": [
+        {
+          "elapsedMs": 5500,
+          "startedAt": null,
+          "laps": []
+        },
+        {
+          "type": "toggle",
+          "now": 20000
+        }
+      ],
+      "expect": {
+        "elapsedMs": 5500,
+        "startedAt": 20000,
+        "laps": []
+      }
+    },
+    {
+      "name": "pozastavení přepínačem",
+      "fn": "reduce",
+      "args": [
+        {
+          "elapsedMs": 5500,
+          "startedAt": 20000,
+          "laps": []
+        },
+        {
+          "type": "toggle",
+          "now": 21000
+        }
+      ],
+      "expect": {
+        "elapsedMs": 6500,
+        "startedAt": null,
+        "laps": []
+      }
+    },
+    {
+      "name": "mezičas za běhu",
+      "fn": "reduce",
+      "args": [
+        {
+          "elapsedMs": 5500,
+          "startedAt": 20000,
+          "laps": [
+            3000
+          ]
+        },
+        {
+          "type": "lap",
+          "now": 22000
+        }
+      ],
+      "expect": {
+        "elapsedMs": 5500,
+        "startedAt": 20000,
+        "laps": [
+          3000,
+          7500
+        ]
+      }
+    },
+    {
+      "name": "mezičas v pauze se nezapíše",
+      "fn": "reduce",
+      "args": [
+        {
+          "elapsedMs": 5500,
+          "startedAt": null,
+          "laps": [
+            3000
+          ]
+        },
+        {
+          "type": "lap",
+          "now": 22000
+        }
+      ],
+      "expect": {
+        "elapsedMs": 5500,
+        "startedAt": null,
+        "laps": [
+          3000
+        ]
+      }
+    },
+    {
+      "name": "druhé spuštění nic nezmění",
+      "fn": "reduce",
+      "args": [
+        {
+          "elapsedMs": 0,
+          "startedAt": 1000,
+          "laps": []
+        },
+        {
+          "type": "start",
+          "now": 9000
+        }
+      ],
+      "expect": {
+        "elapsedMs": 0,
+        "startedAt": 1000,
+        "laps": []
+      }
+    },
+    {
+      "name": "vynulování",
+      "fn": "reduce",
+      "args": [
+        {
+          "elapsedMs": 5500,
+          "startedAt": 20000,
+          "laps": [
+            3000
+          ]
+        },
+        {
+          "type": "reset"
+        }
+      ],
+      "expect": {
+        "elapsedMs": 0,
+        "startedAt": null,
+        "laps": []
+      }
+    },
+    {
+      "name": "naměřeno za běhu (např. po obnovení stránky)",
+      "fn": "elapsed",
+      "args": [
+        {
+          "elapsedMs": 5500,
+          "startedAt": 20000,
+          "laps": []
+        },
+        3620000
+      ],
+      "expect": 3605500
+    },
+    {
+      "name": "hodiny posunuté dozadu",
+      "fn": "elapsed",
+      "args": [
+        {
+          "elapsedMs": 5500,
+          "startedAt": 20000,
+          "laps": []
+        },
+        10000
+      ],
+      "expect": 5500
+    },
+    {
+      "name": "naměřeno v pauze",
+      "fn": "elapsed",
+      "args": [
+        {
+          "elapsedMs": 5500,
+          "startedAt": null,
+          "laps": []
+        },
+        99999
+      ],
+      "expect": 5500
+    },
+    {
+      "name": "zobrazení 0 ms",
+      "fn": "display",
+      "args": [
+        0
+      ],
+      "expect": "00:00.00"
+    },
+    {
+      "name": "zobrazení 9 ms",
+      "fn": "display",
+      "args": [
+        9
+      ],
+      "expect": "00:00.00"
+    },
+    {
+      "name": "zobrazení 61234 ms",
+      "fn": "display",
+      "args": [
+        61234
+      ],
+      "expect": "01:01.23"
+    },
+    {
+      "name": "zobrazení 59999 ms",
+      "fn": "display",
+      "args": [
+        59999
+      ],
+      "expect": "00:59.99"
+    },
+    {
+      "name": "zobrazení 3600000 ms",
+      "fn": "display",
+      "args": [
+        3600000
+      ],
+      "expect": "60:00.00"
+    },
+    {
+      "name": "zobrazení 6000000 ms",
+      "fn": "display",
+      "args": [
+        6000000
+      ],
+      "expect": "100:00.00"
+    }
+  ]
+}

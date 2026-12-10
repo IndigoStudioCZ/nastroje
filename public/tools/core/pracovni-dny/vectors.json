@@ -1,0 +1,1531 @@
+{
+  "tool": "pracovni-dny",
+  "note": "Pracovní dny: oba zadané dny se počítají; svátky = referenční data cz-svatky (druhý argument), Velikonoce počítá logika.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "name": "Velikonoce 2024",
+      "fn": "easter",
+      "args": [
+        2024
+      ],
+      "expect": "2024-03-31"
+    },
+    {
+      "name": "Velikonoce 2025",
+      "fn": "easter",
+      "args": [
+        2025
+      ],
+      "expect": "2025-04-20"
+    },
+    {
+      "name": "Velikonoce 2026",
+      "fn": "easter",
+      "args": [
+        2026
+      ],
+      "expect": "2026-04-05"
+    },
+    {
+      "name": "Velikonoce 2027",
+      "fn": "easter",
+      "args": [
+        2027
+      ],
+      "expect": "2027-03-28"
+    },
+    {
+      "name": "Velikonoce 2038",
+      "fn": "easter",
+      "args": [
+        2038
+      ],
+      "expect": "2038-04-25"
+    },
+    {
+      "name": "Velikonoce 2100",
+      "fn": "easter",
+      "args": [
+        2100
+      ],
+      "expect": "2100-03-28"
+    },
+    {
+      "name": "Velikonoce 2285",
+      "fn": "easter",
+      "args": [
+        2285
+      ],
+      "expect": "2285-03-22"
+    },
+    {
+      "name": "Velikonoce 2000",
+      "fn": "easter",
+      "args": [
+        2000
+      ],
+      "expect": "2000-04-23"
+    },
+    {
+      "name": "svátky 2026 (Velký pátek 3. 4., Velikonoční pondělí 6. 4.)",
+      "fn": "holidays",
+      "args": [
+        2026,
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": [
+        "2026-01-01",
+        "2026-04-03",
+        "2026-04-06",
+        "2026-05-01",
+        "2026-05-08",
+        "2026-07-05",
+        "2026-07-06",
+        "2026-09-28",
+        "2026-10-28",
+        "2026-11-17",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ]
+    },
+    {
+      "name": "svátky 2024 (přestupný rok, Velikonoce v březnu)",
+      "fn": "holidays",
+      "args": [
+        2024,
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": [
+        "2024-01-01",
+        "2024-03-29",
+        "2024-04-01",
+        "2024-05-01",
+        "2024-05-08",
+        "2024-07-05",
+        "2024-07-06",
+        "2024-09-28",
+        "2024-10-28",
+        "2024-11-17",
+        "2024-12-24",
+        "2024-12-25",
+        "2024-12-26"
+      ]
+    },
+    {
+      "name": "prosinec 2026 se svátky",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-12-01",
+          "end": "2026-12-31",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 21
+      }
+    },
+    {
+      "name": "prosinec 2026 bez odečtení svátků",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-12-01",
+          "end": "2026-12-31",
+          "holidays": false
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 23
+      }
+    },
+    {
+      "name": "velikonoční týdny 2026",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-03-30",
+          "end": "2026-04-10",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 8
+      }
+    },
+    {
+      "name": "celý rok 2024 (přestupný)",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 252
+      }
+    },
+    {
+      "name": "celý rok 2025",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 251
+      }
+    },
+    {
+      "name": "přes Nový rok 2026/2027",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-12-24",
+          "end": "2027-01-04",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 5
+      }
+    },
+    {
+      "name": "svátky o víkendu se neodečítají dvakrát (květen 2027)",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2027-05-01",
+          "end": "2027-05-09",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 5
+      }
+    },
+    {
+      "name": "jeden pracovní den",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-12-10",
+          "end": "2026-12-10",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 1
+      }
+    },
+    {
+      "name": "jeden víkendový den",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-12-12",
+          "end": "2026-12-12",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 0
+      }
+    },
+    {
+      "name": "svátek ve všední den",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-10-28",
+          "end": "2026-10-28",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 0
+      }
+    },
+    {
+      "name": "přes přechod na letní čas",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-03-27",
+          "end": "2026-03-30",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 2
+      }
+    },
+    {
+      "name": "přes přechod na zimní čas",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-10-23",
+          "end": "2026-10-26",
+          "holidays": true
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 2
+      }
+    },
+    {
+      "name": "konec před začátkem",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2026-12-31",
+          "end": "2026-12-01",
+          "holidays": 1
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "error": "order"
+      }
+    },
+    {
+      "name": "neplatné datum",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2025-02-29",
+          "end": "2025-03-31",
+          "holidays": 1
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "error": "order"
+      }
+    },
+    {
+      "name": "chybějící datum",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "",
+          "end": "2025-03-31",
+          "holidays": 1
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "error": "order"
+      }
+    },
+    {
+      "name": "rozsah přes 36 525 dní",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2000-01-01",
+          "end": "2100-01-02",
+          "holidays": 1
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "error": "range"
+      }
+    },
+    {
+      "name": "rozsah přesně 36 525 dní ještě projde",
+      "fn": "workingDays",
+      "args": [
+        {
+          "start": "2000-01-01",
+          "end": "2100-01-01",
+          "holidays": 0
+        },
+        {
+          "fixed": [
+            {
+              "date": "01-01",
+              "name": "Den obnovy samostatného českého státu, Nový rok"
+            },
+            {
+              "date": "05-01",
+              "name": "Svátek práce"
+            },
+            {
+              "date": "05-08",
+              "name": "Den vítězství"
+            },
+            {
+              "date": "07-05",
+              "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+            },
+            {
+              "date": "07-06",
+              "name": "Den upálení mistra Jana Husa"
+            },
+            {
+              "date": "09-28",
+              "name": "Den české státnosti"
+            },
+            {
+              "date": "10-28",
+              "name": "Den vzniku samostatného československého státu"
+            },
+            {
+              "date": "11-17",
+              "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva"
+            },
+            {
+              "date": "12-24",
+              "name": "Štědrý den"
+            },
+            {
+              "date": "12-25",
+              "name": "1. svátek vánoční"
+            },
+            {
+              "date": "12-26",
+              "name": "2. svátek vánoční"
+            }
+          ],
+          "moveable": [
+            {
+              "id": "good-friday",
+              "name": "Velký pátek",
+              "from": "easter",
+              "offset": -2
+            },
+            {
+              "id": "easter-monday",
+              "name": "Velikonoční pondělí",
+              "from": "easter",
+              "offset": 1
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "count": 26090
+      }
+    }
+  ]
+}

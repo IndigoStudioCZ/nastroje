@@ -1,0 +1,29 @@
+{
+  "cs": {
+    "minutes": "Minuty",
+    "seconds": "Sekundy",
+    "start": "Spustit",
+    "pause": "Pozastavit",
+    "reset": "Vynulovat",
+    "done": "Čas vypršel.",
+    "hint": "Po uplynutí času zazní krátké upozornění. Běžící časovač vydrží zavření i obnovení stránky."
+  },
+  "en": {
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "start": "Start",
+    "pause": "Pause",
+    "reset": "Reset",
+    "done": "Time is up.",
+    "hint": "A short sound plays when the time is up. A running timer keeps going even if you close or reload the page."
+  },
+  "vi": {
+    "minutes": "Phút",
+    "seconds": "Giây",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "reset": "Đặt lại",
+    "done": "Đã hết giờ.",
+    "hint": "Khi hết giờ sẽ có một âm báo ngắn. Bộ hẹn giờ đang chạy vẫn tiếp tục khi Quý khách đóng hoặc tải lại trang."
+  }
+}

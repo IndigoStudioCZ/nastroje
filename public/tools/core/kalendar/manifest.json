@@ -1,0 +1,32 @@
+{
+  "slug": "kalendar",
+  "version": 1,
+  "title": "Kalendář",
+  "description": "Přehledný měsíční kalendář.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "month": { "type": "string", "title": "Zobrazený měsíc (YYYY-MM)", "pattern": "^(current|\\d{4}-(0[1-9]|1[0-2]))$", "default": "current", "x-param": "mesic", "x-default": "current = aktuální měsíc podle data v zařízení (doplní volající, logika dostává jen YYYY-MM)." }
+    },
+    "required": ["month"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "offset": { "type": "integer", "title": "Prázdná pole před prvním dnem měsíce" },
+      "days": { "type": "integer", "title": "Počet dní v měsíci" },
+      "today": { "type": ["integer", "null"], "title": "Dnešní den v zobrazeném měsíci, jinak null" }
+    }
+  },
+  "actions": [
+    { "id": "grid", "function": "monthGrid", "title": "Mřížka měsíce", "input": "{ month, today, weekStart }", "output": "outputs" },
+    { "id": "previous", "function": "shiftMonth", "title": "Předchozí měsíc", "input": "month, -1" },
+    { "id": "next", "function": "shiftMonth", "title": "Následující měsíc", "input": "month, 1" }
+  ],
+  "state": { "persist": false, "sensitive": false, "note": "Zobrazený měsíc se neukládá (kalendář se vždy otevře na aktuálním měsíci), jde jen do odkazu." },
+  "offline": "full",
+  "weekStart": "Týden začíná v pondělí (cs, vi), v angličtině v neděli podle zvyklostí en-US.",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "full"
+}

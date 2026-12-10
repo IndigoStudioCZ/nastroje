@@ -1,7 +1,61 @@
-// stopky: uživatelské rozhraní nástroje (výpočty postupně do core/stopky/logic.js)
-import { root, panel } from '../kit.js';
+// Stopky: rozhraní nástroje. Stav a akce jsou v core/stopky/logic.js, texty v core/stopky/texts.json
+// (cs, en, vi). Stav (i běžících stopek: jen okamžik spuštění) se ukládá, takže stopky vydrží
+// obnovení i zavření stránky a měří dál.
+import { root, panel, storage, texts, memoryNote } from '../kit.js';
+import * as stopwatchCore from '../core/stopky/logic.js';
 
-export default function stopwatch() {
-  root.innerHTML=panel(`<div class="display" id="watch" role="timer">00:00.00</div><div class="actions"><button class="button" id="toggle">Spustit</button><button class="button secondary" id="lap">Mezičas</button><button class="button secondary" id="reset">Vynulovat</button></div><ol id="laps"></ol>`);
-  let elapsed=0,started=0,running=false;const format=ms=>{let c=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000);return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(c).padStart(2,'0')}`;};const draw=()=>document.querySelector('#watch').textContent=format(elapsed+(running?performance.now()-started:0));document.querySelector('#toggle').onclick=()=>{if(running){elapsed+=performance.now()-started;running=false;}else{started=performance.now();running=true;}document.querySelector('#toggle').textContent=running?'Pozastavit':'Spustit';draw();};document.querySelector('#lap').onclick=()=>{if(running){let li=document.createElement('li');li.textContent=format(elapsed+performance.now()-started);document.querySelector('#laps').prepend(li);}};document.querySelector('#reset').onclick=()=>{running=false;elapsed=0;document.querySelector('#toggle').textContent='Spustit';document.querySelector('#laps').replaceChildren();draw();};setInterval(draw,50);
+const RUN_KEY = 'nastroje:stopky:beh';
+
+// uložený stav platí jen v očekávaném tvaru (starší nebo poškozený se zahodí)
+const isState = value =>
+  value && Number.isFinite(value.elapsedMs) &&
+  (value.startedAt === null || Number.isFinite(value.startedAt)) &&
+  Array.isArray(value.laps) && value.laps.every(Number.isFinite);
+
+export default async function stopwatch() {
+  const t = await texts('stopky');
+  root.innerHTML = panel(
+    '<div class="display" id="watch" role="timer">00:00.00</div>' +
+    '<div class="actions">' +
+    `<button class="button" id="toggle">${t('start')}</button>` +
+    `<button class="button secondary" id="lap">${t('lap')}</button>` +
+    `<button class="button secondary" id="reset">${t('reset')}</button>` +
+    '</div>' +
+    // nejnovější mezičas nahoře; reversed čísluje podle pořadí mezičasu
+    `<ol id="laps" reversed aria-label="${t('laps')}"></ol>`,
+  );
+
+  const saved = storage.get(RUN_KEY);
+  let run = isState(saved) ? saved : stopwatchCore.create();
+  const watch = document.querySelector('#watch');
+  const toggle = document.querySelector('#toggle');
+  const laps = document.querySelector('#laps');
+
+  const drawLaps = () => {
+    laps.replaceChildren(...[...run.laps].reverse().map(ms => {
+      const item = document.createElement('li');
+      item.textContent = stopwatchCore.display(ms);
+      return item;
+    }));
+  };
+  const draw = () => {
+    watch.textContent = stopwatchCore.display(stopwatchCore.elapsed(run, Date.now()));
+    toggle.textContent = stopwatchCore.isRunning(run) ? t('pause') : t('start');
+  };
+  const dispatch = action => {
+    const next = stopwatchCore.reduce(run, action);
+    if (next === run) return;
+    run = next;
+    storage.set(RUN_KEY, run);
+    drawLaps();
+    draw();
+  };
+
+  toggle.onclick = () => dispatch({ type: 'toggle', now: Date.now() });
+  document.querySelector('#lap').onclick = () => dispatch({ type: 'lap', now: Date.now() });
+  document.querySelector('#reset').onclick = () => dispatch({ type: 'reset' });
+  drawLaps();
+  draw();
+  setInterval(draw, 50);
+  memoryNote(RUN_KEY);
 }

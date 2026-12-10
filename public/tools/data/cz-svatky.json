@@ -1,0 +1,26 @@
+{
+  "id": "cz-svatky",
+  "title": "Státní a ostatní svátky v České republice (dny pracovního klidu)",
+  "version": "2016-01-01",
+  "validFrom": "2016-01-01",
+  "source": "https://www.e-sbirka.cz/sb/2000/245",
+  "law": "Zákon č. 245/2000 Sb., o státních svátcích, o ostatních svátcích, o významných dnech a o dnech pracovního klidu; Velký pátek od roku 2016 (zákon č. 359/2015 Sb.)",
+  "fixed": [
+    { "date": "01-01", "name": "Den obnovy samostatného českého státu, Nový rok" },
+    { "date": "05-01", "name": "Svátek práce" },
+    { "date": "05-08", "name": "Den vítězství" },
+    { "date": "07-05", "name": "Den slovanských věrozvěstů Cyrila a Metoděje" },
+    { "date": "07-06", "name": "Den upálení mistra Jana Husa" },
+    { "date": "09-28", "name": "Den české státnosti" },
+    { "date": "10-28", "name": "Den vzniku samostatného československého státu" },
+    { "date": "11-17", "name": "Den boje za svobodu a demokracii a Mezinárodní den studentstva" },
+    { "date": "12-24", "name": "Štědrý den" },
+    { "date": "12-25", "name": "1. svátek vánoční" },
+    { "date": "12-26", "name": "2. svátek vánoční" }
+  ],
+  "moveable": [
+    { "id": "good-friday", "name": "Velký pátek", "from": "easter", "offset": -2 },
+    { "id": "easter-monday", "name": "Velikonoční pondělí", "from": "easter", "offset": 1 }
+  ],
+  "note": "Pohyblivé svátky (moveable) se odvozují od Velikonoční neděle (gregoriánský kalendář), kterou spočítá logika nástroje; offset = počet dní od ní."
+}

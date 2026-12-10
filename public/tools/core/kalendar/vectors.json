@@ -1,0 +1,263 @@
+{
+  "tool": "kalendar",
+  "note": "Kalendář: měsíc YYYY-MM, weekStart 1 = pondělí, 0 = neděle; offset = prázdná pole před 1. dnem.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "name": "prosinec 2026, týden od pondělí, dnešek 10.",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2026-12",
+          "today": "2026-12-10",
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 1,
+        "days": 31,
+        "today": 10
+      }
+    },
+    {
+      "name": "prosinec 2026, týden od neděle",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2026-12",
+          "today": "2026-12-10",
+          "weekStart": 0
+        }
+      ],
+      "expect": {
+        "offset": 2,
+        "days": 31,
+        "today": 10
+      }
+    },
+    {
+      "name": "únor 2024 (přestupný)",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2024-02",
+          "today": "2024-02-29",
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 3,
+        "days": 29,
+        "today": 29
+      }
+    },
+    {
+      "name": "únor 2025",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2025-02",
+          "today": "2026-12-10",
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 5,
+        "days": 28,
+        "today": null
+      }
+    },
+    {
+      "name": "únor 2100 (není přestupný)",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2100-02",
+          "today": null,
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 0,
+        "days": 28,
+        "today": null
+      }
+    },
+    {
+      "name": "únor 2000 (přestupný)",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2000-02",
+          "today": null,
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 1,
+        "days": 29,
+        "today": null
+      }
+    },
+    {
+      "name": "září 2024 začíná nedělí, od pondělí",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2024-09",
+          "today": null,
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 6,
+        "days": 30,
+        "today": null
+      }
+    },
+    {
+      "name": "září 2024 začíná nedělí, od neděle",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2024-09",
+          "today": null,
+          "weekStart": 0
+        }
+      ],
+      "expect": {
+        "offset": 0,
+        "days": 30,
+        "today": null
+      }
+    },
+    {
+      "name": "březen 2026 (přechod na letní čas)",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2026-03",
+          "today": "2026-03-29",
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 6,
+        "days": 31,
+        "today": 29
+      }
+    },
+    {
+      "name": "říjen 2026 (přechod na zimní čas)",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2026-10",
+          "today": "2026-10-25",
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 3,
+        "days": 31,
+        "today": 25
+      }
+    },
+    {
+      "name": "dnešek v jiném měsíci",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2027-01",
+          "today": "2026-12-31",
+          "weekStart": 1
+        }
+      ],
+      "expect": {
+        "offset": 4,
+        "days": 31,
+        "today": null
+      }
+    },
+    {
+      "name": "neplatný měsíc",
+      "fn": "monthGrid",
+      "args": [
+        {
+          "month": "2026-13",
+          "today": null,
+          "weekStart": 1
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "další měsíc přes konec roku",
+      "fn": "shiftMonth",
+      "args": [
+        "2026-12",
+        1
+      ],
+      "expect": "2027-01"
+    },
+    {
+      "name": "předchozí měsíc přes začátek roku",
+      "fn": "shiftMonth",
+      "args": [
+        "2027-01",
+        -1
+      ],
+      "expect": "2026-12"
+    },
+    {
+      "name": "o 13 měsíců zpět",
+      "fn": "shiftMonth",
+      "args": [
+        "2026-01",
+        -13
+      ],
+      "expect": "2024-12"
+    },
+    {
+      "name": "o rok dopředu",
+      "fn": "shiftMonth",
+      "args": [
+        "2024-02",
+        12
+      ],
+      "expect": "2025-02"
+    },
+    {
+      "name": "záhlaví od pondělí",
+      "fn": "weekdayOrder",
+      "args": [
+        1
+      ],
+      "expect": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    {
+      "name": "záhlaví od neděle",
+      "fn": "weekdayOrder",
+      "args": [
+        0
+      ],
+      "expect": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
+}
