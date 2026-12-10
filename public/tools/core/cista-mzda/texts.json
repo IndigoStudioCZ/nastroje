@@ -1,0 +1,41 @@
+{
+  "cs": {
+    "gross": "Hrubá měsíční mzda",
+    "declaration": "Prohlášení poplatníka",
+    "signed": "Podepsané",
+    "unsigned": "Nepodepsané",
+    "social": "Sociální pojištění",
+    "health": "Zdravotní pojištění",
+    "taxAdvance": "Záloha na daň po slevě",
+    "note": "Orientační výpočet pro běžný pracovní poměr v ČR v roce {year}. Nezahrnuje děti, další slevy, dohody, exekuce ani doplatek zdravotního pojištění při mzdě pod minimem.",
+    "sourceTax": "Finanční správa",
+    "sourceSocial": "ČSSZ",
+    "sourceHealth": "VZP"
+  },
+  "en": {
+    "gross": "Gross monthly salary",
+    "declaration": "Taxpayer declaration",
+    "signed": "Signed",
+    "unsigned": "Not signed",
+    "social": "Social insurance",
+    "health": "Health insurance",
+    "taxAdvance": "Income tax advance after credit",
+    "note": "An estimate under Czech rules for a standard employment contract in the Czech Republic in {year}. It does not include children, other tax credits, agreements to perform work, wage garnishments, or the health insurance top-up for salaries below the minimum.",
+    "sourceTax": "Czech Financial Administration",
+    "sourceSocial": "Czech Social Security Administration",
+    "sourceHealth": "VZP health insurance"
+  },
+  "vi": {
+    "gross": "Lương gộp hằng tháng",
+    "declaration": "Bản khai của người nộp thuế",
+    "signed": "Đã ký",
+    "unsigned": "Chưa ký",
+    "social": "Bảo hiểm xã hội",
+    "health": "Bảo hiểm y tế",
+    "taxAdvance": "Tiền tạm nộp thuế sau giảm trừ",
+    "note": "Đây là ước tính theo quy định của Séc cho hợp đồng lao động thông thường tại Cộng hòa Séc năm {year}. Kết quả không tính con cái, các khoản giảm trừ khác, thỏa thuận làm việc, khấu trừ cưỡng chế thi hành án hay khoản đóng bù bảo hiểm y tế khi lương thấp hơn mức tối thiểu.",
+    "sourceTax": "Cơ quan Tài chính Séc",
+    "sourceSocial": "Cơ quan An sinh Xã hội Séc",
+    "sourceHealth": "Bảo hiểm y tế VZP"
+  }
+}

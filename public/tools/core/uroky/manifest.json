@@ -1,0 +1,31 @@
+{
+  "slug": "uroky",
+  "version": 1,
+  "title": "Úroky",
+  "description": "Výpočet jednoduchého a složeného úročení.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "principal": { "type": "number", "title": "Počáteční částka", "default": 100000, "x-param": "castka" },
+      "rate": { "type": "number", "title": "Roční úrok (%)", "default": 5, "x-param": "urok" },
+      "years": { "type": "number", "title": "Počet let", "default": 5, "x-param": "roky" },
+      "kind": { "type": "string", "title": "Typ úročení", "enum": ["compound", "simple"], "default": "compound", "x-param": "typ", "x-labels": { "compound": "Složené", "simple": "Jednoduché" } }
+    },
+    "required": ["principal", "rate", "years", "kind"]
+  },
+  "outputs": {
+    "type": ["object", "null"],
+    "properties": {
+      "total": { "type": "number", "title": "Konečná částka" },
+      "interest": { "type": "number", "title": "Získaný úrok" }
+    }
+  },
+  "actions": [
+    { "id": "calculate", "function": "interest", "title": "Spočítat úroky", "input": "inputs", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

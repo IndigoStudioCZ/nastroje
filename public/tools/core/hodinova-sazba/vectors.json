@@ -1,0 +1,16 @@
+{
+  "tool": "hodinova-sazba",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. Sazba = (cíl + náklady) / hodiny.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "výchozí: 60 000 + 15 000 za 100 hodin", "fn": "hourlyRate", "args": [{ "target": 60000, "costs": 15000, "hours": 100 }], "expect": { "rate": 750 } },
+    { "name": "bez nákladů", "fn": "hourlyRate", "args": [{ "target": 50000, "costs": 0, "hours": 80 }], "expect": { "rate": 625 } },
+    { "name": "neceločíselný výsledek", "fn": "hourlyRate", "args": [{ "target": 60000, "costs": 10000, "hours": 120 }], "expect": { "rate": 583.3333333333334 } },
+    { "name": "desetinné hodiny", "fn": "hourlyRate", "args": [{ "target": 1000, "costs": 0, "hours": 2.5 }], "expect": { "rate": 400 } },
+    { "name": "cíl i náklady nula", "fn": "hourlyRate", "args": [{ "target": 0, "costs": 0, "hours": 160 }], "expect": { "rate": 0 } },
+    { "name": "jedna hodina", "fn": "hourlyRate", "args": [{ "target": 60000, "costs": 15000, "hours": 1 }], "expect": { "rate": 75000 } },
+    { "name": "nula hodin: bez výsledku", "fn": "hourlyRate", "args": [{ "target": 60000, "costs": 15000, "hours": 0 }], "expect": { "rate": null } },
+    { "name": "záporné hodiny: bez výsledku", "fn": "hourlyRate", "args": [{ "target": 60000, "costs": 15000, "hours": -10 }], "expect": { "rate": null } },
+    { "name": "záporný cíl (ztráta) se nezakazuje", "fn": "hourlyRate", "args": [{ "target": -20000, "costs": 15000, "hours": 100 }], "expect": { "rate": -50 } }
+  ]
+}

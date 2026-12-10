@@ -1,0 +1,26 @@
+{
+  "cs": {
+    "target": "Měsíční cíl po nákladech",
+    "costs": "Měsíční náklady a rezerva",
+    "hours": "Fakturovatelné hodiny",
+    "perHour": "{amount} / hod",
+    "noHours": "Zadejte počet hodin.",
+    "note": "Výsledek je orientační sazba bez DPH. Daně a odvody zahrňte do položky náklady a rezerva."
+  },
+  "en": {
+    "target": "Monthly target after costs",
+    "costs": "Monthly costs and reserve",
+    "hours": "Billable hours",
+    "perHour": "{amount} / hr",
+    "noHours": "Enter the number of hours.",
+    "note": "The result is an indicative rate excluding VAT. Include taxes and social and health insurance in costs and reserve."
+  },
+  "vi": {
+    "target": "Mục tiêu hằng tháng sau chi phí",
+    "costs": "Chi phí và khoản dự phòng hằng tháng",
+    "hours": "Số giờ tính phí",
+    "perHour": "{amount} / giờ",
+    "noHours": "Quý khách vui lòng nhập số giờ.",
+    "note": "Kết quả là đơn giá tham khảo chưa gồm thuế GTGT. Quý khách vui lòng tính thuế và các khoản bảo hiểm vào mục chi phí và dự phòng."
+  }
+}

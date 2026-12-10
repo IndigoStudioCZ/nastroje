@@ -1,0 +1,47 @@
+{
+  "slug": "fakturace",
+  "version": 1,
+  "title": "Fakturace",
+  "description": "Jednoduchá faktura k vytištění nebo uložení do PDF.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "price": { "type": "number", "title": "Cena za položku", "default": 1000, "x-param": "cena" },
+      "quantity": { "type": "number", "title": "Počet", "default": 1, "x-param": "pocet" },
+      "vatRate": { "type": "number", "title": "DPH (%)", "default": 0, "minimum": 0, "maximum": 100, "x-param": "dph", "x-reference": "cz-dph", "x-labels": { "0": "Bez DPH" } }
+    },
+    "required": ["price", "quantity", "vatRate"]
+  },
+  "details": {
+    "description": "Údaje na faktuře (texty). Pamatují se v zařízení pod klíčem nastroje:fakturace:udaje, aby šly znovu použít údaje dodavatele; do adresy (deep linku) se nedávají. Data vystavení a splatnosti se neukládají: vždy dnes a dnes + 14 dní.",
+    "type": "object",
+    "properties": {
+      "number": { "type": "string", "title": "Číslo faktury", "default": "" },
+      "issued": { "type": "string", "format": "date", "title": "Datum vystavení", "x-default": "dnes", "x-persist": false },
+      "due": { "type": "string", "format": "date", "title": "Datum splatnosti", "x-default": "vystavení + 14 dní", "x-persist": false },
+      "supplier": { "type": "string", "title": "Dodavatel", "default": "" },
+      "customer": { "type": "string", "title": "Odběratel", "default": "" },
+      "ico": { "type": "string", "title": "IČO dodavatele", "default": "" },
+      "item": { "type": "string", "title": "Položka", "default": "Služba" },
+      "account": { "type": "string", "title": "Číslo účtu", "default": "" },
+      "symbol": { "type": "string", "title": "Variabilní symbol", "default": "" }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "base": { "type": "number", "title": "Základ" },
+      "vat": { "type": "number", "title": "DPH" },
+      "total": { "type": "number", "title": "K úhradě" }
+    }
+  },
+  "actions": [
+    { "id": "totals", "function": "invoiceTotals", "title": "Spočítat fakturu", "input": "inputs", "output": "outputs" },
+    { "id": "dueDate", "function": "addDays", "title": "Datum splatnosti", "input": "issued (RRRR-MM-DD), days", "output": "RRRR-MM-DD" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": ["cz-dph"],
+  "permissions": [],
+  "widget": "alternative"
+}

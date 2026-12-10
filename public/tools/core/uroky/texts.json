@@ -1,0 +1,32 @@
+{
+  "cs": {
+    "principal": "Počáteční částka",
+    "rate": "Roční úrok (%)",
+    "years": "Počet let",
+    "kind": "Typ úročení",
+    "compound": "Složené",
+    "simple": "Jednoduché",
+    "earned": "Získaný úrok",
+    "invalid": "Neplatný výpočet"
+  },
+  "en": {
+    "principal": "Starting amount",
+    "rate": "Annual interest rate (%)",
+    "years": "Number of years",
+    "kind": "Interest type",
+    "compound": "Compound",
+    "simple": "Simple",
+    "earned": "Interest earned",
+    "invalid": "Invalid calculation"
+  },
+  "vi": {
+    "principal": "Số tiền ban đầu",
+    "rate": "Lãi suất năm (%)",
+    "years": "Số năm",
+    "kind": "Cách tính lãi",
+    "compound": "Lãi kép",
+    "simple": "Lãi đơn",
+    "earned": "Tiền lãi nhận được",
+    "invalid": "Phép tính không hợp lệ"
+  }
+}

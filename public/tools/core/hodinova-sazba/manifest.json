@@ -1,0 +1,29 @@
+{
+  "slug": "hodinova-sazba",
+  "version": 1,
+  "title": "Hodinová sazba",
+  "description": "Přepočet měsíčního cíle na hodinovou sazbu.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "target": { "type": "number", "title": "Měsíční cíl po nákladech", "default": 60000, "x-param": "cil" },
+      "costs": { "type": "number", "title": "Měsíční náklady a rezerva", "default": 15000, "x-param": "naklady" },
+      "hours": { "type": "number", "title": "Fakturovatelné hodiny", "default": 100, "minimum": 0, "x-param": "hodiny" }
+    },
+    "required": ["target", "costs", "hours"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "rate": { "type": ["number", "null"], "title": "Sazba bez DPH za hodinu, null bez hodin" }
+    }
+  },
+  "actions": [
+    { "id": "calculate", "function": "hourlyRate", "title": "Spočítat hodinovou sazbu", "input": "inputs", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "presets"
+}

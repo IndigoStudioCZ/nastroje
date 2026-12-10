@@ -1,0 +1,20 @@
+{
+  "tool": "fakturace",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. Základ = cena × počet, DPH = základ × sazba / 100; addDays počítá kalendářní dny.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "výchozí: 1 položka za 1 000 Kč bez DPH", "fn": "invoiceTotals", "args": [{ "price": 1000, "quantity": 1, "vatRate": 0 }], "expect": { "base": 1000, "vat": 0, "total": 1000 } },
+    { "name": "3 kusy s DPH 21 %", "fn": "invoiceTotals", "args": [{ "price": 1000, "quantity": 3, "vatRate": 21 }], "expect": { "base": 3000, "vat": 630, "total": 3630 } },
+    { "name": "DPH 12 %", "fn": "invoiceTotals", "args": [{ "price": 250, "quantity": 2, "vatRate": 12 }], "expect": { "base": 500, "vat": 60, "total": 560 } },
+    { "name": "desetinný počet hodin a haléře", "fn": "invoiceTotals", "args": [{ "price": 850, "quantity": 2.5, "vatRate": 21 }], "expect": { "base": 2125, "vat": 446.25, "total": 2571.25 } },
+    { "name": "nulový počet", "fn": "invoiceTotals", "args": [{ "price": 1000, "quantity": 0, "vatRate": 21 }], "expect": { "base": 0, "vat": 0, "total": 0 } },
+    { "name": "záporná cena (dobropis)", "fn": "invoiceTotals", "args": [{ "price": -1000, "quantity": 1, "vatRate": 21 }], "expect": { "base": -1000, "vat": -210, "total": -1210 } },
+    { "name": "splatnost 14 dní v rámci měsíce", "fn": "addDays", "args": ["2026-12-01", 14], "expect": "2026-12-15" },
+    { "name": "splatnost přes konec roku", "fn": "addDays", "args": ["2026-12-25", 14], "expect": "2027-01-08" },
+    { "name": "přestupný rok: 29. února", "fn": "addDays", "args": ["2028-02-15", 14], "expect": "2028-02-29" },
+    { "name": "nepřestupný rok: přes únor", "fn": "addDays", "args": ["2027-02-15", 14], "expect": "2027-03-01" },
+    { "name": "přes změnu času (konec března)", "fn": "addDays", "args": ["2026-03-20", 14], "expect": "2026-04-03" },
+    { "name": "neplatné datum", "fn": "addDays", "args": ["2026-02-30", 14], "expect": "" },
+    { "name": "prázdné datum", "fn": "addDays", "args": ["", 14], "expect": "" }
+  ]
+}

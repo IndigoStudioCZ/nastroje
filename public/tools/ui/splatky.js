@@ -1,7 +1,26 @@
-// splatky: uživatelské rozhraní nástroje (výpočty postupně do core/splatky/logic.js)
-import { root, money, num, out, row, field, panel, result, updateOnInput } from '../kit.js';
+// Splátky: rozhraní nástroje. Výpočet je v core/splatky/logic.js,
+// texty v core/splatky/texts.json (cs, en, vi).
+import { root, money, num, out, row, field, panel, result, updateOnInput, toolState, memoryNote, texts } from '../kit.js';
+import { loanPayment } from '../core/splatky/logic.js';
 
-export default function payments() {
-  root.innerHTML=panel(`<div class="grid three">${field('principal','Výše úvěru',1000000)}${field('rate','Roční úrok (%)',5)}${field('years','Doba splácení (roky)',10)}</div>${result()}`)+'<p class="note">Anuitní splácení se stálou sazbou; bez poplatků a pojištění. Skutečná nabídka banky se může lišit.</p>';
-  updateOnInput(()=>{let p=num('principal'),r=num('rate')/1200,n=Math.round(num('years')*12);if(n<1)return out('Zadejte dobu splácení.');let payment=r?p*r/(1-Math.pow(1+r,-n)):p/n;out(money(payment),row('Celkem zaplatíte',money(payment*n))+row('Úroky celkem',money(payment*n-p)));});
+export default async function payments() {
+  const [{ state, save }, t] = await Promise.all([toolState('splatky'), texts('splatky')]);
+
+  root.innerHTML = panel(
+    `<div class="grid three">${field('principal', t('principal'), state.principal)}` +
+    `${field('rate', t('rate'), state.rate)}` +
+    `${field('years', t('years'), state.years)}</div>${result()}`,
+  ) + `<p class="note">${t('note')}</p>`;
+
+  const update = () => {
+    state.principal = num('principal');
+    state.rate = num('rate');
+    state.years = num('years');
+    save(state);
+    const loan = loanPayment(state);
+    if (!loan) return out(t('noTerm'));
+    out(money(loan.payment), row(t('total'), money(loan.total)) + row(t('interest'), money(loan.interest)));
+  };
+  updateOnInput(update);
+  memoryNote('nastroje:splatky');
 }
