@@ -64,7 +64,15 @@ export const APP_SHORTCUTS = ["kalkulacka", "dph", "casovac", "prevody-men"];
 // po instalaci. Úplnost hlídá scripts/check.mjs podle importů v ui/<slug>.js.
 export const TOOL_FILES = {
   dph: ["/tools/core/dph/logic.js", "/tools/core/dph/manifest.json", "/tools/core/dph/texts.json", "/tools/data/cz-dph.json"],
-  casovac: ["/tools/core/casovac/logic.js", "/tools/core/casovac/manifest.json"],
+  casovac: ["/tools/core/casovac/logic.js", "/tools/core/casovac/manifest.json", "/tools/core/casovac/texts.json"],
+  kalendar: ["/tools/core/kalendar/logic.js", "/tools/core/kalendar/manifest.json", "/tools/core/kalendar/texts.json"],
+  datum: ["/tools/core/datum/logic.js", "/tools/core/datum/manifest.json", "/tools/core/datum/texts.json"],
+  "pracovni-dny": ["/tools/core/pracovni-dny/logic.js", "/tools/core/pracovni-dny/manifest.json", "/tools/core/pracovni-dny/texts.json", "/tools/data/cz-svatky.json"],
+  odpocet: ["/tools/core/odpocet/logic.js", "/tools/core/odpocet/manifest.json", "/tools/core/odpocet/texts.json"],
+  stopky: ["/tools/core/stopky/logic.js", "/tools/core/stopky/manifest.json", "/tools/core/stopky/texts.json"],
+  prohlizec: ["/tools/core/prohlizec/logic.js", "/tools/core/prohlizec/manifest.json", "/tools/core/prohlizec/texts.json"],
+  bluetooth: ["/tools/core/bluetooth/logic.js", "/tools/core/bluetooth/manifest.json", "/tools/core/bluetooth/texts.json"],
+  klakson: ["/tools/core/klakson/logic.js", "/tools/core/klakson/manifest.json", "/tools/core/klakson/texts.json"],
   "prevody-men": ["/tools/core/prevody-men/logic.js", "/tools/core/prevody-men/manifest.json", "/tools/core/prevody-men/texts.json"],
   kalkulacka: ["/tools/core/kalkulacka/logic.js", "/tools/core/kalkulacka/manifest.json", "/tools/core/kalkulacka/texts.json"],
   procenta: ["/tools/core/procenta/logic.js", "/tools/core/procenta/manifest.json", "/tools/core/procenta/texts.json"],
