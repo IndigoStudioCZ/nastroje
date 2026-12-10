@@ -154,7 +154,7 @@ function focusAudit() {
 // ----- Chrome přes DevTools Protocol -----
 async function startChrome() {
   const profile = mkdtempSync(join(tmpdir(), "a11y-chrome-"));
-  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--window-size=1280,900", "about:blank"], { stdio: "ignore" });
+  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--window-size=1280,900", "about:blank"], { stdio: "ignore", detached: true });
   const portFile = join(profile, "DevToolsActivePort");
   for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
   const [port] = readFileSync(portFile, "utf8").split("\n");
@@ -183,9 +183,11 @@ async function startChrome() {
   const close = async () => {
     socket.close();
     const exited = new Promise(resolve => chrome.once("exit", resolve));
-    chrome.kill();
+    // celá skupina procesů: na Linuxu jinak pomocné procesy Chrome píšou do profilu i po skončení hlavního
+    try { process.kill(-chrome.pid); } catch { chrome.kill(); }
     await exited;
-    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    // dočasný profil je jen úklid, jeho smazání nesmí shodit výsledek kontroly
+    try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch {}
   };
   const listen = (method, fn) => listeners.add(message => { if (message.method === method) fn(message.params); });
   return { send, once, listen, close };
