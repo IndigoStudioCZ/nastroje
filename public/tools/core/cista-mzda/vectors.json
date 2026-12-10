@@ -1,7 +1,7 @@
 {
   "tool": "cista-mzda",
-  "note": "Testovací příklady: každá implementace musí pro args vrátit expect. Druhý argument jsou referenční data (data/cz-mzda-2026.json). Očekávané hodnoty jsou spočtené ručně podle pravidel ČR 2026: pojistné 7,1 % a 4,5 % na celé koruny nahoru, základ zálohy na stokoruny nahoru, 15 % do 146 901 Kč a 23 % nad, záloha na koruny nahoru, sleva 2 570 Kč nejvýš do nuly.",
-  "tolerance": 1e-9,
+  "note": "Testovací příklady: každá implementace musí pro args vrátit expect. Druhý argument jsou referenční data (data/cz-mzda-<rok>.json). Očekávané hodnoty jsou spočtené ručně podle pravidel ČR 2026: pojistné 7,1 % a 4,5 % na celé koruny nahoru, základ zálohy na stokoruny nahoru, 15 % do 146 901 Kč a 23 % nad, záloha na koruny nahoru, sleva 2 570 Kč nejvýš do nuly. Rok 2027: hranice 23 % je 154 989 Kč (3 × 51 663 Kč, NV 177/2026 Sb.), ostatní parametry stejné.",
+  "tolerance": 1e-09,
   "cases": [
     {
       "name": "výchozí 45 000 Kč s prohlášením",
@@ -321,6 +321,211 @@
         "taxAdvance": 0,
         "net": 0
       }
+    },
+    {
+      "name": "2027: výchozí 45 000 Kč s prohlášením (pod hranicí stejné jako 2026)",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 45000,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 154989,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 45000,
+        "socialInsurance": 3195,
+        "healthInsurance": 2025,
+        "taxBase": 45000,
+        "tax": 6750,
+        "discount": 2570,
+        "taxAdvance": 4180,
+        "net": 35600
+      }
+    },
+    {
+      "name": "2027: 154 900 Kč, celý základ pod novou hranicí 154 989 Kč",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 154900,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 154989,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 154900,
+        "socialInsurance": 10998,
+        "healthInsurance": 6971,
+        "taxBase": 154900,
+        "tax": 23235,
+        "discount": 2570,
+        "taxAdvance": 20665,
+        "net": 116266
+      }
+    },
+    {
+      "name": "2027: 155 000 Kč, 11 Kč nad hranicí v sazbě 23 %",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 155000,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 154989,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 155000,
+        "socialInsurance": 11005,
+        "healthInsurance": 6975,
+        "taxBase": 155000,
+        "tax": 23251,
+        "discount": 2570,
+        "taxAdvance": 20681,
+        "net": 116339
+      }
+    },
+    {
+      "name": "2027: 160 000 Kč s prohlášením",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 160000,
+          "declaration": "yes"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 154989,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 160000,
+        "socialInsurance": 11360,
+        "healthInsurance": 7200,
+        "taxBase": 160000,
+        "tax": 24401,
+        "discount": 2570,
+        "taxAdvance": 21831,
+        "net": 119609
+      }
+    },
+    {
+      "name": "2027: 250 000 Kč bez prohlášení",
+      "fn": "netSalary",
+      "args": [
+        {
+          "gross": 250000,
+          "declaration": "no"
+        },
+        {
+          "socialInsuranceRate": 0.071,
+          "healthInsuranceRate": 0.045,
+          "taxBaseRounding": 100,
+          "taxRate": 0.15,
+          "higherTaxRate": 0.23,
+          "higherTaxThreshold": 154989,
+          "taxpayerDiscount": 2570
+        }
+      ],
+      "expect": {
+        "gross": 250000,
+        "socialInsurance": 17750,
+        "healthInsurance": 11250,
+        "taxBase": 250000,
+        "tax": 45101,
+        "discount": 0,
+        "taxAdvance": 45101,
+        "net": 175899
+      }
+    },
+    {
+      "name": "rok: 31. 12. 2026 ještě 2026",
+      "fn": "dataYear",
+      "args": [
+        [
+          "2026",
+          "2027"
+        ],
+        "2026-12-31"
+      ],
+      "expect": "2026"
+    },
+    {
+      "name": "rok: 1. 1. 2027 už 2027",
+      "fn": "dataYear",
+      "args": [
+        [
+          "2026",
+          "2027"
+        ],
+        "2027-01-01"
+      ],
+      "expect": "2027"
+    },
+    {
+      "name": "rok: v roce 2030 nejnovější data 2027",
+      "fn": "dataYear",
+      "args": [
+        [
+          "2026",
+          "2027"
+        ],
+        "2030-05-01"
+      ],
+      "expect": "2027"
+    },
+    {
+      "name": "rok: před prvními daty ten první",
+      "fn": "dataYear",
+      "args": [
+        [
+          "2026",
+          "2027"
+        ],
+        "2025-06-01"
+      ],
+      "expect": "2026"
+    },
+    {
+      "name": "rok: pořadí v seznamu nehraje roli",
+      "fn": "dataYear",
+      "args": [
+        [
+          "2027",
+          "2026"
+        ],
+        "2027-03-01"
+      ],
+      "expect": "2027"
     }
   ]
 }
