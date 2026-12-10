@@ -191,7 +191,8 @@ async function startChrome() {
 
 const worker = await unstable_startWorker({
   config: new URL("../wrangler.toml", import.meta.url).pathname,
-  dev: { server: { port: 0 }, inspector: false, logLevel: "none", origin: { hostname: "nastroje.indigostudio.cz", secure: true } },
+  dev: { server: { port: 0 }, inspector: false, logLevel: "none", persist: false, // vlastní úložiště v paměti: nesdílí zámek s běžícím wrangler dev
+         origin: { hostname: "nastroje.indigostudio.cz", secure: true } },
 });
 await worker.ready;
 const base = (await worker.url).origin;
