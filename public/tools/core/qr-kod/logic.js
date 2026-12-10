@@ -41,3 +41,10 @@ export function layout(modules, size, quietZone = 4) {
   const codeSize = cell * modules;
   return { cell, offset: Math.floor((size - codeSize) / 2), size: codeSize };
 }
+
+// Obsah s tajemstvím se neukládá ani nedává do adresy: heslo k Wi-Fi (WIFI:…;P:heslo;)
+// a klíč dvoufázového ověření (otpauth://…?secret=…).
+export function isSecret(text) {
+  const value = String(text || '').trim();
+  return /^WIFI:/i.test(value) && /(^|;)P:[^;]/i.test(value.slice(5)) || /^otpauth:\/\//i.test(value);
+}
