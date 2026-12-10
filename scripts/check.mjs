@@ -83,7 +83,7 @@ for (const [slug] of TOOLS) {
 async function withHost(hostname, run) {
   const worker = await unstable_startWorker({
     config: new URL("../wrangler.toml", import.meta.url).pathname,
-    dev: { server: { port: 0 }, inspector: false, logLevel: "warn", origin: { hostname, secure: true } },
+    dev: { server: { port: 0 }, inspector: false, logLevel: "warn", persist: false, origin: { hostname, secure: true } },
   });
   try {
     await worker.ready;
