@@ -185,7 +185,8 @@ async function startChrome() {
     await exited;
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   };
-  return { send, once, close };
+  const listen = (method, fn) => listeners.add(message => { if (message.method === method) fn(message.params); });
+  return { send, once, listen, close };
 }
 
 const worker = await unstable_startWorker({
@@ -200,6 +201,8 @@ await chrome.send("Runtime.enable");
 await chrome.send("Emulation.setFocusEmulationEnabled", { enabled: true }); // stránka bez okna se chová jako zaměřená
 
 const failures = [];
+const errors = []; // nezachycené výjimky na právě otevřené stránce
+chrome.listen("Runtime.exceptionThrown", ({ exceptionDetails: d }) => errors.push(d.exception?.description?.split("\n")[0] || d.text));
 let pages = 0;
 try {
   // Samotest: stránka se schválně vloženými chybami musí neprojít, jinak kontrola nic nehlídá.
@@ -219,11 +222,14 @@ try {
       for (const slug of slugs) {
         const path = `${lang === "cs" ? "/" : `/${lang}/`}${slug === "nastroje" ? "" : slug}`;
         const loaded = chrome.once("Page.loadEventFired");
+        errors.length = 0;
         await chrome.send("Page.navigate", { url: `${base}${path}` });
         await loaded;
         await sleep(slug === "nastroje" ? 300 : 600); // rozhraní nástroje se kreslí po načtení modulu
         const run = async fn => (await chrome.send("Runtime.evaluate", { expression: `(${fn})(${JSON.stringify(lang)})`, returnByValue: true, awaitPromise: true })).result.value || [];
-        const problems = [...await run(audit), ...(scheme === "light" && slug !== "nastroje" ? await run(focusAudit) : [])];
+        // rozhraní se musí vykreslit bez chyby (app.js při selhání modulu nastaví data-failed)
+        const broken = await run(() => document.querySelector("[data-failed]") ? ["rozhraní nástroje se nenačetlo"] : []);
+        const problems = [...broken, ...errors.map(message => `chyba skriptu: ${message}`), ...await run(audit), ...(scheme === "light" && slug !== "nastroje" ? await run(focusAudit) : [])];
         pages++;
         for (const problem of new Set(problems)) failures.push(`${path} (${scheme}): ${problem}`);
       }

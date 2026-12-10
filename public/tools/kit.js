@@ -75,5 +75,10 @@ export const common = (key, vars = {}) => fill(COMMON[lang][key] ?? COMMON.cs[ke
 export async function texts(id) {
   const all = await loadJson(`/tools/core/${id}/texts.json`);
   const own = all[lang] || {}, base = all.cs || {};
-  return (key, vars = {}) => fill(own[key] ?? base[key] ?? key, vars);
+  const t = (key, vars = {}) => fill(own[key] ?? base[key] ?? key, vars);
+  // Tvar podle čísla: t.plural('days', 5) → klíč days_one / days_few / days_many / days_other
+  // (kategorie Intl.PluralRules jazyka stránky), {n} je číslo naformátované pro jazyk.
+  const rules = new Intl.PluralRules(locale);
+  t.plural = (key, n, vars = {}) => t(`${key}_${rules.select(n)}`, { n: nf.format(n), ...vars });
+  return t;
 }
