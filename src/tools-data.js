@@ -55,6 +55,19 @@ export const TOOL_CATALOG = [
   ["Zábava", ["klakson"]],
 ];
 
-// Prototyp etapy 1 (PRD Indigo Tools 0.3): nástroje s oddělenou logikou (public/tools/core/<slug>/),
-// uloženým stavem, deep linkem a instalací jako aplikace (PWA). Přehled je instalovatelný vždy.
-export const PWA_TOOLS = ["dph", "casovac", "prevody-men"];
+// Všechny nástroje běží i pod přehledem (nastroje.indigostudio.cz/<slug>, varianta A z PRD 11.2)
+// a jdou nainstalovat jako aplikace. Zkratky v nabídce nainstalovaného přehledu (nejvýš čtyři):
+export const APP_SHORTCUTS = ["kalkulacka", "dph", "casovac", "prevody-men"];
+
+// Soubory, které nástroj potřebuje kromě sdílených (app.js, kit.js, ui/<slug>.js): logika, manifest,
+// referenční data a knihovny. Service worker je ukládá předem, aby nástroj fungoval offline hned
+// po instalaci. Úplnost hlídá scripts/check.mjs podle importů v ui/<slug>.js.
+export const TOOL_FILES = {
+  dph: ["/tools/core/dph/logic.js", "/tools/core/dph/manifest.json", "/tools/data/cz-dph.json"],
+  casovac: ["/tools/core/casovac/logic.js", "/tools/core/casovac/manifest.json"],
+  "prevody-men": ["/tools/core/prevody-men/logic.js", "/tools/core/prevody-men/manifest.json"],
+  barvy: ["/tools/core/barvy/logic.js", "/tools/core/kontrast/logic.js"],
+  kontrast: ["/tools/core/barvy/logic.js", "/tools/core/kontrast/logic.js"],
+  exif: ["/tools/exif.js"],
+  "prevod-formatu": ["/tools/js-yaml.js"],
+};

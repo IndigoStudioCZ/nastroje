@@ -2,7 +2,7 @@
 // každý nástroj na vlastní subdoméně a rozcestník ceska-republika.indigostudio.cz.
 
 import toolsPage from "./tools.page.html";
-import { PWA_TOOLS, TOOL_BY_HOST, TOOL_CATALOG, TOOLS } from "./tools-data.js";
+import { APP_SHORTCUTS, TOOL_BY_HOST, TOOL_CATALOG, TOOL_FILES, TOOLS } from "./tools-data.js";
 import { collect, countable, recordView } from "./mereni.js";
 import czechRepublicPage from "./ceska-republika.page.html";
 import { DIRECTORY, DIRECTORY_COUNT } from "./ceska-republika-data.js";
@@ -26,9 +26,9 @@ const CATALOG_URL = "https://nastroje.indigostudio.cz/";
 // Statika, kterou smí načíst každá subdoména; ostatní soubory z public/ patří jen své stránce.
 const SHARED_ASSETS = ["/favicon.svg", "/apple-touch-icon.png", "/logo-mark.svg"];
 const SHARED_PREFIXES = ["/tools/fonts/", "/tools/og/"];
-const TOOL_ASSETS = ["/tools/app.js", "/tools/style.css", "/tools/qr.js", "/tools/exif.js", "/tools/js-yaml.js", ...SHARED_ASSETS];
-// oddělená logika nástrojů, referenční data a ikony aplikací (PWA)
-const TOOL_PREFIXES = ["/tools/core/", "/tools/data/", "/tools/icons/"];
+const TOOL_ASSETS = ["/tools/app.js", "/tools/kit.js", "/tools/style.css", "/tools/qr.js", "/tools/exif.js", "/tools/js-yaml.js", ...SHARED_ASSETS];
+// rozhraní a oddělená logika nástrojů, referenční data a ikony aplikací (PWA)
+const TOOL_PREFIXES = ["/tools/ui/", "/tools/core/", "/tools/data/", "/tools/icons/"];
 const DIRECTORY_ASSETS = ["/ceska-republika/style.css", "/ceska-republika/app.js", ...SHARED_ASSETS];
 
 const TOOL_BY_SLUG = new Map([...TOOL_BY_HOST.values()].map(tool => [tool.slug, tool]));
@@ -76,22 +76,20 @@ export default {
     const tool = TOOL_BY_HOST.get(url.hostname);
     if (tool) {
       const catalog = tool.slug === "nastroje";
-      // Varianta A z PRD (11.2): nástroje s PWA běží i pod přehledem (nastroje.indigostudio.cz/dph),
+      // Varianta A z PRD (11.2): všechny nástroje běží i pod přehledem (nastroje.indigostudio.cz/dph),
       // aby je nainstalovaný přehled měl offline a se společným úložištěm. Kanonická adresa zůstává subdoména.
       const nested = catalog ? TOOL_BY_SLUG.get(url.pathname.slice(1)) : null;
-      const page = nested && PWA_TOOLS.includes(nested.slug) ? nested : url.pathname === "/" || url.pathname === "/index.html" ? tool : null;
+      const page = nested && nested.slug !== "nastroje" ? nested : url.pathname === "/" || url.pathname === "/index.html" ? tool : null;
       if (page) {
         if (countable(request, url, env)) ctx.waitUntil(recordView(env, request, url));
-        return renderToolPage(page, url, catalog || PWA_TOOLS.includes(tool.slug));
+        return renderToolPage(page, url);
       }
       if (url.pathname === "/api/mereni") return collect(request, env, url);
       if (url.pathname === "/api/kurzy" && (tool.slug === "prevody-men" || catalog)) {
         return getExchangeRates();
       }
-      if (catalog || PWA_TOOLS.includes(tool.slug)) {
-        if (url.pathname === "/manifest.webmanifest") return webManifest(tool);
-        if (url.pathname === "/sw.js") return serviceWorker(tool, env);
-      }
+      if (url.pathname === "/manifest.webmanifest") return webManifest(tool);
+      if (url.pathname === "/sw.js") return serviceWorker(tool, env);
       if (url.pathname === "/robots.txt") {
         return siteRobots(url.hostname);
       }
@@ -106,11 +104,11 @@ export default {
   },
 };
 
-// Stránka nástroje nebo přehledu ze sdílené šablony. pwa = stránka patří instalovatelné aplikaci.
-function renderToolPage(tool, url, pwa) {
+// Stránka nástroje nebo přehledu ze sdílené šablony. Každá patří instalovatelné aplikaci (PWA).
+function renderToolPage(tool, url) {
   const embed = url.searchParams.get("embed") === "1";
   const description = tool.slug === "nastroje" ? `${TOOLS.length} online nástrojů a služeb Indigo Studio s interaktivními náhledy.` : tool.description;
-  const head = pwa ? `<link rel="manifest" href="/manifest.webmanifest">\n  <meta name="theme-color" content="${BRAND}">` : "";
+  const head = `<link rel="manifest" href="/manifest.webmanifest">\n  <meta name="theme-color" content="${BRAND}">`;
   const html = toolsPage
     .replaceAll("__TITLE__", escapeHtml(tool.title))
     .replaceAll("__DESCRIPTION__", escapeHtml(description))
@@ -155,7 +153,7 @@ function webManifest(tool) {
     icons,
   };
   if (catalog) {
-    manifest.shortcuts = PWA_TOOLS.map(slug => ({ name: TOOL_BY_SLUG.get(slug).title, url: `/${slug}`, icons: [icons[0]] }));
+    manifest.shortcuts = APP_SHORTCUTS.map(slug => ({ name: TOOL_BY_SLUG.get(slug).title, url: `/${slug}`, icons: [icons[0]] }));
   }
   return new Response(JSON.stringify(manifest), {
     headers: { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SECURITY_HEADERS },
@@ -168,13 +166,15 @@ function webManifest(tool) {
 // nástroj ukládá sám i s datem, aby uměl říct, jak jsou staré.
 function serviceWorker(tool, env) {
   const version = env.CF_VERSION_METADATA?.id || "dev";
-  const pages = tool.slug === "nastroje" ? ["/", ...PWA_TOOLS.map(slug => `/${slug}`)] : ["/"];
-  const assets = [
-    "/tools/app.js", "/tools/style.css", "/tools/qr.js", "/favicon.svg", "/logo-mark.svg",
+  const catalog = tool.slug === "nastroje";
+  const slugs = catalog ? TOOLS.map(([slug]) => slug).filter(slug => slug !== "nastroje") : [tool.slug];
+  const pages = catalog ? ["/", ...slugs.map(slug => `/${slug}`)] : ["/"];
+  const assets = [...new Set([
+    "/tools/app.js", "/tools/kit.js", "/tools/style.css", "/tools/qr.js", "/favicon.svg", "/logo-mark.svg",
     "/tools/fonts/dm-sans-latin.woff2", "/tools/fonts/dm-sans-ext.woff2", "/tools/fonts/literata-latin.woff2", "/tools/fonts/literata-ext.woff2",
-    "/tools/core/manifest.js", ...PWA_TOOLS.flatMap(slug => [`/tools/core/${slug}/logic.js`, `/tools/core/${slug}/manifest.json`]),
-    "/tools/data/cz-dph.json", "/tools/icons/icon-192.png",
-  ];
+    "/tools/core/manifest.js", "/tools/icons/icon-192.png", "/tools/ui/nastroje.js",
+    ...slugs.flatMap(slug => [`/tools/ui/${slug}.js`, ...(TOOL_FILES[slug] || [])]),
+  ])];
   const script = `// Service worker nástrojů Indigo Studio (generuje src/worker.js), verze ${version}
 const CACHE = ${JSON.stringify(`nastroje-${version}`)};
 const PAGES = ${JSON.stringify(pages)};
@@ -197,7 +197,11 @@ self.addEventListener("fetch", event => {
     }).catch(() => caches.match(key).then(hit => hit || caches.match(url.pathname)).then(hit => hit || Response.error())));
     return;
   }
-  event.respondWith(caches.match(request).then(hit => hit || fetch(request)));
+  // soubory nástrojů: nejdřív uložená verze; co chybí, se po stažení uloží (nová verze aplikace = nová cache)
+  event.respondWith(caches.match(request).then(hit => hit || fetch(request).then(response => {
+    if (response.ok && url.pathname.startsWith("/tools/")) { const copy = response.clone(); event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy))); }
+    return response;
+  })));
 });
 `;
   return new Response(script, {
@@ -238,8 +242,8 @@ function renderToolCatalog() {
   return TOOL_CATALOG.map(([group, slugs]) => `<section class="catalog-section"><h2>${escapeHtml(group)}</h2><div class="catalog-grid">${slugs.map(slug => {
     const title = CATALOG_NAMES.get(slug);
     const url = `https://${slug}.indigostudio.cz/`;
-    // nástroje s PWA se v přehledu načítají z jeho vlastní adresy: fungují offline a sdílí s ním úložiště
-    const preview = PWA_TOOLS.includes(slug) ? `/${slug}?embed=1` : `${url}?embed=1`;
+    // nástroje se v přehledu načítají z jeho vlastní adresy: fungují offline a sdílí s ním úložiště
+    const preview = TOOL_BY_SLUG.has(slug) ? `/${slug}?embed=1` : `${url}?embed=1`;
     return `<article class="catalog-card" id="${slug}"><div class="catalog-card-head"><h3>${escapeHtml(title)}</h3><a href="${url}" aria-label="Otevřít ${escapeHtml(title)} samostatně">Otevřít <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7"/></svg></a></div><iframe src="${preview}" title="${escapeHtml(title)} — živý náhled" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; bluetooth; autoplay" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"></iframe></article>`;
   }).join("")}</div></section>`).join("");
 }

@@ -1,0 +1,8 @@
+// generator-hesel: uživatelské rozhraní nástroje (výpočty postupně do core/generator-hesel/logic.js)
+import { root, num, field, panel, result } from '../kit.js';
+
+export default function password() {
+  root.innerHTML=panel(`<div class="grid">${field('length','Délka hesla',20,'number','min="8" max="128" step="1"')}${field('count','Počet hesel',3,'number','min="1" max="10" step="1"')}</div><div class="actions"><label><input id="symbols" type="checkbox" checked> Speciální znaky</label><label><input id="digits" type="checkbox" checked> Číslice</label></div><div class="actions"><button class="button" id="generate">Vygenerovat</button></div><div id="passwords" class="result" style="overflow-wrap:anywhere"></div><p class="hint">Hesla vznikají ve vašem prohlížeči pomocí kryptograficky bezpečného generátoru.</p>`);
+  const choose=alphabet=>{let limit=Math.floor(256/alphabet.length)*alphabet.length,byte=new Uint8Array(1);do{crypto.getRandomValues(byte);}while(byte[0]>=limit);return alphabet[byte[0]%alphabet.length];};
+  const generate=()=>{let length=Math.min(128,Math.max(8,Math.floor(num('length')))),count=Math.min(10,Math.max(1,Math.floor(num('count')))),alphabet='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ';if(document.querySelector('#digits').checked)alphabet+='23456789';if(document.querySelector('#symbols').checked)alphabet+='!@#$%&*-_+=';document.querySelector('#passwords').replaceChildren(...Array.from({length:count},()=>{let p=document.createElement('p');p.textContent=Array.from({length},()=>choose(alphabet)).join('');return p;}));};document.querySelector('#generate').onclick=generate;generate();
+}

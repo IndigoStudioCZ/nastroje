@@ -1,0 +1,7 @@
+// cista-mzda: uživatelské rozhraní nástroje (výpočty postupně do core/cista-mzda/logic.js)
+import { root, money, num, val, out, row, field, select, panel, result, updateOnInput } from '../kit.js';
+
+export default function salary() {
+  root.innerHTML=panel(`<div class="grid">${field('gross','Hrubá měsíční mzda',45000)}${select('discount','Prohlášení poplatníka',[['yes','Podepsané'],['no','Nepodepsané']])}</div>${result()}`)+'<p class="note">Orientační výpočet pro běžný pracovní poměr v ČR v roce 2026. Nezahrnuje děti, další slevy, dohody, exekuce ani doplatek zdravotního pojištění při mzdě pod minimem. <a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/zamestnanci-zamestnavatele/obecne-informace">Finanční správa</a> · <a href="https://www.cssz.gov.cz/web/cz/placeni-pojistneho-snadne-a-prehledne">ČSSZ</a> · <a href="https://www.vzp.cz/platci/informace/povinnosti-platcu-metodika/2-4-platce-pojistneho-zamestnavatel">VZP</a>.</p>';
+  updateOnInput(()=>{let gross=Math.max(0,num('gross')),soc=Math.ceil(gross*.071),health=Math.ceil(gross*.045),base=Math.ceil(gross/100)*100,tax=Math.ceil(Math.min(base,146901)*.15+Math.max(0,base-146901)*.23),discount=val('discount')==='yes'?2570:0,taxDue=Math.max(0,tax-discount),net=gross-soc-health-taxDue;out(money(net),row('Sociální pojištění',money(soc))+row('Zdravotní pojištění',money(health))+row('Záloha na daň po slevě',money(taxDue)));});
+}
