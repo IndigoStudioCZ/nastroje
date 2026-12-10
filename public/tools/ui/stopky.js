@@ -1,0 +1,7 @@
+// stopky: uživatelské rozhraní nástroje (výpočty postupně do core/stopky/logic.js)
+import { root, panel } from '../kit.js';
+
+export default function stopwatch() {
+  root.innerHTML=panel(`<div class="display" id="watch" role="timer">00:00.00</div><div class="actions"><button class="button" id="toggle">Spustit</button><button class="button secondary" id="lap">Mezičas</button><button class="button secondary" id="reset">Vynulovat</button></div><ol id="laps"></ol>`);
+  let elapsed=0,started=0,running=false;const format=ms=>{let c=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000);return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(c).padStart(2,'0')}`;};const draw=()=>document.querySelector('#watch').textContent=format(elapsed+(running?performance.now()-started:0));document.querySelector('#toggle').onclick=()=>{if(running){elapsed+=performance.now()-started;running=false;}else{started=performance.now();running=true;}document.querySelector('#toggle').textContent=running?'Pozastavit':'Spustit';draw();};document.querySelector('#lap').onclick=()=>{if(running){let li=document.createElement('li');li.textContent=format(elapsed+performance.now()-started);document.querySelector('#laps').prepend(li);}};document.querySelector('#reset').onclick=()=>{running=false;elapsed=0;document.querySelector('#toggle').textContent='Spustit';document.querySelector('#laps').replaceChildren();draw();};setInterval(draw,50);
+}

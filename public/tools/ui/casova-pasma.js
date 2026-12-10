@@ -1,0 +1,8 @@
+// casova-pasma: uživatelské rozhraní nástroje (výpočty postupně do core/casova-pasma/logic.js)
+import { root, val, field, select, panel, result, updateOnInput, today } from '../kit.js';
+
+export default function timeZones() {
+  const zones=[['Europe/Prague','Praha'],['Europe/London','Londýn'],['America/New_York','New York'],['America/Los_Angeles','Los Angeles'],['Asia/Tokyo','Tokio'],['Asia/Dubai','Dubaj'],['Australia/Sydney','Sydney'],['UTC','UTC']];
+  root.innerHTML=panel(`${select('zone','Město',zones)}<div id="time" class="result"></div><div class="grid" style="margin-top:1rem">${field('date','Vybraný den',today(),'date')}${field('clock','Čas v Praze','12:00','time')}</div><div id="other" class="result"></div>`);
+  const update=()=>{let zone=val('zone'),d=new Date();document.querySelector('#time').innerHTML=`<strong>${new Intl.DateTimeFormat('cs-CZ',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d)}</strong><small>${new Intl.DateTimeFormat('cs-CZ',{timeZone:zone,dateStyle:'full'}).format(d)}</small>`;let asUtc=Date.parse(`${val('date')}T${val('clock')}:00Z`);if(!Number.isFinite(asUtc))return;let offsetText=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Prague',timeZoneName:'shortOffset'}).formatToParts(new Date(asUtc)).find(p=>p.type==='timeZoneName')?.value||'GMT+1';let match=offsetText.match(/GMT([+-])(\d+)(?::(\d+))?/),offset=match?(match[1]==='-'?-1:1)*(Number(match[2])*60+Number(match[3]||0)):0;let instant=new Date(asUtc-offset*60000);document.querySelector('#other').innerHTML=`<small>Ve vybraném pásmu v uvedený okamžik</small><strong>${new Intl.DateTimeFormat('cs-CZ',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(instant)}</strong>`;};updateOnInput(update);setInterval(update,1000);
+}

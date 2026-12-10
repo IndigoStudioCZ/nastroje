@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { unstable_startWorker } from "wrangler";
-import { PWA_TOOLS, TOOLS, TOOL_CATALOG } from "../src/tools-data.js";
+import { APP_SHORTCUTS, TOOL_FILES, TOOLS, TOOL_CATALOG } from "../src/tools-data.js";
 
 const DIRECTORY = "ceska-republika";
 const DOMAIN = "indigostudio.cz";
@@ -33,13 +33,33 @@ for (const slug of slugs) {
 // ----- 2. Syntaxe našich skriptů (knihovny třetích stran se nekontrolují) -----
 const ours = [
   ...readdirSync(new URL("../src/", import.meta.url)).filter(name => name.endsWith(".js")).map(name => `src/${name}`),
-  "public/tools/app.js", "public/tools/exif.js", "public/ceska-republika/app.js", "public/tools/core/manifest.js",
+  "public/tools/app.js", "public/tools/kit.js", "public/tools/exif.js", "public/ceska-republika/app.js", "public/tools/core/manifest.js",
+  ...readdirSync(new URL("../public/tools/ui/", import.meta.url)).filter(name => name.endsWith(".js")).map(name => `public/tools/ui/${name}`),
   ...readdirSync(new URL("../public/tools/core/", import.meta.url), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => `public/tools/core/${entry.name}/logic.js`),
   ...readdirSync(new URL("../scripts/", import.meta.url)).filter(name => name.endsWith(".mjs")).map(name => `scripts/${name}`),
 ];
 for (const file of ours) {
   const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
   if (result.status !== 0) fail(`${file}: ${result.stderr.trim().split("\n").slice(0, 4).join(" ")}`);
+}
+
+// ----- 2b. Každý nástroj má rozhraní a service worker zná všechny jeho soubory -----
+// Projde importy ui/<slug>.js (i dynamické), cesty /tools/… v kódu a manifest z toolState('<id>').
+const SHARED_FILES = new Set(["/tools/app.js", "/tools/kit.js", "/tools/core/manifest.js", "/tools/qr.js"]);
+function needs(file, seen = new Set()) {
+  if (seen.has(file)) return seen;
+  seen.add(file);
+  const code = readFileSync(new URL(`../public${file}`, import.meta.url), "utf8");
+  for (const [, spec] of code.matchAll(/(?:from\s*|import\(\s*)['"](\.{1,2}\/[^'"]+)['"]/g)) needs(new URL(spec, `https://x${file}`).pathname, seen);
+  for (const [, path] of code.matchAll(/['"`](\/tools\/(?:data|core)\/[^'"`$]+)['"`]/g)) seen.add(path);
+  for (const [, id] of code.matchAll(/toolState\(\s*['"]([a-z0-9-]+)['"]/g)) seen.add(`/tools/core/${id}/manifest.json`);
+  return seen;
+}
+for (const [slug] of TOOLS) {
+  const ui = `/tools/ui/${slug}.js`;
+  if (!existsSync(new URL(`../public${ui}`, import.meta.url))) { fail(`chybí rozhraní nástroje public${ui}`); continue; }
+  const listed = new Set([ui, ...(TOOL_FILES[slug] || [])]);
+  for (const file of needs(ui)) if (!SHARED_FILES.has(file) && !listed.has(file)) fail(`${slug}: ${file} chybí v TOOL_FILES (src/tools-data.js), offline by nástroj nefungoval`);
 }
 
 // ----- 3. Lokální Worker na každé subdoméně -----
@@ -73,6 +93,19 @@ for (const slug of slugs) {
       const cards = html.match(/class="catalog-card"/g)?.length ?? 0;
       if (cards !== catalog.length) fail(`${host}/: přehled má ${cards} karet, katalog ${catalog.length}`);
     }
+    if (slug === DIRECTORY) return;
+    // aplikace (PWA): manifest a service worker, který ukládá jen existující soubory
+    if (!html.includes('<link rel="manifest" href="/manifest.webmanifest">')) fail(`${host}/: chybí odkaz na manifest aplikace`);
+    const manifest = await (await get("/manifest.webmanifest")).json();
+    if (manifest.start_url !== "/" || manifest.icons?.length !== 3) fail(`${host}/manifest.webmanifest: neúplný manifest`);
+    const sw = await get("/sw.js");
+    const code = await sw.text();
+    if (sw.status !== 200 || !code.includes(`/tools/ui/${slug}.js`)) fail(`${host}/sw.js: stav ${sw.status} nebo chybí rozhraní nástroje`);
+    for (const file of JSON.parse(code.match(/const ASSETS = (\[.*\]);/)[1])) {
+      const asset = await get(file);
+      if (asset.status !== 200) fail(`${host}${file}: service worker ukládá soubor, který neexistuje (stav ${asset.status})`);
+      await asset.arrayBuffer();
+    }
   });
 }
 
@@ -95,39 +128,23 @@ await withHost(`kalkulacka.${DOMAIN}`, async get => {
   await expect("/", 200, res => res.headers.get("x-frame-options") === "DENY", " nebo chybí X-Frame-Options");
   await expect("/tools/core/dph/logic.js", 200);
   await expect("/tools/data/cz-dph.json", 200);
-  await expect("/manifest.webmanifest", 404);
-  await expect("/sw.js", 404);
+  await expect("/tools/kit.js", 200);
+  await expect("/tools/ui/kalkulacka.js", 200);
   await expect("/api/mereni", 405);
 });
 
-// Prototyp etapy 1: nástroje s PWA a přehled jako aplikace (varianta A: nástroje i pod přehledem).
-for (const slug of PWA_TOOLS) {
-  await withHost(`${slug}.${DOMAIN}`, async get => {
-    const page = await (await get("/")).text();
-    if (!page.includes('<link rel="manifest" href="/manifest.webmanifest">')) fail(`${slug}.${DOMAIN}/: chybí odkaz na manifest aplikace`);
-    const manifest = await (await get("/manifest.webmanifest")).json();
-    if (manifest.start_url !== "/" || manifest.icons?.length !== 3) fail(`${slug}.${DOMAIN}/manifest.webmanifest: neúplný manifest`);
-    const sw = await get("/sw.js");
-    const code = await sw.text();
-    if (sw.status !== 200 || !code.includes(`/tools/core/${slug}/logic.js`)) fail(`${slug}.${DOMAIN}/sw.js: stav ${sw.status} nebo chybí logika nástroje`);
-    for (const file of JSON.parse(code.match(/const ASSETS = (\[.*\]);/)[1])) {
-      const res = await get(file);
-      if (res.status !== 200) fail(`${slug}.${DOMAIN}${file}: service worker ukládá soubor, který neexistuje (stav ${res.status})`);
-      await res.arrayBuffer();
-    }
-  });
-}
+// Varianta A: všechny nástroje i pod přehledem, s kanonickou adresou na subdoméně.
 await withHost(`nastroje.${DOMAIN}`, async get => {
-  for (const slug of PWA_TOOLS) {
+  for (const [slug] of TOOLS.filter(([slug]) => slug !== "nastroje")) {
     const res = await get(`/${slug}`);
     const html = await res.text();
     if (res.status !== 200 || !html.includes(`<link rel="canonical" href="https://${slug}.${DOMAIN}/">`) || !html.includes(`data-tool="${slug}"`)) fail(`nastroje.${DOMAIN}/${slug}: stav ${res.status} nebo špatná kanonická adresa`);
   }
-  const other = await get("/kalkulacka");
-  if (other.status !== 404) fail(`nastroje.${DOMAIN}/kalkulacka: nástroj bez PWA nemá být pod přehledem (stav ${other.status})`);
-  await other.arrayBuffer();
+  const unknown = await get("/neexistuje");
+  if (unknown.status !== 404) fail(`nastroje.${DOMAIN}/neexistuje: stav ${unknown.status}`);
+  await unknown.arrayBuffer();
   const manifest = await (await get("/manifest.webmanifest")).json();
-  if (manifest.shortcuts?.length !== PWA_TOOLS.length) fail(`nastroje.${DOMAIN}/manifest.webmanifest: zkratky neodpovídají PWA_TOOLS`);
+  if (manifest.shortcuts?.length !== APP_SHORTCUTS.length) fail(`nastroje.${DOMAIN}/manifest.webmanifest: zkratky neodpovídají APP_SHORTCUTS`);
 });
 await withHost("example.com", async get => {
   const res = await get("/");
