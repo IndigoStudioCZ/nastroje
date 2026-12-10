@@ -40,6 +40,25 @@ jobs:
       - name: Sestavení jako při nasazení
         run: npx wrangler deploy --dry-run
 
+  # Přístupnost všech stránek ve třech jazycích, světle i tmavě (scripts/a11y.mjs, Chrome z runneru).
+  # Jen u pull requestů, stejně jako Swift: main se mění jen přes PR. Nasazení na ní nečeká.
+  a11y:
+    name: Přístupnost
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: WCAG 2.2 AA, co jde ověřit strojově
+        run: npm run a11y
+
   # Nativní logika pro aplikace Apple musí projít stejnými testovacími příklady jako web.
   # Nasazení webu na ní nečeká: Swift balíček zatím nikam nejde.
   # Jen u pull requestů: main se mění jen přes PR, kde stejný kód už prošel.
