@@ -62,6 +62,8 @@ function audit(expectedLang) {
 
   const controls = [...document.querySelectorAll("input:not([type=hidden]), select, textarea")].filter(visible);
   for (const el of controls) if (!name(el)) report("pole bez popisku", el);
+  // i u skrytých částí (např. až po nahrání souboru): <label> kolem <output> a pole patří výstupu, ne poli
+  for (const label of document.querySelectorAll("label")) if (label.control?.tagName === "OUTPUT") report("popisek patří výstupu, ne poli", label);
   for (const el of [...document.querySelectorAll("button, a[href], [role=button], [role=tab]")].filter(visible)) if (!name(el)) report("ovládací prvek bez názvu", el);
   for (const el of [...document.querySelectorAll("img")].filter(visible)) if (!el.hasAttribute("alt")) report("obrázek bez alt", el);
 
@@ -208,12 +210,12 @@ let pages = 0;
 try {
   // Samotest: stránka se schválně vloženými chybami musí neprojít, jinak kontrola nic nehlídá.
   const broken = `<html lang="en"><body style="background:#fff"><h1>A</h1><h1>B</h1><input id="x"><input id="x"><button style="width:10px;height:10px;padding:0;border:0">a</button><button style="width:10px;height:10px;padding:0;border:0">b</button><a href="#x" style="display:inline-block;width:30px;height:30px"></a>
-    <p style="color:#bbb">Faint text</p><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="20" height="20"></body></html>`;
+    <label hidden>Hlasitost <output>5</output><input type="range"></label><p style="color:#bbb">Faint text</p><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="20" height="20"></body></html>`;
   const loadedBroken = chrome.once("Page.loadEventFired");
   await chrome.send("Page.navigate", { url: `data:text/html;charset=utf-8,${encodeURIComponent(broken)}` });
   await loadedBroken;
   const found = (await chrome.send("Runtime.evaluate", { expression: `(${audit})("cs")`, returnByValue: true })).result.value.join("\n");
-  for (const rule of ["jazyk stránky", "nadpis H1", "pole bez popisku", "ovládací prvek bez názvu", "obrázek bez alt", "duplicitní id", "malý ovládací prvek", "nízký kontrast"]) {
+  for (const rule of ["jazyk stránky", "nadpis H1", "pole bez popisku", "ovládací prvek bez názvu", "obrázek bez alt", "duplicitní id", "malý ovládací prvek", "nízký kontrast", "popisek patří výstupu"]) {
     if (!found.includes(rule)) failures.push(`samotest: kontrola „${rule}“ nic nenašla na stránce s chybou`);
   }
 
