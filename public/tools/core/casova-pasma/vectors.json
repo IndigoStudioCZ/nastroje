@@ -1,0 +1,328 @@
+{
+  "tool": "casova-pasma",
+  "note": "Okamžiky (now, instant) v ms od 1970 UTC, posun (offset) v minutách proti UTC. Pevné okamžiky kolem přechodů letního času 2026: EU 29. 3. a 25. 10. v 1:00 UTC, USA 8. 3. a 1. 11. ve 2:00 místního času, Austrálie (Sydney) má v prosinci letní čas. null = neplatné datum nebo čas.",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "Praha v zimě (SEČ, +1 h)",
+      "fn": "clock",
+      "args": [
+        {
+          "zone": "Europe/Prague",
+          "now": 1796904000000
+        }
+      ],
+      "expect": {
+        "date": "2026-12-10",
+        "time": "13:00:00",
+        "offset": 60
+      }
+    },
+    {
+      "name": "Praha v létě (SELČ, +2 h)",
+      "fn": "clock",
+      "args": [
+        {
+          "zone": "Europe/Prague",
+          "now": 1782907200000
+        }
+      ],
+      "expect": {
+        "date": "2026-07-01",
+        "time": "14:00:00",
+        "offset": 120
+      }
+    },
+    {
+      "name": "Sydney v prosinci má letní čas (+11 h)",
+      "fn": "clock",
+      "args": [
+        {
+          "zone": "Australia/Sydney",
+          "now": 1796904000000
+        }
+      ],
+      "expect": {
+        "date": "2026-12-10",
+        "time": "23:00:00",
+        "offset": 660
+      }
+    },
+    {
+      "name": "Los Angeles po americkém přechodu 8. 3. 2026",
+      "fn": "clock",
+      "args": [
+        {
+          "zone": "America/Los_Angeles",
+          "now": 1773144000000
+        }
+      ],
+      "expect": {
+        "date": "2026-03-10",
+        "time": "05:00:00",
+        "offset": -420
+      }
+    },
+    {
+      "name": "New York sekundu před koncem letního času",
+      "fn": "clock",
+      "args": [
+        {
+          "zone": "America/New_York",
+          "now": 1793512799000
+        }
+      ],
+      "expect": {
+        "date": "2026-11-01",
+        "time": "01:59:59",
+        "offset": -240
+      }
+    },
+    {
+      "name": "New York na začátku zimního času (1:00 podruhé)",
+      "fn": "clock",
+      "args": [
+        {
+          "zone": "America/New_York",
+          "now": 1793512800000
+        }
+      ],
+      "expect": {
+        "date": "2026-11-01",
+        "time": "01:00:00",
+        "offset": -300
+      }
+    },
+    {
+      "name": "Tokio: přes půlnoc do nového roku",
+      "fn": "clock",
+      "args": [
+        {
+          "zone": "Asia/Tokyo",
+          "now": 1798729200000
+        }
+      ],
+      "expect": {
+        "date": "2027-01-01",
+        "time": "00:00:00",
+        "offset": 540
+      }
+    },
+    {
+      "name": "Dubaj (+4 h, bez letního času)",
+      "fn": "clock",
+      "args": [
+        {
+          "zone": "Asia/Dubai",
+          "now": 1796904000000
+        }
+      ],
+      "expect": {
+        "date": "2026-12-10",
+        "time": "16:00:00",
+        "offset": 240
+      }
+    },
+    {
+      "name": "UTC nemá posun",
+      "fn": "zoneOffset",
+      "args": [
+        {
+          "zone": "UTC",
+          "now": 1782907200000
+        }
+      ],
+      "expect": 0
+    },
+    {
+      "name": "poledne v Praze v zimě → Tokio",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-12-10",
+          "time": "12:00",
+          "to": "Asia/Tokyo"
+        }
+      ],
+      "expect": {
+        "instant": 1796900400000,
+        "date": "2026-12-10",
+        "time": "20:00:00",
+        "offset": 540
+      }
+    },
+    {
+      "name": "poledne v Praze v létě → New York",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-07-01",
+          "time": "12:00",
+          "to": "America/New_York"
+        }
+      ],
+      "expect": {
+        "instant": 1782900000000,
+        "date": "2026-07-01",
+        "time": "06:00:00",
+        "offset": -240
+      }
+    },
+    {
+      "name": "USA už má letní čas, Evropa ještě ne (rozdíl 5 h)",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-03-20",
+          "time": "12:00",
+          "to": "America/New_York"
+        }
+      ],
+      "expect": {
+        "instant": 1774004400000,
+        "date": "2026-03-20",
+        "time": "07:00:00",
+        "offset": -240
+      }
+    },
+    {
+      "name": "Silvestr v Praze → Sydney už je nový rok",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-12-31",
+          "time": "23:00",
+          "to": "Australia/Sydney"
+        }
+      ],
+      "expect": {
+        "instant": 1798754400000,
+        "date": "2027-01-01",
+        "time": "09:00:00",
+        "offset": 660
+      }
+    },
+    {
+      "name": "den přechodu na letní čas, 1:30 ještě zimní",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-03-29",
+          "time": "01:30",
+          "to": "UTC"
+        }
+      ],
+      "expect": {
+        "instant": 1774744200000,
+        "date": "2026-03-29",
+        "time": "00:30:00",
+        "offset": 0
+      }
+    },
+    {
+      "name": "neexistující 2:30 při přechodu na letní čas = 3:30 SELČ",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-03-29",
+          "time": "02:30",
+          "to": "UTC"
+        }
+      ],
+      "expect": {
+        "instant": 1774747800000,
+        "date": "2026-03-29",
+        "time": "01:30:00",
+        "offset": 0
+      }
+    },
+    {
+      "name": "den přechodu na zimní čas, 1:30 ještě letní",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-10-25",
+          "time": "01:30",
+          "to": "UTC"
+        }
+      ],
+      "expect": {
+        "instant": 1792884600000,
+        "date": "2026-10-24",
+        "time": "23:30:00",
+        "offset": 0
+      }
+    },
+    {
+      "name": "dvakrát opakovaná 2:30 při přechodu na zimní čas = první (letní)",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-10-25",
+          "time": "02:30",
+          "to": "UTC"
+        }
+      ],
+      "expect": {
+        "instant": 1792888200000,
+        "date": "2026-10-25",
+        "time": "00:30:00",
+        "offset": 0
+      }
+    },
+    {
+      "name": "z Londýna do Dubaje",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-12-10",
+          "time": "09:00",
+          "from": "Europe/London",
+          "to": "Asia/Dubai"
+        }
+      ],
+      "expect": {
+        "instant": 1796893200000,
+        "date": "2026-12-10",
+        "time": "13:00:00",
+        "offset": 240
+      }
+    },
+    {
+      "name": "neexistující datum 30. 2.",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-02-30",
+          "time": "12:00",
+          "to": "UTC"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "prázdný čas",
+      "fn": "convert",
+      "args": [
+        {
+          "date": "2026-12-10",
+          "time": "",
+          "to": "UTC"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "čas 24:00 neplatí",
+      "fn": "toInstant",
+      "args": [
+        {
+          "date": "2026-12-10",
+          "time": "24:00",
+          "zone": "Europe/Prague"
+        }
+      ],
+      "expect": null
+    }
+  ]
+}

@@ -2,6 +2,9 @@
 // (tak je ECB vydává), převod mezi dvěma měnami jde přes euro. Čisté funkce bez DOM a sítě:
 // kurzy dodá volající (Worker /api/kurzy, uložená kopie v zařízení), testy ve vectors.json.
 
+// Měny, které nástroj nabízí, v pořadí nabídky (kurz musí být v datech ECB, jinak se nenabízí).
+export const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN', 'CHF', 'HUF', 'JPY', 'SEK', 'NOK', 'DKK'];
+
 const DAY = 86400000;
 const dayNumber = iso => Math.round(Date.parse(`${iso}T12:00:00Z`) / DAY);
 

@@ -1,0 +1,29 @@
+{
+  "slug": "prevody-jednotek",
+  "version": 1,
+  "title": "Převody jednotek",
+  "description": "Délka, hmotnost, objem, plocha a teplota.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "kind": { "type": "string", "title": "Veličina", "enum": ["length", "mass", "area", "volume", "speed", "temperature"], "default": "length", "x-param": "velicina", "x-labels": { "length": "Délka", "mass": "Hmotnost", "area": "Plocha", "volume": "Objem", "speed": "Rychlost", "temperature": "Teplota" } },
+      "value": { "type": "number", "title": "Hodnota", "default": 1, "x-param": "hodnota" },
+      "from": { "type": "string", "title": "Z jednotky", "enum": ["mm", "cm", "m", "km", "in", "ft", "mi", "mg", "g", "kg", "t", "lb", "cm2", "m2", "km2", "ha", "ft2", "ml", "l", "m3", "gal", "mps", "kmh", "mph", "C", "F", "K"], "default": "mm", "x-param": "z", "x-note": "Jednotka musí patřit k veličině, jinak platí první jednotka veličiny." },
+      "to": { "type": "string", "title": "Na jednotku", "enum": ["mm", "cm", "m", "km", "in", "ft", "mi", "mg", "g", "kg", "t", "lb", "cm2", "m2", "km2", "ha", "ft2", "ml", "l", "m3", "gal", "mps", "kmh", "mph", "C", "F", "K"], "default": "cm", "x-param": "na", "x-note": "Jednotka musí patřit k veličině, jinak platí druhá jednotka veličiny." }
+    },
+    "required": ["kind", "value", "from", "to"]
+  },
+  "outputs": {
+    "type": ["number", "null"],
+    "title": "Hodnota v cílové jednotce (null, když jednotka k veličině nepatří)"
+  },
+  "actions": [
+    { "id": "convert", "function": "convert", "title": "Převést hodnotu", "input": "inputs", "output": "outputs" },
+    { "id": "units", "function": "unitsOf", "title": "Jednotky veličiny", "input": "kind", "output": "seznam id jednotek" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "presets"
+}
