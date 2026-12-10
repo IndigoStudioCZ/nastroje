@@ -4,9 +4,6 @@ import { root, nf, num, val, out, row, field, panel, result, updateOnInput, toda
 import { calculate } from '../core/datum/logic.js';
 
 // Tvar podle čísla (1 den / 2 dny / 5 dní): klíče <key>_one|few|many|other v texts.json.
-// Místní pomocník; kandidát do kit.js, až ho bude potřebovat víc nástrojů.
-const pluralRules = new Intl.PluralRules(locale);
-const plural = (t, key, n) => t(`${key}_${pluralRules.select(n)}`, { n: nf.format(n) });
 
 const resolve = value => (value === 'today' ? today() : value);
 const relative = value => (value === today() ? 'today' : value);
@@ -30,7 +27,7 @@ export default async function dateTool() {
     if (!outcome) return out(t('pick'));
     const shifted = outcome.shifted ? longDate.format(new Date(`${outcome.shifted}T12:00:00Z`)) : t('outOfRange');
     out(
-      plural(t, 'days', Math.abs(outcome.days)),
+      t.plural('days', Math.abs(outcome.days)),
       row(t('difference'), t(outcome.relation)) + row(t('shifted'), shifted),
     );
   });

@@ -5,9 +5,6 @@ import { root, nf, val, out, field, panel, result, updateOnInput, today, locale,
 import { workingDays } from '../core/pracovni-dny/logic.js';
 
 // Tvar podle čísla (1 pracovní den / 2 pracovní dny / 5 pracovních dnů): klíče <key>_one|few|many|other.
-// Místní pomocník; kandidát do kit.js, až ho bude potřebovat víc nástrojů.
-const pluralRules = new Intl.PluralRules(locale);
-const plural = (t, key, n) => t(`${key}_${pluralRules.select(n)}`, { n: nf.format(n) });
 
 const resolve = value => (value === 'today' ? today() : value);
 const relative = value => (value === today() ? 'today' : value);
@@ -34,7 +31,7 @@ export default async function workdays() {
     const input = { start: val('start'), end: val('end'), holidays };
     save({ start: relative(input.start), end: relative(input.end), holidays: holidays ? 1 : 0 });
     const outcome = workingDays(input, data);
-    out(outcome.error ? t(outcome.error) : plural(t, 'count', outcome.count));
+    out(outcome.error ? t(outcome.error) : t.plural('count', outcome.count));
   });
   memoryNote('nastroje:pracovni-dny');
 }

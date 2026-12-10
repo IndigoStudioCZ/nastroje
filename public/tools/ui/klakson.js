@@ -118,7 +118,6 @@ function playHorn(h, semitones) {
 
 export default async function horns() {
   const [{ state, save }, t] = await Promise.all([toolState('klakson'), texts('klakson')]);
-  const plural = new Intl.PluralRules(locale);
 
   const buttons = HORNS.map(h =>
     `<button type="button" class="horn" data-horn="${h.id}">` +
@@ -128,9 +127,9 @@ export default async function horns() {
   root.innerHTML = panel(
     `<div class="horns" role="group" aria-label="${t('horns')}">${buttons.join('')}</div>` +
     `<div class="grid" style="margin-top:1.2rem">` +
-      `<label class="field"><span>${t('volume')} <output id="volume-value"></output></span>` +
+      `<label class="field" for="volume"><span>${t('volume')} <output id="volume-value"></output></span>` +
         `<input id="volume" type="range" min="0" max="100" value="${state.volume}"></label>` +
-      `<label class="field"><span>${t('pitch')} <output id="pitch-value"></output></span>` +
+      `<label class="field" for="pitch"><span>${t('pitch')} <output id="pitch-value"></output></span>` +
         `<input id="pitch" type="range" min="-7" max="7" step="1" value="${state.pitch}"></label>` +
     `</div>` +
     `<div class="actions"><label><input id="echo" type="checkbox"${state.echo ? ' checked' : ''}> ${t('echo')}</label></div>`,
@@ -147,7 +146,7 @@ export default async function horns() {
     state.echo = document.querySelector('#echo').checked ? 1 : 0;
     const { sign, semitones } = pitchParts(state.pitch);
     document.querySelector('#volume-value').textContent = t('volumeValue', { n: nf.format(state.volume) });
-    document.querySelector('#pitch-value').textContent = sign + t(`semitones.${plural.select(semitones)}`, { n: nf.format(semitones) });
+    document.querySelector('#pitch-value').textContent = sign + t.plural('semitones', semitones);
     applyAudio();
     save(state);
   };

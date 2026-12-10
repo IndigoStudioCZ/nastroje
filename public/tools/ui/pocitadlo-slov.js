@@ -6,8 +6,6 @@ import { count } from '../core/pocitadlo-slov/logic.js';
 
 export default async function wordCounter() {
   const t = await texts('pocitadlo-slov');
-  // 1 slovo, 2 slova, 5 slov: tvar podle pravidel jazyka stránky
-  const plural = new Intl.PluralRules(locale);
 
   root.innerHTML = panel(
     `<label class="field"><span>${t('text')}</span><textarea id="text" placeholder="${t('placeholder')}"></textarea></label>${result()}`,
@@ -16,7 +14,7 @@ export default async function wordCounter() {
   updateOnInput(() => {
     const { words, characters, charactersNoSpaces, sentences, readingMinutes } = count(val('text'));
     out(
-      t(`words_${plural.select(words)}`, { n: nf.format(words) }),
+      t.plural('words', words),
       row(t('characters'), nf.format(characters)) +
         row(t('charactersNoSpaces'), nf.format(charactersNoSpaces)) +
         row(t('sentences'), nf.format(sentences)) +

@@ -36,5 +36,5 @@ document.addEventListener('click', e => {
   document.cookie = `lang=${link.getAttribute('hreflang')}; Path=/; Max-Age=31536000; SameSite=Lax${domain}${location.protocol === 'https:' ? '; Secure' : ''}`;
 });
 
-const fail = error => { console.error(error); root.innerHTML = panel(`<p>${common('failed')}</p>`); };
+const fail = error => { console.error(error); root.dataset.failed = ''; root.innerHTML = panel(`<p>${common('failed')}</p>`); };
 import(`./ui/${slug}.js`).then(module => module.default()).catch(fail);
