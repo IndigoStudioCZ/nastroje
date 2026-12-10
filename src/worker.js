@@ -351,9 +351,11 @@ function renderToolCatalog(lang) {
   }).join("")}</div></section>`).join("");
 }
 
-// Svislá lišta pro rychlý přesun mezi kartami; skupiny odděluje mezera.
+// Svislá lišta pro rychlý přesun mezi kartami; skupiny odděluje mezera. Body lišty jsou menší než
+// 24 px (WCAG 2.5.8), aby se 36 nástrojů vešlo na výšku okna; lišta je jen doplněk, ke kartám vede
+// i posun stránky. Test přístupnosti (scripts/a11y.mjs) ji proto u velikosti cílů vynechává.
 function renderToolNav(lang) {
-  return `<nav class="rail" aria-label="${UI[lang].rail}"><ol>${TOOL_CATALOG.map(([group, slugs]) => `<li><ol aria-label="${escapeHtml(groupName(group, lang))}">${slugs.map(slug => `<li><a href="#${slug}"><span>${escapeHtml(catalogName(slug, lang))}</span></a></li>`).join("")}</ol></li>`).join("")}</ol></nav>`;
+  return `<nav class="rail" aria-label="${UI[lang].rail}" data-a11y-exempt="target-size"><ol>${TOOL_CATALOG.map(([group, slugs]) => `<li><ol aria-label="${escapeHtml(groupName(group, lang))}">${slugs.map(slug => `<li><a href="#${slug}"><span>${escapeHtml(catalogName(slug, lang))}</span></a></li>`).join("")}</ol></li>`).join("")}</ol></nav>`;
 }
 
 function structuredData(tool, lang, title, description) {

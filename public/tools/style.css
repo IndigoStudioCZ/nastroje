@@ -98,3 +98,5 @@ html:has(>body.embed){scrollbar-width:none}
 /* přepínač jazyka v horní liště: tři krátké odkazy, aktuální jazyk zvýrazněný */
 .topbar-links{display:flex;align-items:center;gap:1.1rem}.lang-switch{display:flex;gap:.15rem;font-size:.84rem}.lang-switch a{color:var(--muted);text-decoration:none;padding:.35rem .4rem;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}.lang-switch a:hover{color:var(--accent)}.lang-switch a[aria-current]{color:var(--ink);font-weight:700}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* odkaz na přehled v horní liště: cíl aspoň 44 px na výšku (WCAG 2.5.8 žádá 24 px) */
+.all-tools{display:inline-flex;align-items:center;min-height:44px}
