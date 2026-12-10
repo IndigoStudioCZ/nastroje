@@ -1,6 +1,6 @@
 // Stránka nástroje nebo přehledu: načte rozhraní nástroje z ui/<slug>.js (každý nástroj zvlášť,
 // aby se nenačítal kód ostatních) a stará se o náhled v přehledu, instalaci a měření.
-import { slug, root, embedded, panel } from './kit.js';
+import { slug, root, embedded, panel, lang, common } from './kit.js';
 
 // Náhled v iframe hlásí rozcestníku výšku obsahu, karta pak roste bez posuvníku.
 const HUB_ORIGIN = 'https://nastroje.indigostudio.cz';
@@ -12,7 +12,8 @@ if (TOOL_PAGE) {
 
 // Instalace jako aplikace: stránky s manifestem (přehled a nástroje s PWA) registrují service worker.
 if (!embedded && 'serviceWorker' in navigator && document.querySelector('link[rel="manifest"]')) {
-  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  // service worker si předem uloží stránky v jazyce, ve kterém se aplikace používá
+  addEventListener('load', () => navigator.serviceWorker.register(`/sw.js?lang=${lang}`).catch(() => {}));
 }
 
 // Měření bez cookies a identifikátoru (src/mereni.js): jen „nástroj se použil“ a „otevřeno jako aplikace“.
@@ -26,5 +27,14 @@ const markUse = () => { if (used) return; used = true; beacon([{ t: 'use', k: co
 root.addEventListener('input', markUse, true);
 root.addEventListener('click', e => { if (e.target.closest('button, select, a, input')) markUse(); }, true);
 
-const fail = error => { console.error(error); root.innerHTML = panel('<p>Nástroj se nepodařilo spustit. Obnovte prosím stránku.</p>'); };
+// Volba jazyka z přepínače platí pro všechny nástroje i web studia (cookie lang pro celou doménu
+// indigostudio.cz). Technicky nezbytná cookie = uživatelem zvolené nastavení, bez souhlasu.
+document.addEventListener('click', e => {
+  const link = e.target instanceof Element ? e.target.closest('.lang-switch a[hreflang]') : null;
+  if (!link) return;
+  const domain = location.hostname.endsWith('indigostudio.cz') ? '; Domain=indigostudio.cz' : '';
+  document.cookie = `lang=${link.getAttribute('hreflang')}; Path=/; Max-Age=31536000; SameSite=Lax${domain}${location.protocol === 'https:' ? '; Secure' : ''}`;
+});
+
+const fail = error => { console.error(error); root.innerHTML = panel(`<p>${common('failed')}</p>`); };
 import(`./ui/${slug}.js`).then(module => module.default()).catch(fail);

@@ -1,0 +1,35 @@
+{
+  "cs": {
+    "amount": "Částka",
+    "rate": "Sazba DPH",
+    "add": "Přičíst DPH",
+    "remove": "Odečíst DPH",
+    "base": "Základ",
+    "vat": "DPH",
+    "total": "Celkem s DPH",
+    "note": "Sazby pro ČR platné od {date}. Ověřte, která sazba se vztahuje k vašemu zboží nebo službě.",
+    "source": "Zdroj: Finanční správa"
+  },
+  "en": {
+    "amount": "Amount",
+    "rate": "VAT rate",
+    "add": "Add VAT",
+    "remove": "Remove VAT",
+    "base": "Net amount",
+    "vat": "VAT",
+    "total": "Total incl. VAT",
+    "note": "Czech VAT rates valid from {date}. Check which rate applies to your goods or service.",
+    "source": "Source: Czech Financial Administration"
+  },
+  "vi": {
+    "amount": "Số tiền",
+    "rate": "Thuế suất GTGT",
+    "add": "Cộng thuế GTGT",
+    "remove": "Trừ thuế GTGT",
+    "base": "Giá chưa thuế",
+    "vat": "Thuế GTGT",
+    "total": "Tổng cộng gồm thuế GTGT",
+    "note": "Thuế suất GTGT tại Séc áp dụng từ {date}. Quý khách vui lòng kiểm tra thuế suất áp dụng cho hàng hóa hoặc dịch vụ của mình.",
+    "source": "Nguồn: Cơ quan Tài chính Séc"
+  }
+}

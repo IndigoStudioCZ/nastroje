@@ -5,8 +5,12 @@ export const slug = document.body.dataset.tool;
 export const root = document.querySelector('#tool');
 export const title = document.querySelector('#title');
 export const description = document.querySelector('#description');
-export const nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 });
-export const money = n => `${nf.format(n)} Kč`;
+// Jazyk stránky (cs, en, vi) určuje Worker podle adresy (/en/, /vi/), formáty čísel a dat podle něj.
+export const lang = ['en', 'vi'].includes(document.documentElement.lang) ? document.documentElement.lang : 'cs';
+export const locale = { cs: 'cs-CZ', en: 'en-US', vi: 'vi-VN' }[lang];
+export const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+// koruny: česky „1 210 Kč“, v ostatních jazycích podle zvyklostí jazyka (CZK 1,210 / 1.210 CZK)
+export const money = n => lang === 'cs' ? `${nf.format(n)} Kč` : new Intl.NumberFormat(locale, { style: 'currency', currency: 'CZK', currencyDisplay: 'code', maximumFractionDigits: 2 }).format(n);
 export const num = id => Number(document.getElementById(id)?.value || 0);
 export const val = id => document.getElementById(id)?.value || '';
 export const out = (value, detail = '') => { const e = document.querySelector('#result'); if (e) e.innerHTML = `<strong>${value}</strong>${detail ? `<div class="breakdown">${detail}</div>` : ''}`; };
@@ -51,7 +55,25 @@ export function memoryNote(...keys) {
   if (embedded) return;
   const note = document.createElement('p');
   note.className = 'hint';
-  note.innerHTML = `Zadání si pamatuje jen tento prohlížeč a nikam se neposílá. <a href="${location.pathname}" data-forget>Zapomenout</a>`;
+  note.innerHTML = `${common('memory')} <a href="${location.pathname}" data-forget>${common('forget')}</a>`;
   note.querySelector('[data-forget]').addEventListener('click', () => { keys.forEach(key => { try { localStorage.removeItem(key); } catch {} }); });
   root.append(note);
+}
+
+// ----- Překlady -----
+// Společné texty stránek nástrojů. Texty jednoho nástroje jsou v core/<slug>/texts.json
+// ve tvaru { "cs": { "klíč": "text" }, "en": {…}, "vi": {…} }; chybějící překlad spadne na češtinu.
+const COMMON = {
+  cs: { failed: 'Nástroj se nepodařilo spustit. Obnovte prosím stránku.', memory: 'Zadání si pamatuje jen tento prohlížeč a nikam se neposílá.', forget: 'Zapomenout' },
+  en: { failed: 'The tool could not start. Please reload the page.', memory: 'Your input is remembered only in this browser and is never sent anywhere.', forget: 'Forget' },
+  vi: { failed: 'Không thể khởi động công cụ. Quý khách vui lòng tải lại trang.', memory: 'Dữ liệu nhập chỉ được lưu trong trình duyệt này và không được gửi đi đâu.', forget: 'Xóa' },
+};
+const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (match, key) => (key in vars ? vars[key] : match));
+export const common = (key, vars = {}) => fill(COMMON[lang][key] ?? COMMON.cs[key] ?? key, vars);
+
+// t = await texts(<slug>); t('add') → text v jazyce stránky; t('count', { n: 3 }) doplní {n}.
+export async function texts(id) {
+  const all = await loadJson(`/tools/core/${id}/texts.json`);
+  const own = all[lang] || {}, base = all.cs || {};
+  return (key, vars = {}) => fill(own[key] ?? base[key] ?? key, vars);
 }

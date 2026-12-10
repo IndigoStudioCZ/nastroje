@@ -63,7 +63,7 @@ export const APP_SHORTCUTS = ["kalkulacka", "dph", "casovac", "prevody-men"];
 // referenční data a knihovny. Service worker je ukládá předem, aby nástroj fungoval offline hned
 // po instalaci. Úplnost hlídá scripts/check.mjs podle importů v ui/<slug>.js.
 export const TOOL_FILES = {
-  dph: ["/tools/core/dph/logic.js", "/tools/core/dph/manifest.json", "/tools/data/cz-dph.json"],
+  dph: ["/tools/core/dph/logic.js", "/tools/core/dph/manifest.json", "/tools/core/dph/texts.json", "/tools/data/cz-dph.json"],
   casovac: ["/tools/core/casovac/logic.js", "/tools/core/casovac/manifest.json"],
   "prevody-men": ["/tools/core/prevody-men/logic.js", "/tools/core/prevody-men/manifest.json"],
   barvy: ["/tools/core/barvy/logic.js", "/tools/core/kontrast/logic.js"],
@@ -71,3 +71,69 @@ export const TOOL_FILES = {
   exif: ["/tools/exif.js"],
   "prevod-formatu": ["/tools/js-yaml.js"],
 };
+
+// Jazykové verze: čeština na kořeni, angličtina pod /en/, vietnamština pod /vi/ (stejně jako web studia).
+export const LANGS = ["cs", "en", "vi"];
+export const LOCALES = { cs: "cs_CZ", en: "en_US", vi: "vi_VN" };
+
+// Názvy a popisy nástrojů v angličtině a vietnamštině (čeština je v TOOLS). Vietnamsky formálně.
+export const TOOL_I18N = {
+  nastroje: { en: ["Online tools", "Practical Indigo Studio tools in one place."], vi: ["Công cụ trực tuyến", "Các công cụ hữu ích của Indigo Studio tại một nơi."] },
+  kalkulacka: { en: ["Calculator", "Quick calculations right in your browser."], vi: ["Máy tính", "Tính toán nhanh ngay trên trình duyệt."] },
+  procenta: { en: ["Percentages", "Work out percentages, changes and shares."], vi: ["Phần trăm", "Tính phần trăm, mức thay đổi và tỷ lệ."] },
+  trojclenka: { en: ["Rule of three", "Direct and inverse proportion in seconds."], vi: ["Quy tắc tam suất", "Tỷ lệ thuận và tỷ lệ nghịch trong vài giây."] },
+  dph: { en: ["Czech VAT", "Add or remove Czech VAT."], vi: ["Thuế GTGT Séc", "Cộng hoặc trừ thuế GTGT của Séc."] },
+  spropitne: { en: ["Tip", "Split the bill and work out the tip."], vi: ["Tiền boa", "Chia hóa đơn và tính tiền boa."] },
+  "prevody-jednotek": { en: ["Unit converter", "Length, weight, volume, area and temperature."], vi: ["Đổi đơn vị", "Chiều dài, khối lượng, thể tích, diện tích và nhiệt độ."] },
+  "prevody-men": { en: ["Currency converter", "Indicative conversions using ECB reference rates."], vi: ["Đổi tiền tệ", "Quy đổi tham khảo theo tỷ giá tham chiếu của ECB."] },
+  "casova-pasma": { en: ["Time zones", "See the time in cities around the world."], vi: ["Múi giờ", "Xem giờ tại các thành phố trên thế giới."] },
+  "velikosti-obleceni": { en: ["Clothing sizes", "Indicative conversion of common sizes."], vi: ["Cỡ quần áo", "Quy đổi tham khảo các cỡ thông dụng."] },
+  "cista-mzda": { en: ["Czech net salary", "Indicative Czech net salary for 2026."], vi: ["Lương thực nhận tại Séc", "Ước tính lương thực nhận tại Séc năm 2026."] },
+  "hodinova-sazba": { en: ["Hourly rate", "Turn a monthly target into an hourly rate."], vi: ["Đơn giá theo giờ", "Quy đổi mục tiêu thu nhập tháng thành đơn giá theo giờ."] },
+  fakturace: { en: ["Invoice", "A simple invoice to print or save as PDF."], vi: ["Hóa đơn", "Hóa đơn đơn giản để in hoặc lưu thành PDF."] },
+  uroky: { en: ["Interest", "Simple and compound interest."], vi: ["Lãi suất", "Tính lãi đơn và lãi kép."] },
+  splatky: { en: ["Loan payments", "Indicative monthly loan payment."], vi: ["Trả góp", "Ước tính khoản trả góp hằng tháng."] },
+  kalendar: { en: ["Calendar", "A clear monthly calendar."], vi: ["Lịch", "Lịch tháng rõ ràng."] },
+  datum: { en: ["Dates", "Difference between dates and adding days."], vi: ["Ngày tháng", "Khoảng cách giữa hai ngày và cộng thêm ngày."] },
+  "pracovni-dny": { en: ["Czech working days", "Working days between two dates in the Czech Republic."], vi: ["Ngày làm việc tại Séc", "Số ngày làm việc giữa hai ngày tại Cộng hòa Séc."] },
+  odpocet: { en: ["Countdown", "Count down to a chosen day and time."], vi: ["Đếm ngược", "Đếm ngược đến ngày giờ đã chọn."] },
+  stopky: { en: ["Stopwatch", "A simple stopwatch with laps."], vi: ["Đồng hồ bấm giờ", "Đồng hồ bấm giờ đơn giản có ghi vòng."] },
+  casovac: { en: ["Timer", "Count down a set time with an alert."], vi: ["Hẹn giờ", "Đếm ngược khoảng thời gian đã đặt kèm thông báo."] },
+  "pocitadlo-slov": { en: ["Word counter", "Words, characters, sentences and reading time."], vi: ["Đếm từ", "Số từ, ký tự, câu và thời gian đọc ước tính."] },
+  "formatovani-textu": { en: ["Text formatting", "Change letter case, spaces and lines."], vi: ["Định dạng văn bản", "Đổi chữ hoa thường, khoảng trắng và dòng."] },
+  "qr-kod": { en: ["QR code", "Create a QR code for a link or short text."], vi: ["Mã QR", "Tạo mã QR cho liên kết hoặc văn bản ngắn."] },
+  "generator-hesel": { en: ["Password generator", "Strong passwords created on your device."], vi: ["Tạo mật khẩu", "Mật khẩu mạnh được tạo ngay trên thiết bị của Quý khách."] },
+  barvy: { en: ["Colors", "Colors, shades and HEX, RGB and HSL codes."], vi: ["Màu sắc", "Màu, sắc độ và mã HEX, RGB, HSL."] },
+  kontrast: { en: ["Contrast", "Compare the legibility of two colors against WCAG."], vi: ["Độ tương phản", "So sánh độ dễ đọc của hai màu theo WCAG."] },
+  "rozmery-obrazku": { en: ["Image dimensions", "Find an image's dimensions and aspect ratio."], vi: ["Kích thước ảnh", "Xem kích thước và tỷ lệ khung hình của ảnh."] },
+  "komprese-obrazku": { en: ["Image compression", "Shrink an image in your browser."], vi: ["Nén ảnh", "Giảm dung lượng ảnh ngay trên trình duyệt."] },
+  metadata: { en: ["File metadata", "Basic details and metadata of a file."], vi: ["Siêu dữ liệu tệp", "Thông tin cơ bản và siêu dữ liệu của tệp."] },
+  exif: { en: ["Photo EXIF", "Read and edit EXIF data in a photo right in your browser."], vi: ["EXIF của ảnh", "Đọc và chỉnh sửa dữ liệu EXIF của ảnh ngay trên trình duyệt."] },
+  "upravy-obrazku": { en: ["Image editor", "Rotate, crop, resize or convert an image in your browser."], vi: ["Chỉnh sửa ảnh", "Xoay, cắt, đổi cỡ hoặc chuyển định dạng ảnh ngay trên trình duyệt."] },
+  "prevod-formatu": { en: ["Format converter", "Convert data between JSON, YAML, CSV, XML and more."], vi: ["Chuyển đổi định dạng", "Chuyển dữ liệu giữa JSON, YAML, CSV, XML và các định dạng khác."] },
+  prohlizec: { en: ["Browser and device", "What your browser knows about your device and which features it supports."], vi: ["Trình duyệt và thiết bị", "Những gì trình duyệt biết về thiết bị của Quý khách và các tính năng được hỗ trợ."] },
+  bluetooth: { en: ["Bluetooth", "Find Bluetooth LE devices and read their data."], vi: ["Bluetooth", "Tìm thiết bị Bluetooth LE và đọc dữ liệu của chúng."] },
+  klakson: { en: ["Horn", "Honk like a car, truck, train, ship or a vintage klaxon."], vi: ["Còi xe", "Bấm còi như ô tô, xe tải, tàu hỏa, tàu thủy hoặc còi cổ."] },
+};
+
+// Názvy skupin v přehledu (TOOL_CATALOG) a rozcestníku v angličtině a vietnamštině.
+export const GROUP_I18N = {
+  Rozcestníky: { en: "Directories", vi: "Danh mục" },
+  Výpočty: { en: "Calculations", vi: "Tính toán" },
+  Převody: { en: "Conversions", vi: "Quy đổi" },
+  "Práce a finance": { en: "Work and finance", vi: "Công việc và tài chính" },
+  "Čas a plánování": { en: "Time and planning", vi: "Thời gian và kế hoạch" },
+  "Text a obsah": { en: "Text and content", vi: "Văn bản và nội dung" },
+  "Web a soubory": { en: "Web and files", vi: "Web và tệp" },
+  "Vývoj a zařízení": { en: "Development and devices", vi: "Lập trình và thiết bị" },
+  Zábava: { en: "Fun", vi: "Giải trí" },
+};
+export const DIRECTORY_I18N = { cs: "Česká republika", en: "Czech Republic", vi: "Cộng hòa Séc" };
+
+// Název a popis nástroje v daném jazyce.
+export function toolText(slug, lang) {
+  const tool = TOOLS.find(([id]) => id === slug);
+  if (lang === "cs" || !TOOL_I18N[slug]?.[lang]) return { title: tool[1], description: tool[2] };
+  const [title, description] = TOOL_I18N[slug][lang];
+  return { title, description };
+}
