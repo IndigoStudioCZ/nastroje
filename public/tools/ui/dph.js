@@ -1,15 +1,37 @@
-// dph: uživatelské rozhraní nástroje (výpočty postupně do core/dph/logic.js)
-import { root, money, num, out, row, field, select, panel, result, updateOnInput, escapeHtml, loadJson, toolState, memoryNote } from '../kit.js';
-import { calculate as vatCalculate } from '../core/dph/logic.js';
+// DPH: rozhraní nástroje. Výpočet je v core/dph/logic.js, sazby v data/cz-dph.json,
+// texty v core/dph/texts.json (cs, en, vi). Vzor pro ostatní nástroje.
+import { root, money, num, out, row, field, select, panel, result, updateOnInput, escapeHtml, loadJson, toolState, memoryNote, texts, locale } from '../kit.js';
+import { calculate } from '../core/dph/logic.js';
 
 export default async function vat() {
-  const [{ state, save }, data] = await Promise.all([toolState('dph'), loadJson('/tools/data/cz-dph.json')]);
-  if (!data.rates.some(r => r.value === state.rate)) state.rate = data.rates[0].value;
-  const modes = [['add', 'Přičíst DPH'], ['remove', 'Odečíst DPH']];
-  const validFrom = new Intl.DateTimeFormat('cs-CZ', { dateStyle: 'long' }).format(new Date(`${data.validFrom}T12:00:00`));
-  root.innerHTML=panel(`<div class="grid">${field('amount','Částka',state.amount)}${select('rate','Sazba DPH',data.rates.map(r=>[r.value,r.label]))}</div><div class="tabs" style="margin-top:1.2rem">${modes.map(([m,t])=>`<button data-mode="${m}" class="${state.mode===m?'active':''}" aria-pressed="${state.mode===m}">${t}</button>`).join('')}</div>${result()}`)+`<p class="note">Sazby pro ČR platné od ${validFrom}. Ověřte, která sazba se vztahuje k vašemu zboží nebo službě. <a href="${escapeHtml(data.source)}">Zdroj: Finanční správa</a>.</p>`;
-  document.querySelector('#rate').value=String(state.rate);
-  const update=()=>{state.amount=num('amount');state.rate=num('rate');const {base,vat,total}=vatCalculate(state);out(money(state.mode==='add'?total:base),row('Základ',money(base))+row('DPH',money(vat))+row('Celkem s DPH',money(total)));save(state);};
-  root.addEventListener('click',e=>{if(!e.target.dataset.mode)return;state.mode=e.target.dataset.mode;root.querySelectorAll('[data-mode]').forEach(b=>{const active=b===e.target;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});update();});updateOnInput(update);
+  const [{ state, save }, data, t] = await Promise.all([toolState('dph'), loadJson('/tools/data/cz-dph.json'), texts('dph')]);
+  if (!data.rates.some(rate => rate.value === state.rate)) state.rate = data.rates[0].value;
+  const validFrom = new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(`${data.validFrom}T12:00:00`));
+  const modes = ['add', 'remove'].map(mode => `<button data-mode="${mode}" class="${state.mode === mode ? 'active' : ''}" aria-pressed="${state.mode === mode}">${t(mode)}</button>`);
+
+  root.innerHTML = panel(
+    `<div class="grid">${field('amount', t('amount'), state.amount)}${select('rate', t('rate'), data.rates.map(rate => [rate.value, rate.label]))}</div>` +
+    `<div class="tabs" style="margin-top:1.2rem">${modes.join('')}</div>${result()}`,
+  ) + `<p class="note">${t('note', { date: validFrom })} <a href="${escapeHtml(data.source)}">${t('source')}</a>.</p>`;
+  document.querySelector('#rate').value = String(state.rate);
+
+  const update = () => {
+    state.amount = num('amount');
+    state.rate = num('rate');
+    const { base, vat, total } = calculate(state);
+    out(money(state.mode === 'add' ? total : base), row(t('base'), money(base)) + row(t('vat'), money(vat)) + row(t('total'), money(total)));
+    save(state);
+  };
+  root.addEventListener('click', event => {
+    const mode = event.target.dataset.mode;
+    if (!mode) return;
+    state.mode = mode;
+    root.querySelectorAll('[data-mode]').forEach(button => {
+      button.classList.toggle('active', button === event.target);
+      button.setAttribute('aria-pressed', String(button === event.target));
+    });
+    update();
+  });
+  updateOnInput(update);
   memoryNote('nastroje:dph');
 }

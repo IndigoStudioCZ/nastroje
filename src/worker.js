@@ -2,7 +2,7 @@
 // každý nástroj na vlastní subdoméně a rozcestník ceska-republika.indigostudio.cz.
 
 import toolsPage from "./tools.page.html";
-import { APP_SHORTCUTS, TOOL_BY_HOST, TOOL_CATALOG, TOOL_FILES, TOOLS } from "./tools-data.js";
+import { APP_SHORTCUTS, DIRECTORY_I18N, GROUP_I18N, LANGS, LOCALES, TOOL_BY_HOST, TOOL_CATALOG, TOOL_FILES, TOOLS, toolText } from "./tools-data.js";
 import { collect, countable, recordView } from "./mereni.js";
 import czechRepublicPage from "./ceska-republika.page.html";
 import { DIRECTORY, DIRECTORY_COUNT } from "./ceska-republika-data.js";
@@ -33,6 +33,69 @@ const DIRECTORY_ASSETS = ["/ceska-republika/style.css", "/ceska-republika/app.js
 
 const TOOL_BY_SLUG = new Map([...TOOL_BY_HOST.values()].map(tool => [tool.slug, tool]));
 const BRAND = "#2a018a";
+const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram|discord|slack|linkedin|lighthouse|headless/i;
+
+// Texty společné všem stránkám nástrojů. Vietnamsky formálně, anglicky věcně (jako web studia).
+const UI = {
+  cs: { skip: "Přeskočit na obsah", home: "Indigo Studio — úvodní stránka", all: "Všechny nástroje", site: "Indigo Studio — nástroje",
+    footer: 'Malý užitečný nástroj od <a href="https://indigostudio.cz/">Indigo Studio</a>.</span><span>Vytvořeno s důrazem na jednoduchost.',
+    ogAlt: title => `${title} — online nástroj Indigo Studio`, catalog: n => `${n} online nástrojů a služeb Indigo Studio s interaktivními náhledy.`,
+    open: "Otevřít", openAlone: title => `Otevřít ${title} samostatně`, preview: title => `${title} — živý náhled`, rail: "Rychlá navigace mezi nástroji",
+    lang: "Jazyk", browser: "Moderní webový prohlížeč", appName: "Online nástroje", appShort: "Nástroje", appDesc: "Praktické nástroje Indigo Studio, i bez připojení." },
+  en: { skip: "Skip to content", home: "Indigo Studio — home", all: "All tools", site: "Indigo Studio — tools",
+    footer: 'A small, useful tool by <a href="https://indigostudio.cz/en/">Indigo Studio</a>.</span><span>Built with simplicity in mind.',
+    ogAlt: title => `${title} — an Indigo Studio online tool`, catalog: n => `${n} Indigo Studio online tools and services with live previews.`,
+    open: "Open", openAlone: title => `Open ${title} on its own`, preview: title => `${title} — live preview`, rail: "Quick navigation between tools",
+    lang: "Language", browser: "A modern web browser", appName: "Online tools", appShort: "Tools", appDesc: "Practical Indigo Studio tools, even offline." },
+  vi: { skip: "Chuyển đến nội dung", home: "Indigo Studio — trang chủ", all: "Tất cả công cụ", site: "Indigo Studio — công cụ",
+    footer: 'Một công cụ nhỏ hữu ích của <a href="https://indigostudio.cz/vi/">Indigo Studio</a>.</span><span>Được tạo ra với tiêu chí đơn giản.',
+    ogAlt: title => `${title} — công cụ trực tuyến của Indigo Studio`, catalog: n => `${n} công cụ và dịch vụ trực tuyến của Indigo Studio với bản xem trước trực tiếp.`,
+    open: "Mở", openAlone: title => `Mở riêng ${title}`, preview: title => `${title} — xem trước trực tiếp`, rail: "Điều hướng nhanh giữa các công cụ",
+    lang: "Ngôn ngữ", browser: "Trình duyệt web hiện đại", appName: "Công cụ trực tuyến", appShort: "Công cụ", appDesc: "Các công cụ hữu ích của Indigo Studio, kể cả khi không có kết nối." },
+};
+const LANG_NAMES = { cs: "Čeština", en: "English", vi: "Tiếng Việt" };
+const IN_LANGUAGE = { cs: "cs-CZ", en: "en-US", vi: "vi-VN" };
+const langPrefix = lang => (lang === "cs" ? "/" : `/${lang}/`);
+
+// Jazyk z adresy: /en/… a /vi/…, jinak čeština. path = zbytek cesty (vždy začíná lomítkem).
+function splitLang(pathname) {
+  const match = /^\/(en|vi)(\/.*)?$/.exec(pathname);
+  return match ? { lang: match[1], path: match[2] || "", bare: !match[2] } : { lang: "cs", path: pathname, bare: false };
+}
+
+// Přesměrování jako na webu studia: jen české stránky, jen při vstupu zvenku (ne prokliky uvnitř
+// indigostudio.cz, ne náhledy, ne roboti). Přednost má volba z přepínače (cookie lang pro celou
+// doménu indigostudio.cz), jinak Accept-Language: cs/sk → čeština, vi → vietnamština, jinak angličtina.
+function languageRedirect(request, url, path) {
+  if (request.method !== "GET" || url.searchParams.get("embed") === "1") return null;
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try { if (/(^|\.)indigostudio\.cz$/.test(new URL(referer).hostname) || new URL(referer).host === url.host) return null; } catch {}
+  }
+  if (BOTS.test(request.headers.get("User-Agent") || "")) return null;
+  const lang = preferredLang(request);
+  if (lang === "cs") return null;
+  return new Response(null, {
+    status: 302,
+    headers: { Location: new URL(`/${lang}${path === "/" ? "/" : path}${url.search}`, url.origin).href, "Cache-Control": "private, no-store", Vary: "Accept-Language, Cookie" },
+  });
+}
+
+function preferredLang(request) {
+  const cookie = /(?:^|;\s*)lang=(cs|en|vi)(?:;|$)/.exec(request.headers.get("Cookie") || "");
+  if (cookie) return cookie[1];
+  const ranked = (request.headers.get("Accept-Language") || "").split(",").map(part => {
+    const [tag, ...params] = part.trim().split(";");
+    const q = params.map(p => p.trim()).find(p => p.startsWith("q="));
+    return { lang: tag.trim().toLowerCase().split("-")[0], q: q ? Number(q.slice(2)) : 1 };
+  }).filter(t => t.lang && t.lang !== "*" && t.q > 0).sort((a, b) => b.q - a.q);
+  if (!ranked.length) return "cs";
+  for (const { lang } of ranked) {
+    if (lang === "cs" || lang === "sk") return "cs";
+    if (LANGS.includes(lang)) return lang;
+  }
+  return "en";
+}
 const PAPER = "#f6f2eb";
 
 const json = (obj, status = 200) =>
@@ -76,20 +139,27 @@ export default {
     const tool = TOOL_BY_HOST.get(url.hostname);
     if (tool) {
       const catalog = tool.slug === "nastroje";
+      const { lang, path, bare } = splitLang(url.pathname);
+      if (bare) return Response.redirect(new URL(`/${lang}/${url.search}`, url.origin).href, 301);
       // Varianta A z PRD (11.2): všechny nástroje běží i pod přehledem (nastroje.indigostudio.cz/dph),
       // aby je nainstalovaný přehled měl offline a se společným úložištěm. Kanonická adresa zůstává subdoména.
-      const nested = catalog ? TOOL_BY_SLUG.get(url.pathname.slice(1)) : null;
-      const page = nested && nested.slug !== "nastroje" ? nested : url.pathname === "/" || url.pathname === "/index.html" ? tool : null;
+      const nested = catalog ? TOOL_BY_SLUG.get(path.slice(1)) : null;
+      const page = nested && nested.slug !== "nastroje" ? nested : path === "/" || path === "/index.html" ? tool : null;
       if (page) {
+        if (lang === "cs") {
+          const redirect = languageRedirect(request, url, path === "/index.html" ? "/" : path);
+          if (redirect) return redirect;
+        }
         if (countable(request, url, env)) ctx.waitUntil(recordView(env, request, url));
-        return renderToolPage(page, url);
+        return renderToolPage(page, url, lang, nested ? path : "/");
       }
+      if (path === "/manifest.webmanifest") return webManifest(tool, lang);
+      if (lang !== "cs") return serveAsset(request, env, url, []);
       if (url.pathname === "/api/mereni") return collect(request, env, url);
       if (url.pathname === "/api/kurzy" && (tool.slug === "prevody-men" || catalog)) {
         return getExchangeRates();
       }
-      if (url.pathname === "/manifest.webmanifest") return webManifest(tool);
-      if (url.pathname === "/sw.js") return serviceWorker(tool, env);
+      if (url.pathname === "/sw.js") return serviceWorker(tool, env, LANGS.includes(url.searchParams.get("lang")) ? url.searchParams.get("lang") : "cs");
       if (url.pathname === "/robots.txt") {
         return siteRobots(url.hostname);
       }
@@ -105,32 +175,56 @@ export default {
 };
 
 // Stránka nástroje nebo přehledu ze sdílené šablony. Každá patří instalovatelné aplikaci (PWA).
-function renderToolPage(tool, url) {
+// path = cesta stránky bez jazyka: "/" nebo u nástroje pod přehledem "/dph".
+function renderToolPage(tool, url, lang, path) {
   const embed = url.searchParams.get("embed") === "1";
-  const description = tool.slug === "nastroje" ? `${TOOLS.length} online nástrojů a služeb Indigo Studio s interaktivními náhledy.` : tool.description;
-  const head = `<link rel="manifest" href="/manifest.webmanifest">\n  <meta name="theme-color" content="${BRAND}">`;
+  const ui = UI[lang];
+  const { title, description: toolDescription } = toolText(tool.slug, lang);
+  const description = tool.slug === "nastroje" ? ui.catalog(TOOLS.length) : toolDescription;
+  // kanonická adresa je vždy subdoména nástroje, i když stránka běží pod přehledem
+  const canonical = lang => `https://${tool.slug}.indigostudio.cz${langPrefix(lang)}`;
+  const here = lang => `${langPrefix(lang)}${path === "/" ? "" : path.slice(1)}`;
+  const hreflang = [...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${canonical(l)}">`), `<link rel="alternate" hreflang="x-default" href="${canonical("cs")}">`].join("\n  ");
+  const head = `<link rel="manifest" href="${langPrefix(lang)}manifest.webmanifest">\n  <meta name="theme-color" content="${BRAND}">`;
+  const switcher = `<nav class="lang-switch" aria-label="${ui.lang}">${LANGS.map(l => `<a href="${here(l)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ""}>${l.toUpperCase()}<span class="visually-hidden"> ${LANG_NAMES[l]}</span></a>`).join("")}</nav>`;
   const html = toolsPage
-    .replaceAll("__TITLE__", escapeHtml(tool.title))
+    .replace("__LANG__", lang)
+    .replace("__OG_LOCALE__", LOCALES[lang])
+    .replace("__OG_LOCALE_ALT__", LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" content="${LOCALES[l]}">`).join("\n  "))
+    .replace("__SITE_NAME__", escapeHtml(ui.site))
+    .replaceAll("__CANONICAL__", canonical(lang))
+    .replace("__HREFLANG__", hreflang)
+    .replace("__SKIP__", ui.skip)
+    .replace("__HOME_URL__", `https://indigostudio.cz${langPrefix(lang)}`)
+    .replace("__HOME_LABEL__", ui.home)
+    .replace("__CATALOG_URL__", `https://nastroje.indigostudio.cz${langPrefix(lang)}`)
+    .replace("__ALL_TOOLS__", ui.all)
+    .replace("__LANG_SWITCH__", switcher)
+    .replace("__FOOTER__", `<span>${ui.footer}</span>`)
+    .replaceAll("__TITLE__", escapeHtml(title))
     .replaceAll("__DESCRIPTION__", escapeHtml(description))
     .replace("__EMBED_CLASS__", embed ? "embed" : "")
     .replace("__HEAD_EXTRA__", head)
-    .replace("__CATALOG__", tool.slug === "nastroje" ? renderToolCatalog() : "")
-    .replace("__CATALOG_NAV__", tool.slug === "nastroje" ? renderToolNav() : "")
+    .replace("__CATALOG__", tool.slug === "nastroje" ? renderToolCatalog(lang) : "")
+    .replace("__CATALOG_NAV__", tool.slug === "nastroje" ? renderToolNav(lang) : "")
     .replaceAll("__OG_IMAGE__", `https://${tool.slug}.indigostudio.cz/tools/og/${tool.slug}.png`)
-    .replaceAll("__OG_ALT__", escapeHtml(`${tool.title} — online nástroj Indigo Studio`))
-    .replace("__STRUCTURED_DATA__", structuredData(tool, description))
+    .replaceAll("__OG_ALT__", escapeHtml(ui.ogAlt(title)))
+    .replace("__STRUCTURED_DATA__", structuredData(tool, lang, title, description))
     .replaceAll("__SLUG__", tool.slug);
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "public, max-age=300",
+      ...(lang === "cs" && !embed ? { Vary: "Accept-Language, Cookie" } : {}),
       ...(embed ? EMBED_HEADERS : SECURITY_HEADERS),
     },
   });
 }
 
-// Manifest instalovatelné aplikace: přehled (se zkratkami na nástroje s PWA) nebo jeden nástroj.
-function webManifest(tool) {
+// Manifest instalovatelné aplikace: přehled (se zkratkami na oblíbené nástroje) nebo jeden nástroj.
+// Každý jazyk je samostatná aplikace (id a start_url /en/), rozsah je celá doména.
+function webManifest(tool, lang) {
+  const ui = UI[lang], { title, description } = toolText(tool.slug, lang), prefix = langPrefix(lang);
   const catalog = tool.slug === "nastroje";
   const icons = [
     { src: "/tools/icons/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -138,13 +232,13 @@ function webManifest(tool) {
     { src: "/tools/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
   ];
   const manifest = {
-    id: "/",
-    name: catalog ? "Online nástroje — Indigo Studio" : `${tool.title} — Indigo Studio`,
-    short_name: catalog ? "Nástroje" : tool.title,
-    description: catalog ? "Praktické nástroje Indigo Studio, i bez připojení." : tool.description,
-    lang: "cs",
+    id: prefix,
+    name: catalog ? `${ui.appName} — Indigo Studio` : `${title} — Indigo Studio`,
+    short_name: catalog ? ui.appShort : title,
+    description: catalog ? ui.appDesc : description,
+    lang,
     dir: "ltr",
-    start_url: "/",
+    start_url: prefix,
     scope: "/",
     display: "standalone",
     background_color: PAPER,
@@ -153,7 +247,7 @@ function webManifest(tool) {
     icons,
   };
   if (catalog) {
-    manifest.shortcuts = APP_SHORTCUTS.map(slug => ({ name: TOOL_BY_SLUG.get(slug).title, url: `/${slug}`, icons: [icons[0]] }));
+    manifest.shortcuts = APP_SHORTCUTS.map(slug => ({ name: toolText(slug, lang).title, url: `${prefix}${slug}`, icons: [icons[0]] }));
   }
   return new Response(JSON.stringify(manifest), {
     headers: { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SECURITY_HEADERS },
@@ -164,11 +258,13 @@ function webManifest(tool) {
 // Statika: kopie z instalace; každé nasazení má vlastní mezipaměť (id verze Workeru), takže
 // nový service worker stáhne novou statiku a starou smaže. /api/ jde vždy na síť: kurzy si
 // nástroj ukládá sám i s datem, aby uměl říct, jak jsou staré.
-function serviceWorker(tool, env) {
+function serviceWorker(tool, env, lang) {
   const version = env.CF_VERSION_METADATA?.id || "dev";
   const catalog = tool.slug === "nastroje";
   const slugs = catalog ? TOOLS.map(([slug]) => slug).filter(slug => slug !== "nastroje") : [tool.slug];
-  const pages = catalog ? ["/", ...slugs.map(slug => `/${slug}`)] : ["/"];
+  // stránky v jazyce, ve kterém se aplikace instalovala (sw.js?lang=en); ostatní se uloží při návštěvě
+  const prefix = langPrefix(lang);
+  const pages = catalog ? [prefix, ...slugs.map(slug => `${prefix}${slug}`)] : [prefix];
   const assets = [...new Set([
     "/tools/app.js", "/tools/kit.js", "/tools/style.css", "/tools/qr.js", "/favicon.svg", "/logo-mark.svg",
     "/tools/fonts/dm-sans-latin.woff2", "/tools/fonts/dm-sans-ext.woff2", "/tools/fonts/literata-latin.woff2", "/tools/fonts/literata-ext.woff2",
@@ -231,40 +327,47 @@ function siteRobots(hostname) {
 }
 
 function siteSitemap(hostname) {
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://${hostname}/</loc></url></urlset>`, {
+  // rozcestník je jen česky, nástroje a přehled ve třech jazycích s odkazy na ostatní verze
+  const langs = hostname === DIRECTORY_HOST ? ["cs"] : LANGS;
+  const alternates = langs.length > 1 ? langs.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="https://${hostname}${langPrefix(l)}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="https://${hostname}/"/>` : "";
+  const urls = langs.map(l => `<url><loc>https://${hostname}${langPrefix(l)}</loc>${alternates}</url>`).join("");
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`, {
     headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=86400", ...SECURITY_HEADERS },
   });
 }
 
-const CATALOG_NAMES = new Map([...TOOLS.map(([slug, title]) => [slug, title]), ["ceska-republika", "Česká republika"]]);
+const catalogName = (slug, lang) => (slug === "ceska-republika" ? DIRECTORY_I18N[lang] : toolText(slug, lang).title);
+const groupName = (group, lang) => (lang === "cs" ? group : GROUP_I18N[group]?.[lang] || group);
 
-function renderToolCatalog() {
-  return TOOL_CATALOG.map(([group, slugs]) => `<section class="catalog-section"><h2>${escapeHtml(group)}</h2><div class="catalog-grid">${slugs.map(slug => {
-    const title = CATALOG_NAMES.get(slug);
-    const url = `https://${slug}.indigostudio.cz/`;
+function renderToolCatalog(lang) {
+  const ui = UI[lang], prefix = langPrefix(lang);
+  return TOOL_CATALOG.map(([group, slugs]) => `<section class="catalog-section"><h2>${escapeHtml(groupName(group, lang))}</h2><div class="catalog-grid">${slugs.map(slug => {
+    const title = catalogName(slug, lang);
+    // rozcestník je jen česky
+    const url = `https://${slug}.indigostudio.cz${slug === "ceska-republika" ? "/" : prefix}`;
     // nástroje se v přehledu načítají z jeho vlastní adresy: fungují offline a sdílí s ním úložiště
-    const preview = TOOL_BY_SLUG.has(slug) ? `/${slug}?embed=1` : `${url}?embed=1`;
-    return `<article class="catalog-card" id="${slug}"><div class="catalog-card-head"><h3>${escapeHtml(title)}</h3><a href="${url}" aria-label="Otevřít ${escapeHtml(title)} samostatně">Otevřít <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7"/></svg></a></div><iframe src="${preview}" title="${escapeHtml(title)} — živý náhled" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; bluetooth; autoplay" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"></iframe></article>`;
+    const preview = TOOL_BY_SLUG.has(slug) ? `${prefix}${slug}?embed=1` : `${url}?embed=1`;
+    return `<article class="catalog-card" id="${slug}"><div class="catalog-card-head"><h3>${escapeHtml(title)}</h3><a href="${url}" aria-label="${escapeHtml(ui.openAlone(title))}">${ui.open} <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7"/></svg></a></div><iframe src="${preview}" title="${escapeHtml(ui.preview(title))}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; bluetooth; autoplay" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"></iframe></article>`;
   }).join("")}</div></section>`).join("");
 }
 
 // Svislá lišta pro rychlý přesun mezi kartami; skupiny odděluje mezera.
-function renderToolNav() {
-  return `<nav class="rail" aria-label="Rychlá navigace mezi nástroji"><ol>${TOOL_CATALOG.map(([group, slugs]) => `<li><ol aria-label="${escapeHtml(group)}">${slugs.map(slug => `<li><a href="#${slug}"><span>${escapeHtml(CATALOG_NAMES.get(slug))}</span></a></li>`).join("")}</ol></li>`).join("")}</ol></nav>`;
+function renderToolNav(lang) {
+  return `<nav class="rail" aria-label="${UI[lang].rail}"><ol>${TOOL_CATALOG.map(([group, slugs]) => `<li><ol aria-label="${escapeHtml(groupName(group, lang))}">${slugs.map(slug => `<li><a href="#${slug}"><span>${escapeHtml(catalogName(slug, lang))}</span></a></li>`).join("")}</ol></li>`).join("")}</ol></nav>`;
 }
 
-function structuredData(tool, description) {
-  const url = `https://${tool.slug}.indigostudio.cz/`;
+function structuredData(tool, lang, title, description) {
+  const url = `https://${tool.slug}.indigostudio.cz${langPrefix(lang)}`;
   const publisher = { "@type": "Organization", name: "Indigo Studio", url: "https://indigostudio.cz/" };
   const data = tool.slug === "nastroje" ? {
-    "@context": "https://schema.org", "@type": "CollectionPage", name: tool.title, description, url,
-    inLanguage: "cs-CZ", publisher,
+    "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url,
+    inLanguage: IN_LANGUAGE[lang], publisher,
     mainEntity: { "@type": "ItemList", itemListElement: TOOL_CATALOG.flatMap(([, slugs]) => slugs).map((slug, index) => ({
-      "@type": "ListItem", position: index + 1, name: slug === "ceska-republika" ? "Česká republika" : TOOLS.find(item => item[0] === slug)?.[1], url: `https://${slug}.indigostudio.cz/`,
+      "@type": "ListItem", position: index + 1, name: catalogName(slug, lang), url: `https://${slug}.indigostudio.cz${slug === "ceska-republika" ? "/" : langPrefix(lang)}`,
     })) },
   } : {
-    "@context": "https://schema.org", "@type": "WebApplication", name: tool.title, description, url,
-    inLanguage: "cs-CZ", browserRequirements: "Moderní webový prohlížeč", applicationCategory: "UtilitiesApplication",
+    "@context": "https://schema.org", "@type": "WebApplication", name: title, description, url,
+    inLanguage: IN_LANGUAGE[lang], browserRequirements: UI[lang].browser, applicationCategory: "UtilitiesApplication",
     operatingSystem: "Web", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "CZK" }, publisher,
   };
   return JSON.stringify(data).replace(/</g, "\\u003c");

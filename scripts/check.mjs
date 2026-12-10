@@ -53,6 +53,7 @@ function needs(file, seen = new Set()) {
   for (const [, spec] of code.matchAll(/(?:from\s*|import\(\s*)['"](\.{1,2}\/[^'"]+)['"]/g)) needs(new URL(spec, `https://x${file}`).pathname, seen);
   for (const [, path] of code.matchAll(/['"`](\/tools\/(?:data|core)\/[^'"`$]+)['"`]/g)) seen.add(path);
   for (const [, id] of code.matchAll(/toolState\(\s*['"]([a-z0-9-]+)['"]/g)) seen.add(`/tools/core/${id}/manifest.json`);
+  for (const [, id] of code.matchAll(/texts\(\s*['"]([a-z0-9-]+)['"]/g)) seen.add(`/tools/core/${id}/texts.json`);
   return seen;
 }
 for (const [slug] of TOOLS) {
@@ -72,7 +73,7 @@ async function withHost(hostname, run) {
   });
   try {
     await worker.ready;
-    await run(path => worker.fetch(`http://localhost${path}`, { redirect: "manual" }));
+    await run((path, init = {}) => worker.fetch(`http://localhost${path}`, { redirect: "manual", ...init }));
   } finally {
     await worker.dispose();
   }
@@ -145,6 +146,46 @@ await withHost(`nastroje.${DOMAIN}`, async get => {
   await unknown.arrayBuffer();
   const manifest = await (await get("/manifest.webmanifest")).json();
   if (manifest.shortcuts?.length !== APP_SHORTCUTS.length) fail(`nastroje.${DOMAIN}/manifest.webmanifest: zkratky neodpovídají APP_SHORTCUTS`);
+});
+// Jazykové verze: /en/ a /vi/, přesměrování při vstupu zvenku jako na webu studia.
+await withHost(`dph.${DOMAIN}`, async get => {
+  for (const [path, lang] of [["/", "cs"], ["/en/", "en"], ["/vi/", "vi"]]) {
+    const res = await get(path);
+    const html = await res.text();
+    if (res.status !== 200 || !html.includes(`<html lang="${lang}">`)) fail(`dph.${DOMAIN}${path}: stav ${res.status} nebo chybí lang="${lang}"`);
+    if (!html.includes(`<link rel="canonical" href="https://dph.${DOMAIN}${path}">`)) fail(`dph.${DOMAIN}${path}: špatná kanonická adresa`);
+    if (!html.includes('hreflang="x-default"') || !html.includes(`hreflang="vi" href="https://dph.${DOMAIN}/vi/"`)) fail(`dph.${DOMAIN}${path}: chybí odkazy hreflang`);
+    if (!html.includes(`href="${path}manifest.webmanifest"`)) fail(`dph.${DOMAIN}${path}: manifest aplikace v jiném jazyce`);
+  }
+  const english = await (await get("/en/manifest.webmanifest")).json();
+  if (english.start_url !== "/en/" || english.lang !== "en") fail(`dph.${DOMAIN}/en/manifest.webmanifest: start_url ${english.start_url}, lang ${english.lang}`);
+  const expectRedirect = async (path, headers, location) => {
+    const res = await get(path, { headers });
+    const target = res.status === 302 || res.status === 301 ? new URL(res.headers.get("location")).pathname : null;
+    if (target !== location) fail(`dph.${DOMAIN}${path} s ${JSON.stringify(headers)}: přesměrování na ${target}, čekal jsem ${location}`);
+    await res.arrayBuffer();
+  };
+  await expectRedirect("/en", {}, "/en/");
+  await expectRedirect("/", { "Accept-Language": "en-GB,en;q=0.9" }, "/en/");
+  await expectRedirect("/", { "Accept-Language": "vi-VN,vi;q=0.9" }, "/vi/");
+  await expectRedirect("/", { "Accept-Language": "de-DE" }, "/en/");
+  await expectRedirect("/", { "Accept-Language": "sk-SK" }, null);
+  await expectRedirect("/", { "Accept-Language": "en", Cookie: "lang=cs" }, null);
+  await expectRedirect("/", { "Accept-Language": "en", Referer: "https://nastroje.indigostudio.cz/" }, null);
+  await expectRedirect("/", { "Accept-Language": "en", "User-Agent": "Googlebot/2.1" }, null);
+  await expectRedirect("/en/", { "Accept-Language": "cs" }, null);
+  const sitemap = await (await get("/sitemap.xml")).text();
+  if ((sitemap.match(/<loc>/g) || []).length !== 3 || !sitemap.includes('hreflang="vi"')) fail(`dph.${DOMAIN}/sitemap.xml: chybí jazykové verze`);
+  const asset = await get("/en/tools/app.js");
+  if (asset.status !== 404) fail(`dph.${DOMAIN}/en/tools/app.js: statika nemá jazykovou verzi (stav ${asset.status})`);
+  await asset.arrayBuffer();
+});
+await withHost(`nastroje.${DOMAIN}`, async get => {
+  const res = await get("/vi/dph");
+  const html = await res.text();
+  if (res.status !== 200 || !html.includes('<html lang="vi">') || !html.includes(`<link rel="canonical" href="https://dph.${DOMAIN}/vi/">`)) fail(`nastroje.${DOMAIN}/vi/dph: stav ${res.status} nebo špatný jazyk či kanonická adresa`);
+  const catalog = await (await get("/en/")).text();
+  if (!catalog.includes('src="/en/dph?embed=1"') || !catalog.includes(">Calculations</h2>")) fail(`nastroje.${DOMAIN}/en/: přehled není anglicky`);
 });
 await withHost("example.com", async get => {
   const res = await get("/");
