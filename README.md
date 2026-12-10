@@ -88,12 +88,25 @@ npm run check                                           # what CI runs before ev
 
 ## Add a tool
 
-1. **[`src/tools-data.js`](src/tools-data.js):** add `[slug, title, description]` to `TOOLS` and put the slug into a group in `TOOL_CATALOG`.
-2. **[`public/tools/app.js`](public/tools/app.js):** add a renderer for the slug to the `tools` map.
-3. **[`wrangler.toml`](wrangler.toml):** add `{ pattern = "<slug>.indigostudio.cz", custom_domain = true }`.
-4. **`npm run og`:** generate the share image `public/tools/og/<slug>.png`. It needs `rsvg-convert` (on macOS `brew install librsvg`).
-5. **Optional, for the tool core:** add `public/tools/core/<slug>/` with `logic.js`, `manifest.json` and `vectors.json` and wire the renderer through `toolState()` in `app.js`; `npm test` picks it up.
-6. **`npm run check`**, then open a pull request. The deploy creates the DNS record and the certificate for the new subdomain.
+Every tool is a small, self-contained miniapp. Its files:
+
+| File | What it holds |
+|---|---|
+| `public/tools/ui/<slug>.js` | The web interface: `export default async function` that renders into `root` from [`kit.js`](public/tools/kit.js). No calculations here. |
+| `public/tools/core/<slug>/logic.js` | Pure functions: no DOM, no network, no clock (the caller passes `now`), no randomness unless injected. The same logic is rewritten natively (Swift, Kotlin) and checked by the vectors. |
+| `public/tools/core/<slug>/manifest.json` | Typed inputs and outputs (JSON Schema, Czech deep-link names in `x-param`), callable `actions`, `state` (`persist`, `sensitive`), `offline` (`full`, `cached-data`, `none`), `referenceData`, `permissions`, `widget` (`full`, `presets`, `alternative`, `none`). |
+| `public/tools/core/<slug>/vectors.json` | Shared test cases `{ tool, note, tolerance, cases: [{ name, fn, args, expect }] }` that every implementation must pass. Cover edge cases, not just the happy path. |
+| `public/tools/core/<slug>/texts.json` | Every user-facing string in `cs`, `en` and `vi` with the same keys; placeholders as `{name}`. Vietnamese is formal (Quý khách), English is plain American English. |
+| `public/tools/data/<id>.json` | Reference data (rates, holidays, size tables): `id`, `title`, `version`, `validFrom`, `source`, then the data. Updating data never needs a code change. |
+
+Steps:
+
+1. **[`src/tools-data.js`](src/tools-data.js):** add `[slug, title, description]` to `TOOLS`, English and Vietnamese to `TOOL_I18N`, and the slug to a group in `TOOL_CATALOG`. List the tool's extra files (logic, manifest, texts, data, libraries) in `TOOL_FILES` so the installed app has them offline; `npm run check` fails if one is missing.
+2. **The files above.** Start from [`ui/dph.js`](public/tools/ui/dph.js) and [`core/dph/`](public/tools/core/dph/): `toolState('<slug>')` gives the state from defaults ← saved ← deep link and `save(state)` stores it after the first user action; `texts('<slug>')` returns `t(key, vars)`; `memoryNote(key)` adds the "Forget" link. Format numbers and dates with `nf`, `money` and `locale` from `kit.js`, never a hard-coded `cs-CZ`.
+3. **Sensitive tools** (passwords, file contents) set `"state": { "persist": false, "sensitive": true }` and never store input.
+4. **[`wrangler.toml`](wrangler.toml):** add `{ pattern = "<slug>.indigostudio.cz", custom_domain = true }`.
+5. **`npm run og`:** generate the share image `public/tools/og/<slug>.png`. It needs `rsvg-convert` (on macOS `brew install librsvg`).
+6. **`npm test`** (vectors, manifests, translations, reference data) and **`npm run check`**, then open a pull request. The deploy creates the DNS record and the certificate for the new subdomain.
 
 ## Notes for maintainers
 

@@ -79,3 +79,31 @@ test('referenční data DPH', () => {
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(data.validFrom), 'validFrom');
   assert.ok(data.rates.some(rate => rate.value === manifest.inputs.properties.rate.default), 'výchozí sazba není v datech');
 });
+
+// Texty nástroje: každý jazyk má stejné klíče jako čeština a stejné zástupné hodnoty {n}.
+for (const slug of slugs.filter(slug => existsSync(new URL(`${slug}/texts.json`, CORE)))) {
+  test(`${slug}: překlady`, () => {
+    const texts = readJson(`${slug}/texts.json`);
+    const keys = Object.keys(texts.cs || {});
+    assert.ok(keys.length > 0, 'chybí české texty');
+    for (const lang of ['en', 'vi']) {
+      assert.deepEqual(Object.keys(texts[lang] || {}).sort(), [...keys].sort(), `${lang}: jiné klíče než čeština`);
+      for (const key of keys) {
+        const vars = text => (text.match(/\{\w+\}/g) || []).sort();
+        assert.deepEqual(vars(texts[lang][key]), vars(texts.cs[key]), `${lang}.${key}: jiné zástupné hodnoty`);
+        assert.ok(texts[lang][key].trim(), `${lang}.${key}: prázdný text`);
+      }
+    }
+  });
+}
+
+// Referenční data: verzovaná sada s datem platnosti a zdrojem (PRD kap. 7).
+for (const file of readdirSync(new URL('../public/tools/data/', import.meta.url)).filter(name => name.endsWith('.json'))) {
+  test(`referenční data ${file}`, () => {
+    const data = JSON.parse(readFileSync(new URL(`../public/tools/data/${file}`, import.meta.url), 'utf8'));
+    assert.equal(`${data.id}.json`, file, 'id neodpovídá názvu souboru');
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(data.validFrom), 'validFrom');
+    assert.ok(data.version, 'chybí version');
+    assert.ok(/^https:\/\//.test(data.source), 'chybí zdroj (source)');
+  });
+}
