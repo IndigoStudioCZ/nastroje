@@ -1,9 +1,41 @@
-// barvy: uživatelské rozhraní nástroje (výpočty postupně do core/barvy/logic.js)
-import { root, val, out, row, field, panel, result } from '../kit.js';
-import { hexRgb, hsl } from '../core/barvy/logic.js';
-import { luminance } from '../core/kontrast/logic.js';
+// Barvy: rozhraní nástroje. Převody jsou v core/barvy/logic.js, barva popisku vzorníku
+// v core/kontrast/logic.js, texty v core/barvy/texts.json (cs, en, vi).
+// Barva se pamatuje v zařízení a nese v odkazu (?barva=2a018a).
+import { root, val, out, row, field, panel, result, toolState, memoryNote, texts } from '../kit.js';
+import { describe, normalizeHex } from '../core/barvy/logic.js';
+import { readableText } from '../core/kontrast/logic.js';
 
-export default function colors() {
-  root.innerHTML=panel(`<div class="grid">${field('color','Vyberte barvu','#2a018a','color')}${field('hex','HEX','#2A018A','text')}</div><div id="swatch" class="swatch" style="margin-top:1.2rem"></div>${result()}`);
-  const update=(source)=>{let hex=val(source).trim();if(!/^#[0-9a-f]{6}$/i.test(hex))return out('Zadejte šestimístný HEX kód.');document.querySelector(source==='color'?'#hex':'#color').value=hex;let rgb=hexRgb(hex),[h,s,l]=hsl(rgb),swatch=document.querySelector('#swatch');swatch.style.backgroundColor=hex;swatch.style.color=luminance(hex)>.45?'#111':'#fff';swatch.textContent=hex.toUpperCase();out(hex.toUpperCase(),row('RGB',rgb.join(', '))+row('HSL',`${h}°, ${s} %, ${l} %`));};root.addEventListener('input',e=>{if(e.target.id==='color'||e.target.id==='hex')update(e.target.id);});update('color');
+// textové pole bere jen celý šestimístný kód s mřížkou (stejně jako dosud)
+const FULL_HEX = /^#[0-9a-f]{6}$/i;
+
+export default async function colors() {
+  const [{ state, save }, t] = await Promise.all([toolState('barvy'), texts('barvy')]);
+  const initial = normalizeHex(state.color) || '#2A018A';
+
+  root.innerHTML = panel(
+    `<div class="grid">${field('color', t('pick'), initial.toLowerCase(), 'color')}${field('hex', t('hex'), initial, 'text')}</div>` +
+    `<div id="swatch" class="swatch" style="margin-top:1.2rem"></div>${result()}`,
+  );
+  const swatch = document.querySelector('#swatch');
+
+  const update = source => {
+    const typed = val(source).trim();
+    const color = FULL_HEX.test(typed) ? describe({ color: typed }) : null;
+    if (!color) return out(t('invalid'));
+    // druhé pole převezme zadanou hodnotu
+    document.querySelector(source === 'color' ? '#hex' : '#color').value = typed;
+    const [h, s, l] = color.hsl;
+    swatch.style.backgroundColor = color.hex;
+    swatch.style.color = readableText(color.hex);
+    swatch.textContent = color.hex;
+    out(color.hex, row(t('rgb'), color.rgb.join(', ')) + row(t('hsl'), t('hslValue', { h, s, l })));
+    state.color = color.hex.slice(1).toLowerCase();
+    save(state);
+  };
+
+  root.addEventListener('input', event => {
+    if (event.target.id === 'color' || event.target.id === 'hex') update(event.target.id);
+  });
+  update('color');
+  memoryNote('nastroje:barvy');
 }

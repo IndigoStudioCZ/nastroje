@@ -1,0 +1,26 @@
+{
+  "cs": {
+    "pick": "Vyberte barvu",
+    "hex": "HEX",
+    "invalid": "Zadejte šestimístný HEX kód.",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hslValue": "{h}°, {s} %, {l} %"
+  },
+  "en": {
+    "pick": "Pick a color",
+    "hex": "HEX",
+    "invalid": "Enter a six-digit HEX code.",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hslValue": "{h}°, {s}%, {l}%"
+  },
+  "vi": {
+    "pick": "Chọn màu",
+    "hex": "HEX",
+    "invalid": "Quý khách vui lòng nhập mã HEX gồm sáu ký tự.",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hslValue": "{h}°, {s}%, {l}%"
+  }
+}

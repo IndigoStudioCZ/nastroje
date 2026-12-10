@@ -1,0 +1,25 @@
+{
+  "tool": "komprese-obrazku",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. Nejdelší strana 100–8000 px, kvalita 10–100 % (kodér dostane 0,1–1), obrázek se nezvětšuje, 1 kB = 1024 B.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "výchozí volby, fotka na šířku", "fn": "plan", "args": [{ "width": 4000, "height": 3000, "maxSide": 1600, "quality": 80 }], "expect": { "width": 1600, "height": 1200, "quality": 0.8 } },
+    { "name": "fotka na výšku", "fn": "plan", "args": [{ "width": 3000, "height": 4000, "maxSide": 1600, "quality": 80 }], "expect": { "width": 1200, "height": 1600, "quality": 0.8 } },
+    { "name": "menší obrázek se nezvětší", "fn": "plan", "args": [{ "width": 800, "height": 600, "maxSide": 1600, "quality": 80 }], "expect": { "width": 800, "height": 600, "quality": 0.8 } },
+    { "name": "obrázek 1 × 1 px", "fn": "plan", "args": [{ "width": 1, "height": 1, "maxSide": 1600, "quality": 80 }], "expect": { "width": 1, "height": 1, "quality": 0.8 } },
+    { "name": "strana pod mezí se zvedne na 100 px", "fn": "plan", "args": [{ "width": 1000, "height": 500, "maxSide": 50, "quality": 80 }], "expect": { "width": 100, "height": 50, "quality": 0.8 } },
+    { "name": "strana nad mezí se sníží na 8000 px", "fn": "plan", "args": [{ "width": 16000, "height": 9000, "maxSide": 10000, "quality": 80 }], "expect": { "width": 8000, "height": 4500, "quality": 0.8 } },
+    { "name": "prázdné pole = nejmenší strana a kvalita", "fn": "plan", "args": [{ "width": 2000, "height": 2000, "maxSide": 0, "quality": 0 }], "expect": { "width": 100, "height": 100, "quality": 0.1 } },
+    { "name": "zaokrouhlení kratší strany", "fn": "plan", "args": [{ "width": 1000, "height": 333, "maxSide": 100, "quality": 100 }], "expect": { "width": 100, "height": 33, "quality": 1 } },
+    { "name": "velmi úzký pruh má nejméně 1 px", "fn": "plan", "args": [{ "width": 10000, "height": 10, "maxSide": 100, "quality": 50 }], "expect": { "width": 100, "height": 1, "quality": 0.5 } },
+    { "name": "kvalita pod mezí", "fn": "jpegQuality", "args": [5], "expect": 0.1 },
+    { "name": "kvalita nad mezí", "fn": "jpegQuality", "args": [150], "expect": 1 },
+    { "name": "kvalita na mezi", "fn": "jpegQuality", "args": [10], "expect": 0.1 },
+    { "name": "procenta kvality pod mezí", "fn": "clampQuality", "args": [0], "expect": 10 },
+    { "name": "procenta kvality v rozsahu se nemění", "fn": "clampQuality", "args": [85.5], "expect": 85.5 },
+    { "name": "neplatná strana", "fn": "clampSide", "args": [null], "expect": 100 },
+    { "name": "úspora tří čtvrtin", "fn": "savings", "args": [{ "before": 2048000, "after": 512000 }], "expect": { "beforeKB": 2000, "afterKB": 500, "percent": 75 } },
+    { "name": "výsledek větší než původní", "fn": "savings", "args": [{ "before": 1000, "after": 1500 }], "expect": { "beforeKB": 0.9765625, "afterKB": 1.46484375, "percent": -50 } },
+    { "name": "prázdný původní soubor", "fn": "savings", "args": [{ "before": 0, "after": 0 }], "expect": { "beforeKB": 0, "afterKB": 0, "percent": 0 } }
+  ]
+}

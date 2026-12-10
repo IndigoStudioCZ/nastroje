@@ -1,0 +1,29 @@
+{
+  "tool": "barvy",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. HEX vždy #RRGGBB velkými písmeny, HSL zaokrouhlené na celá čísla, neplatný kód = null.",
+  "tolerance": 1e-9,
+  "cases": [
+    { "name": "výchozí barva Indigo: všechny zápisy", "fn": "describe", "args": [{ "color": "2a018a" }], "expect": { "hex": "#2A018A", "rgb": [42, 1, 138], "hsl": [258, 99, 27] } },
+    { "name": "neplatný kód barvy", "fn": "describe", "args": [{ "color": "#2a01" }], "expect": null },
+    { "name": "šestimístný kód s mezerami a malými písmeny", "fn": "normalizeHex", "args": [" #2a018a "], "expect": "#2A018A" },
+    { "name": "trojmístný kód se zdvojí", "fn": "normalizeHex", "args": ["#fff"], "expect": "#FFFFFF" },
+    { "name": "kód bez mřížky", "fn": "normalizeHex", "args": ["0a0"], "expect": "#00AA00" },
+    { "name": "pětimístný kód neplatí", "fn": "normalizeHex", "args": ["#12345"], "expect": null },
+    { "name": "znak mimo šestnáctkovou soustavu", "fn": "normalizeHex", "args": ["#gg0000"], "expect": null },
+    { "name": "černá na RGB", "fn": "hexRgb", "args": ["#000000"], "expect": [0, 0, 0] },
+    { "name": "bílá krátce na RGB", "fn": "hexRgb", "args": ["#FFF"], "expect": [255, 255, 255] },
+    { "name": "RGB na HEX, složky mimo rozsah se ořežou", "fn": "rgbHex", "args": [[-10, 127.6, 300]], "expect": "#0080FF" },
+    { "name": "bílá v HSL", "fn": "hsl", "args": [[255, 255, 255]], "expect": [0, 0, 100] },
+    { "name": "černá v HSL", "fn": "hsl", "args": [[0, 0, 0]], "expect": [0, 0, 0] },
+    { "name": "šedá má nulovou sytost i odstín", "fn": "hsl", "args": [[128, 128, 128]], "expect": [0, 0, 50] },
+    { "name": "čistá modrá", "fn": "hsl", "args": [[0, 0, 255]], "expect": [240, 100, 50] },
+    { "name": "tmavě zelená", "fn": "hsl", "args": [[0, 128, 0]], "expect": [120, 100, 25] },
+    { "name": "odstín těsně pod 360 ° se zaokrouhlí na 0 °", "fn": "hsl", "args": [[255, 0, 1]], "expect": [0, 100, 50] },
+    { "name": "HSL šedé zpět na RGB", "fn": "hslRgb", "args": [[0, 0, 50]], "expect": [128, 128, 128] },
+    { "name": "HSL zelené zpět na RGB", "fn": "hslRgb", "args": [[120, 100, 25]], "expect": [0, 128, 0] },
+    { "name": "půl na půl černá a bílá", "fn": "mix", "args": ["#000", "#fff", 0.5], "expect": "#808080" },
+    { "name": "jeden odstín světlejší a tmavší", "fn": "shades", "args": ["#808080", 1], "expect": { "tints": ["#C0C0C0"], "shades": ["#404040"] } },
+    { "name": "odstíny černé", "fn": "shades", "args": ["#000000", 3], "expect": { "tints": ["#404040", "#808080", "#BFBFBF"], "shades": ["#000000", "#000000", "#000000"] } },
+    { "name": "odstíny neplatné barvy", "fn": "shades", "args": ["modrá", 4], "expect": null }
+  ]
+}

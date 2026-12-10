@@ -1,0 +1,32 @@
+{
+  "slug": "kontrast",
+  "version": 1,
+  "title": "Kontrast",
+  "description": "Porovnejte čitelnost dvou barev podle WCAG.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "foreground": { "type": "string", "title": "Barva textu (HEX bez #)", "pattern": "^[0-9a-fA-F]{6}$", "default": "2a018a", "x-param": "text" },
+      "background": { "type": "string", "title": "Barva pozadí (HEX bez #)", "pattern": "^[0-9a-fA-F]{6}$", "default": "ffffff", "x-param": "pozadi" }
+    },
+    "required": ["foreground", "background"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "ratio": { "type": "number", "title": "Kontrastní poměr (1–21)", "minimum": 1, "maximum": 21 },
+      "normalAA": { "type": "boolean", "title": "Běžný text AA (od 4,5 : 1)" },
+      "largeAA": { "type": "boolean", "title": "Velký text AA (od 3 : 1)" },
+      "normalAAA": { "type": "boolean", "title": "Běžný text AAA (od 7 : 1)" },
+      "largeAAA": { "type": "boolean", "title": "Velký text AAA (od 4,5 : 1)" }
+    }
+  },
+  "actions": [
+    { "id": "check", "function": "check", "title": "Ověřit kontrast", "input": "inputs (s # i bez)", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "komprese-obrazku",
+  "version": 1,
+  "title": "Komprese obrázku",
+  "description": "Zmenšete obrázek v prohlížeči.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "maxSide": { "type": "number", "title": "Nejdelší strana (px)", "default": 1600, "minimum": 100, "maximum": 8000, "x-param": "strana" },
+      "quality": { "type": "number", "title": "Kvalita JPEG (%)", "default": 80, "minimum": 10, "maximum": 100, "x-param": "kvalita" }
+    },
+    "required": ["maxSide", "quality"]
+  },
+  "files": {
+    "image": { "title": "Obrázek", "x-file": "image/*", "sensitive": true, "x-provides": "width, height (px), bytes", "x-note": "Soubor se zpracuje jen v zařízení: neukládá se, neposílá se a není v odkazu. Pamatují se jen volby (inputs)." }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "width": { "type": "integer", "title": "Šířka výsledku (px)" },
+      "height": { "type": "integer", "title": "Výška výsledku (px)" },
+      "quality": { "type": "number", "title": "Kvalita pro kodér (0,1–1)" },
+      "beforeKB": { "type": "number", "title": "Původní velikost (kB)" },
+      "afterKB": { "type": "number", "title": "Nová velikost (kB)" },
+      "percent": { "type": "number", "title": "Změna velikosti (%), kladná = úspora" }
+    }
+  },
+  "actions": [
+    { "id": "plan", "function": "plan", "title": "Rozměry a kvalita výsledku", "input": "inputs + { width, height } z files.image", "output": "{ width, height, quality }" },
+    { "id": "savings", "function": "savings", "title": "Úspora velikosti", "input": "{ before, after } v bajtech", "output": "{ beforeKB, afterKB, percent }" }
+  ],
+  "x-encoder": "Zakódování do JPEG dělá platforma (web: canvas.toBlob, průhlednost na bílé pozadí), logika jen počítá rozměry, kvalitu a úsporu.",
+  "state": { "persist": true, "sensitive": false, "files": "never" },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "alternative"
+}
