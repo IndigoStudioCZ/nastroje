@@ -19,6 +19,12 @@ export function coerceValue(schema, raw) {
     if (schema.type === 'integer' && !Number.isInteger(value)) return undefined;
     if (schema.minimum !== undefined && value < schema.minimum) return undefined;
     if (schema.maximum !== undefined && value > schema.maximum) return undefined;
+  } else if (schema.type === 'boolean') {
+    // v adrese 1/0 (i true/false), v uloženém stavu true/false
+    if (raw === true || raw === false) value = raw;
+    else if (['1', 'true'].includes(String(raw))) value = true;
+    else if (['0', 'false'].includes(String(raw))) value = false;
+    else return undefined;
   } else if (schema.type === 'string') {
     value = String(raw);
     if (schema.pattern && !new RegExp(schema.pattern).test(value)) return undefined;
@@ -55,7 +61,7 @@ export function toParams(manifest, values) {
   for (const [key, schema] of Object.entries(properties(manifest))) {
     const value = coerceValue(schema, values?.[key]);
     if (value === undefined || value === schema.default) continue;
-    params.set(schema['x-param'] || key, String(value));
+    params.set(schema['x-param'] || key, schema.type === 'boolean' ? (value ? '1' : '0') : String(value));
   }
   return params;
 }

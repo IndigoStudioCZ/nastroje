@@ -107,3 +107,12 @@ for (const file of readdirSync(new URL('../public/tools/data/', import.meta.url)
     assert.ok(/^https:\/\//.test(data.source), 'chybí zdroj (source)');
   });
 }
+
+test('manifest: hodnoty ano/ne v adrese i v uloženém stavu', () => {
+  const manifest = { inputs: { properties: { echo: { type: 'boolean', default: false, 'x-param': 'ozvena' } } } };
+  assert.deepEqual(fromParams(manifest, new URLSearchParams('ozvena=1')), { echo: true });
+  assert.deepEqual(fromParams(manifest, new URLSearchParams('ozvena=ano')), {});
+  assert.deepEqual(coerce(manifest, { echo: false }), { echo: false });
+  assert.equal(toParams(manifest, { echo: true }).toString(), 'ozvena=1');
+  assert.equal(toParams(manifest, { echo: false }).toString(), '');
+});
