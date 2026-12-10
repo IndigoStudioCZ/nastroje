@@ -35,3 +35,10 @@ export function netSalary({ gross, declaration }, data) {
     net: pay - socialInsurance - healthInsurance - taxAdvance,
   };
 }
+
+// Rok, podle kterého se počítá: nejnovější rok s daty, který už začal (dnes ≥ 1. 1. roku).
+// Před prvním rokem s daty vrátí ten první. years jako text ("2026", "2027"), today "RRRR-MM-DD".
+export function dataYear(years, today) {
+  const sorted = [...years].sort();
+  return sorted.filter(year => `${year}-01-01` <= today).pop() ?? sorted[0];
+}

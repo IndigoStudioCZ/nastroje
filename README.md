@@ -113,7 +113,7 @@ Steps:
 ## Notes for maintainers
 
 - **Brand colors:** the default accent is Indigo `#2A018A` from the Indigo Studio logo. Tool groups keep their own accents. The mark in the top bar is `public/logo-mark.svg` used as a CSS mask, so it takes the `--brand` color (light indigo `#B899FF` on the dark tools).
-- **Čistá mzda** (net salary) covers a standard employment contract in the Czech Republic for 2026. The rates and thresholds are reference data in [`public/tools/data/cz-mzda-2026.json`](public/tools/data/cz-mzda-2026.json): add a file for the next year before January. The same goes for VAT (`cz-dph.json`) and public holidays (`cz-svatky.json`).
+- **Čistá mzda** (net salary) covers a standard employment contract in the Czech Republic for 2026. The rates and thresholds are reference data, one file per year ([`cz-mzda-2027.json`](public/tools/data/cz-mzda-2027.json)). For a new year, add `cz-mzda-<year>.json`, the year to `year.enum` in the manifest and the file to `TOOL_FILES`, ideally in autumn once the government sets the average wage. Users can pick the year; by default the tool uses the latest year that has started. The same goes for VAT (`cz-dph.json`) and public holidays (`cz-svatky.json`).
 - **Převody měn** shows the date of the ECB reference rates it used. The ECB publishes them on working days.
 - **EXIF fotografií** reads and writes JPEG metadata without libraries ([`public/tools/core/exif/logic.js`](public/tools/core/exif/logic.js)) and copies the manufacturer's MakerNote unchanged.
 - **Bluetooth** relies on Web Bluetooth, which only Chrome and Edge support. The overview allows it in the preview with `allow="bluetooth"`.

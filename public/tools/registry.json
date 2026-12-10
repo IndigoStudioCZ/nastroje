@@ -370,11 +370,11 @@
         "vi": "Lương thực nhận tại Séc"
       },
       "description": {
-        "cs": "Orientační výpočet čisté mzdy v ČR pro rok 2026.",
-        "en": "Indicative Czech net salary for 2026.",
-        "vi": "Ước tính lương thực nhận tại Séc năm 2026."
+        "cs": "Orientační výpočet čisté mzdy v ČR podle aktuálních sazeb.",
+        "en": "Indicative Czech net salary at current rates.",
+        "vi": "Ước tính lương thực nhận tại Séc theo mức hiện hành."
       },
-      "version": 1,
+      "version": 2,
       "offline": "full",
       "widget": "alternative",
       "permissions": [],
@@ -383,7 +383,8 @@
         "sensitive": false
       },
       "referenceData": [
-        "cz-mzda-2026"
+        "cz-mzda-2026",
+        "cz-mzda-2027"
       ],
       "manifest": "/tools/core/cista-mzda/manifest.json",
       "logic": "/tools/core/cista-mzda/logic.js",
@@ -394,7 +395,8 @@
         "/tools/core/cista-mzda/logic.js",
         "/tools/core/cista-mzda/manifest.json",
         "/tools/core/cista-mzda/texts.json",
-        "/tools/data/cz-mzda-2026.json"
+        "/tools/data/cz-mzda-2026.json",
+        "/tools/data/cz-mzda-2027.json"
       ]
     },
     {
@@ -1510,6 +1512,13 @@
       "function": "netSalary",
       "module": "/tools/core/cista-mzda/logic.js",
       "title": "Spočítat čistou mzdu"
+    },
+    {
+      "id": "cista-mzda.year",
+      "tool": "cista-mzda",
+      "function": "dataYear",
+      "module": "/tools/core/cista-mzda/logic.js",
+      "title": "Rok, podle kterého se počítá"
     },
     {
       "id": "hodinova-sazba.calculate",
