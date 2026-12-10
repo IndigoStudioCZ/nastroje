@@ -1,0 +1,17 @@
+{
+  "cs": {
+    "expression": "Výraz",
+    "invalid": "Zadejte platný výraz.",
+    "failed": "Výraz se nepodařilo spočítat."
+  },
+  "en": {
+    "expression": "Expression",
+    "invalid": "Enter a valid expression.",
+    "failed": "The expression could not be calculated."
+  },
+  "vi": {
+    "expression": "Biểu thức",
+    "invalid": "Quý khách vui lòng nhập biểu thức hợp lệ.",
+    "failed": "Không thể tính được biểu thức này."
+  }
+}

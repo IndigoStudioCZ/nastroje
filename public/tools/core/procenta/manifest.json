@@ -1,0 +1,30 @@
+{
+  "slug": "procenta",
+  "version": 1,
+  "title": "Procenta",
+  "description": "Vypočítejte procenta, změnu i podíl.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "mode": { "type": "string", "title": "Výpočet", "enum": ["part", "share", "change"], "default": "part", "x-param": "rezim", "x-labels": { "part": "Kolik je % z čísla", "share": "Jaký je podíl", "change": "Procentní změna" } },
+      "a": { "type": "number", "title": "První hodnota (procenta, část, nebo původní hodnota)", "default": 20, "x-param": "prvni" },
+      "b": { "type": "number", "title": "Druhá hodnota (základ, celek, nebo nová hodnota)", "default": 150, "x-param": "druha" }
+    },
+    "required": ["mode", "a", "b"]
+  },
+  "outputs": {
+    "type": ["number", "null"],
+    "title": "Výsledek (u podílu a změny v %), null při dělení nulou"
+  },
+  "actions": [
+    { "id": "calculate", "function": "calculate", "title": "Spočítat", "input": "inputs", "output": "outputs" },
+    { "id": "percentOf", "function": "percentOf", "title": "Kolik je % z čísla", "input": "percent, base", "output": "number | null" },
+    { "id": "share", "function": "share", "title": "Jaký je podíl", "input": "part, whole", "output": "number | null" },
+    { "id": "change", "function": "change", "title": "Procentní změna", "input": "from, to", "output": "number | null" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "presets"
+}

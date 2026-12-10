@@ -1,0 +1,31 @@
+{
+  "slug": "spropitne",
+  "version": 1,
+  "title": "Spropitné",
+  "description": "Rozdělte účet a spočítejte spropitné.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "bill": { "type": "number", "title": "Účet", "default": 850, "x-param": "ucet" },
+      "percent": { "type": "number", "title": "Spropitné (%)", "default": 10, "x-param": "procenta" },
+      "people": { "type": "integer", "title": "Počet osob", "default": 2, "minimum": 1, "x-param": "osoby" }
+    },
+    "required": ["bill", "percent", "people"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "tip": { "type": "number", "title": "Spropitné celkem" },
+      "total": { "type": "number", "title": "Celkem k úhradě" },
+      "perPerson": { "type": "number", "title": "Na osobu" }
+    }
+  },
+  "actions": [
+    { "id": "split", "function": "split", "title": "Spočítat spropitné", "input": "inputs", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "presets"
+}

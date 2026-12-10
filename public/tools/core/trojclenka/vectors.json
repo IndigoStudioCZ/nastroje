@@ -1,0 +1,137 @@
+{
+  "tool": "trojclenka",
+  "note": "Testovací příklady: každá implementace (web, Swift, Kotlin…) musí pro args vrátit expect. Čísla s odchylkou nejvýš tolerance. null = dělitel je nula (A u přímé, C u nepřímé úměry).",
+  "tolerance": 1e-9,
+  "cases": [
+    {
+      "name": "přímá úměra (výchozí zadání)",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 2,
+          "b": 6,
+          "c": 5,
+          "inverse": false
+        }
+      ],
+      "expect": 15
+    },
+    {
+      "name": "nepřímá úměra (výchozí zadání)",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 2,
+          "b": 6,
+          "c": 5,
+          "inverse": true
+        }
+      ],
+      "expect": 2.4
+    },
+    {
+      "name": "nepřímá: 4 lidé 6 dní, 8 lidí",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 4,
+          "b": 6,
+          "c": 8,
+          "inverse": true
+        }
+      ],
+      "expect": 3
+    },
+    {
+      "name": "přímá s desetinnými čísly",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 1.5,
+          "b": 4.5,
+          "c": 2,
+          "inverse": false
+        }
+      ],
+      "expect": 6
+    },
+    {
+      "name": "přímá se záporným A",
+      "fn": "solve",
+      "args": [
+        {
+          "a": -2,
+          "b": 6,
+          "c": 5,
+          "inverse": false
+        }
+      ],
+      "expect": -15
+    },
+    {
+      "name": "přímá s C nula",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 2,
+          "b": 6,
+          "c": 0,
+          "inverse": false
+        }
+      ],
+      "expect": 0
+    },
+    {
+      "name": "nepřímá s A nula",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 0,
+          "b": 6,
+          "c": 5,
+          "inverse": true
+        }
+      ],
+      "expect": 0
+    },
+    {
+      "name": "přímá s A nula",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 0,
+          "b": 6,
+          "c": 5,
+          "inverse": false
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "nepřímá s C nula",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 2,
+          "b": 6,
+          "c": 0,
+          "inverse": true
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "přímá se vším nulovým",
+      "fn": "solve",
+      "args": [
+        {
+          "a": 0,
+          "b": 0,
+          "c": 0,
+          "inverse": false
+        }
+      ],
+      "expect": null
+    }
+  ]
+}

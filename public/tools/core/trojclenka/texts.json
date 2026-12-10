@@ -1,0 +1,29 @@
+{
+  "cs": {
+    "direct": "Přímá úměra",
+    "inverse": "Nepřímá úměra",
+    "a": "A odpovídá",
+    "b": "B",
+    "c": "C odpovídá",
+    "hint": "Když A odpovídá B, kolik odpovídá C?",
+    "nonzero": "Zadejte nenulovou hodnotu."
+  },
+  "en": {
+    "direct": "Direct proportion",
+    "inverse": "Inverse proportion",
+    "a": "A corresponds to",
+    "b": "B",
+    "c": "C corresponds to",
+    "hint": "If A corresponds to B, what does C correspond to?",
+    "nonzero": "Enter a nonzero value."
+  },
+  "vi": {
+    "direct": "Tỷ lệ thuận",
+    "inverse": "Tỷ lệ nghịch",
+    "a": "A tương ứng với",
+    "b": "B",
+    "c": "C tương ứng với",
+    "hint": "Nếu A tương ứng với B, thì C tương ứng với bao nhiêu?",
+    "nonzero": "Quý khách vui lòng nhập giá trị khác 0."
+  }
+}

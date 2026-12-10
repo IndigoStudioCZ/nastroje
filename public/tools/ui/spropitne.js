@@ -1,7 +1,26 @@
-// spropitne: uživatelské rozhraní nástroje (výpočty postupně do core/spropitne/logic.js)
-import { root, money, num, out, row, field, panel, result, updateOnInput } from '../kit.js';
+// Spropitné: rozhraní nástroje. Výpočet je v core/spropitne/logic.js,
+// texty v core/spropitne/texts.json (cs, en, vi).
+import { root, money, num, out, row, field, panel, result, updateOnInput, toolState, memoryNote, texts } from '../kit.js';
+import { split } from '../core/spropitne/logic.js';
 
-export default function tip() {
-  root.innerHTML=panel(`<div class="grid three">${field('bill','Účet',850)}${field('percent','Spropitné (%)',10)}${field('people','Počet osob',2,'number','min="1" step="1"')}</div>${result()}`);
-  updateOnInput(()=>{let b=num('bill'),p=num('percent'),people=Math.max(1,Math.floor(num('people')));out(money((b+b*p/100)/people),row('Spropitné celkem',money(b*p/100))+row('Celkem k úhradě',money(b+b*p/100))+row('Na osobu',money((b+b*p/100)/people)));});
+export default async function tip() {
+  const [{ state, save }, t] = await Promise.all([toolState('spropitne'), texts('spropitne')]);
+
+  root.innerHTML = panel(
+    '<div class="grid three">' +
+    field('bill', t('bill'), state.bill) +
+    field('percent', t('percent'), state.percent) +
+    field('people', t('people'), state.people, 'number', 'min="1" step="1"') +
+    `</div>${result()}`,
+  );
+
+  updateOnInput(() => {
+    state.bill = num('bill');
+    state.percent = num('percent');
+    state.people = num('people');
+    const { tip, total, perPerson } = split(state);
+    out(money(perPerson), row(t('tip'), money(tip)) + row(t('total'), money(total)) + row(t('perPerson'), money(perPerson)));
+    save(state);
+  });
+  memoryNote('nastroje:spropitne');
 }

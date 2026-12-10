@@ -1,0 +1,28 @@
+{
+  "slug": "trojclenka",
+  "version": 1,
+  "title": "Trojčlenka",
+  "description": "Přímá i nepřímá úměra bez zdržování.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "mode": { "type": "string", "title": "Úměra", "enum": ["direct", "inverse"], "default": "direct", "x-param": "umera", "x-labels": { "direct": "Přímá úměra", "inverse": "Nepřímá úměra" } },
+      "a": { "type": "number", "title": "A odpovídá", "default": 2, "x-param": "a" },
+      "b": { "type": "number", "title": "B", "default": 6, "x-param": "b" },
+      "c": { "type": "number", "title": "C odpovídá", "default": 5, "x-param": "c" }
+    },
+    "required": ["mode", "a", "b", "c"]
+  },
+  "outputs": {
+    "type": ["number", "null"],
+    "title": "Kolik odpovídá C, null při nulovém děliteli"
+  },
+  "actions": [
+    { "id": "solve", "function": "solve", "title": "Spočítat trojčlenku", "input": "{ a, b, c, inverse: mode === 'inverse' }", "output": "outputs" }
+  ],
+  "state": { "persist": true, "sensitive": false },
+  "offline": "full",
+  "referenceData": [],
+  "permissions": [],
+  "widget": "presets"
+}
