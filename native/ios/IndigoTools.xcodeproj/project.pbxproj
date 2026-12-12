@@ -1,0 +1,540 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		015009DF8F384F6C068555DF /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07ADFA0E1E6216F875C506D3 /* TimerView.swift */; };
+		069A4D2E1657BE36FB5D67EB /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A937C76A2C27D09859DC341 /* CatalogView.swift */; };
+		3B0C99955BE553FE232312D4 /* core in Resources */ = {isa = PBXBuildFile; fileRef = F2704ACCDFA4D247003471CE /* core */; };
+		6DA5895AF73E0BD50A8867B9 /* IndigoToolsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49B510B8B4B9E93E0D462369 /* IndigoToolsApp.swift */; };
+		749B7D21D025BE8D653B5030 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BF50F865B587D49306397E /* Shared.swift */; };
+		7DEB9FDA8581377D61EB94D0 /* VATView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7165C327B0BB86EA92138945 /* VATView.swift */; };
+		8A75C7C3BE0D6470BDC87CC3 /* AppDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 626FBEB3119C069E68222D25 /* AppDataTests.swift */; };
+		8F3B9DE3E31B69FCFDF8CE51 /* data in Resources */ = {isa = PBXBuildFile; fileRef = 4C8C5A3B62D9AC9FBA0ADABF /* data */; };
+		A9DC5ACD6D685785DB95B167 /* tokens.json in Resources */ = {isa = PBXBuildFile; fileRef = 04262331A9ADBBBEF8898D35 /* tokens.json */; };
+		D46FAAEED62DDA552AB60E74 /* IndigoToolsCore in Frameworks */ = {isa = PBXBuildFile; productRef = D0C27D6B668B44C5F9B1D98E /* IndigoToolsCore */; };
+		D5525CA88CE62267DB3490E4 /* registry.json in Resources */ = {isa = PBXBuildFile; fileRef = 796B1C46E0AD90B3F04542BF /* registry.json */; };
+		E74B4D01FF63BA7220D461F7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 26F0E6F156459189E154390E /* Assets.xcassets */; };
+		EF036ED86D516E3B18CA2773 /* WebToolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE525E7A3C934EF26940AB9C /* WebToolView.swift */; };
+		F33C71279737439DAE7225EB /* CurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E70176CBDC0F1F51589767A /* CurrencyView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D49333A11FDCF78DDA6B2358 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2DBE8B54B19CDDFB57290941 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ED120A56EA4540BB7F8E5D31;
+			remoteInfo = IndigoTools;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		04262331A9ADBBBEF8898D35 /* tokens.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tokens.json; sourceTree = "<group>"; };
+		07ADFA0E1E6216F875C506D3 /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
+		1A937C76A2C27D09859DC341 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
+		26F0E6F156459189E154390E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		28441DB863C54EA2AD3DF97B /* apple */ = {isa = PBXFileReference; lastKnownFileType = folder; name = apple; path = ../apple; sourceTree = SOURCE_ROOT; };
+		3E70176CBDC0F1F51589767A /* CurrencyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyView.swift; sourceTree = "<group>"; };
+		49B510B8B4B9E93E0D462369 /* IndigoToolsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndigoToolsApp.swift; sourceTree = "<group>"; };
+		4C8C5A3B62D9AC9FBA0ADABF /* data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = data; path = ../../public/tools/data; sourceTree = SOURCE_ROOT; };
+		60BEBF9B90D8A613B5D897CF /* IndigoTools.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = IndigoTools.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		626FBEB3119C069E68222D25 /* AppDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDataTests.swift; sourceTree = "<group>"; };
+		6CEFE490E50D05A650199382 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7165C327B0BB86EA92138945 /* VATView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VATView.swift; sourceTree = "<group>"; };
+		796B1C46E0AD90B3F04542BF /* registry.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = registry.json; sourceTree = "<group>"; };
+		C49B7D09F2E84E5284DF78A2 /* IndigoToolsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = IndigoToolsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D5BF50F865B587D49306397E /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
+		DE525E7A3C934EF26940AB9C /* WebToolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebToolView.swift; sourceTree = "<group>"; };
+		F2704ACCDFA4D247003471CE /* core */ = {isa = PBXFileReference; lastKnownFileType = folder; name = core; path = ../../public/tools/core; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		858C00427C261019D28F9BF6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D46FAAEED62DDA552AB60E74 /* IndigoToolsCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1991B6F40FCAD72F96AF5A4E /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				28441DB863C54EA2AD3DF97B /* apple */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		2B2780B48731B0A03A2736D1 /* IndigoToolsTests */ = {
+			isa = PBXGroup;
+			children = (
+				626FBEB3119C069E68222D25 /* AppDataTests.swift */,
+			);
+			path = IndigoToolsTests;
+			sourceTree = "<group>";
+		};
+		800F8897BF47BE7C6B4E4536 /* design */ = {
+			isa = PBXGroup;
+			children = (
+				04262331A9ADBBBEF8898D35 /* tokens.json */,
+			);
+			path = design;
+			sourceTree = "<group>";
+		};
+		A1B5B77890F60DC44010CDE2 /* nastroje.indigostudio.cz */ = {
+			isa = PBXGroup;
+			children = (
+				BD6838F4F546A76E43C23DBA /* public */,
+			);
+			name = nastroje.indigostudio.cz;
+			path = ../..;
+			sourceTree = "<group>";
+		};
+		BD6838F4F546A76E43C23DBA /* public */ = {
+			isa = PBXGroup;
+			children = (
+				D48525ADED04053F8B0300CD /* tools */,
+			);
+			path = public;
+			sourceTree = "<group>";
+		};
+		C359BB2BFB76314FC1DAA211 /* IndigoTools */ = {
+			isa = PBXGroup;
+			children = (
+				26F0E6F156459189E154390E /* Assets.xcassets */,
+				1A937C76A2C27D09859DC341 /* CatalogView.swift */,
+				3E70176CBDC0F1F51589767A /* CurrencyView.swift */,
+				49B510B8B4B9E93E0D462369 /* IndigoToolsApp.swift */,
+				6CEFE490E50D05A650199382 /* Info.plist */,
+				D5BF50F865B587D49306397E /* Shared.swift */,
+				07ADFA0E1E6216F875C506D3 /* TimerView.swift */,
+				7165C327B0BB86EA92138945 /* VATView.swift */,
+				DE525E7A3C934EF26940AB9C /* WebToolView.swift */,
+			);
+			path = IndigoTools;
+			sourceTree = "<group>";
+		};
+		D48525ADED04053F8B0300CD /* tools */ = {
+			isa = PBXGroup;
+			children = (
+				F2704ACCDFA4D247003471CE /* core */,
+				4C8C5A3B62D9AC9FBA0ADABF /* data */,
+				796B1C46E0AD90B3F04542BF /* registry.json */,
+				800F8897BF47BE7C6B4E4536 /* design */,
+			);
+			path = tools;
+			sourceTree = "<group>";
+		};
+		D8C1153939D3C44297F6724F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				60BEBF9B90D8A613B5D897CF /* IndigoTools.app */,
+				C49B7D09F2E84E5284DF78A2 /* IndigoToolsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E09B85366B68EEEE8A633CF8 = {
+			isa = PBXGroup;
+			children = (
+				C359BB2BFB76314FC1DAA211 /* IndigoTools */,
+				2B2780B48731B0A03A2736D1 /* IndigoToolsTests */,
+				A1B5B77890F60DC44010CDE2 /* nastroje.indigostudio.cz */,
+				1991B6F40FCAD72F96AF5A4E /* Packages */,
+				D8C1153939D3C44297F6724F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9BAFDFB39E326F8A8942DE35 /* IndigoToolsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 126B668699D7BE16F5410DC8 /* Build configuration list for PBXNativeTarget "IndigoToolsTests" */;
+			buildPhases = (
+				494E508B446FCA01F1763010 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DFDE5D1E50557862766F8610 /* PBXTargetDependency */,
+			);
+			name = IndigoToolsTests;
+			packageProductDependencies = (
+			);
+			productName = IndigoToolsTests;
+			productReference = C49B7D09F2E84E5284DF78A2 /* IndigoToolsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		ED120A56EA4540BB7F8E5D31 /* IndigoTools */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F4116A2C0899620F15868097 /* Build configuration list for PBXNativeTarget "IndigoTools" */;
+			buildPhases = (
+				51F308AEE705DE3F60A2FBEB /* Sources */,
+				D4461461C75BC40892D668BE /* Resources */,
+				858C00427C261019D28F9BF6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = IndigoTools;
+			packageProductDependencies = (
+				D0C27D6B668B44C5F9B1D98E /* IndigoToolsCore */,
+			);
+			productName = IndigoTools;
+			productReference = 60BEBF9B90D8A613B5D897CF /* IndigoTools.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2DBE8B54B19CDDFB57290941 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					9BAFDFB39E326F8A8942DE35 = {
+						DevelopmentTeam = C8W48M2X85;
+						ProvisioningStyle = Automatic;
+					};
+					ED120A56EA4540BB7F8E5D31 = {
+						DevelopmentTeam = C8W48M2X85;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 10173CC6B8865760ED5215DB /* Build configuration list for PBXProject "IndigoTools" */;
+			developmentRegion = cs;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				cs,
+			);
+			mainGroup = E09B85366B68EEEE8A633CF8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C95413CC663C5CCC3EC57DB2 /* XCLocalSwiftPackageReference "../apple" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D8C1153939D3C44297F6724F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ED120A56EA4540BB7F8E5D31 /* IndigoTools */,
+				9BAFDFB39E326F8A8942DE35 /* IndigoToolsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D4461461C75BC40892D668BE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E74B4D01FF63BA7220D461F7 /* Assets.xcassets in Resources */,
+				3B0C99955BE553FE232312D4 /* core in Resources */,
+				8F3B9DE3E31B69FCFDF8CE51 /* data in Resources */,
+				D5525CA88CE62267DB3490E4 /* registry.json in Resources */,
+				A9DC5ACD6D685785DB95B167 /* tokens.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		494E508B446FCA01F1763010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A75C7C3BE0D6470BDC87CC3 /* AppDataTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51F308AEE705DE3F60A2FBEB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				069A4D2E1657BE36FB5D67EB /* CatalogView.swift in Sources */,
+				F33C71279737439DAE7225EB /* CurrencyView.swift in Sources */,
+				6DA5895AF73E0BD50A8867B9 /* IndigoToolsApp.swift in Sources */,
+				749B7D21D025BE8D653B5030 /* Shared.swift in Sources */,
+				015009DF8F384F6C068555DF /* TimerView.swift in Sources */,
+				7DEB9FDA8581377D61EB94D0 /* VATView.swift in Sources */,
+				EF036ED86D516E3B18CA2773 /* WebToolView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DFDE5D1E50557862766F8610 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = ED120A56EA4540BB7F8E5D31 /* IndigoTools */;
+			targetProxy = D49333A11FDCF78DDA6B2358 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0EA913D9004F5084FC0A4011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cz.indigostudio.nastroje.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IndigoTools.app/IndigoTools";
+			};
+			name = Release;
+		};
+		632FD2A855C4F1C227DEDA67 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = IndigoTools/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cz.indigostudio.nastroje;
+				PRODUCT_NAME = IndigoTools;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		778A66C2CDCFD21A21A39C7D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = IndigoTools/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cz.indigostudio.nastroje;
+				PRODUCT_NAME = IndigoTools;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		77C9ECEFD42D6586778628D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cz.indigostudio.nastroje.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IndigoTools.app/IndigoTools";
+			};
+			name = Debug;
+		};
+		AA1B8CEA0427B98815DFE1EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = C8W48M2X85;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AF47B9EEE5B3B655B750C97D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = C8W48M2X85;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10173CC6B8865760ED5215DB /* Build configuration list for PBXProject "IndigoTools" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA1B8CEA0427B98815DFE1EE /* Debug */,
+				AF47B9EEE5B3B655B750C97D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		126B668699D7BE16F5410DC8 /* Build configuration list for PBXNativeTarget "IndigoToolsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77C9ECEFD42D6586778628D1 /* Debug */,
+				0EA913D9004F5084FC0A4011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F4116A2C0899620F15868097 /* Build configuration list for PBXNativeTarget "IndigoTools" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				632FD2A855C4F1C227DEDA67 /* Debug */,
+				778A66C2CDCFD21A21A39C7D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C95413CC663C5CCC3EC57DB2 /* XCLocalSwiftPackageReference "../apple" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../apple;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D0C27D6B668B44C5F9B1D98E /* IndigoToolsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = IndigoToolsCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2DBE8B54B19CDDFB57290941 /* Project object */;
+}

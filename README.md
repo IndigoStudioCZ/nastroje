@@ -121,6 +121,23 @@ Steps:
 - **The rail** on the right of the overview has a dot for every card (`renderToolNav` in the Worker). Cards have anchors by slug, for example `#klakson`.
 - **Česká republika:** after you edit the links in [`src/ceska-republika-data.js`](src/ceska-republika-data.js), check that the target addresses still work.
 
+## iOS app
+
+`native/ios/` is the Indigo Tools app for iPhone and iPad (iOS 17+, bundle `cz.indigostudio.nastroje`, team `C8W48M2X85`). It lists every tool from `registry.json` by group, with search, in the device language (same rule as the web: cs and sk in Czech, vi in Vietnamese, everything else in English).
+
+- **Native tools:** DPH, Časovač and Převody měn use `IndigoToolsCore` from `native/apple`. The timer schedules a local notification for its end, so it survives closing the app. Exchange rates come from `nastroje.indigostudio.cz/api/kurzy` and are cached for offline use.
+- **Other tools:** a web view of `nastroje.indigostudio.cz/<slug>` (or `/en/`, `/vi/`) with the site header and footer hidden. One app-bound domain means one storage and a working service worker, so inputs are remembered and tools work offline after the first visit. Links elsewhere open in Safari, downloads open the share sheet. Bluetooth is hidden: there is no Web Bluetooth on iOS.
+- **Shared data:** texts, VAT rates, the registry and colours are bundled straight from `public/tools`, so the app and the web cannot drift apart. A new tool appears in the app after the next build; give it an SF Symbol in `Tool.symbols` (a test checks it).
+
+```bash
+cd native/ios && xcodegen generate                       # after changing project.yml
+xcodebuild -project native/ios/IndigoTools.xcodeproj -scheme IndigoTools -destination 'platform=iOS Simulator,name=iPhone 17' test
+native/ios/scripts/archive.sh --upload                   # signed build to App Store Connect / TestFlight
+native/ios/scripts/make-icon.sh                          # app icon from the studio logo mark
+```
+
+The build number is the date and time. The App Store Connect app record must exist before the first upload (the API cannot create it). Xcode Cloud is not set up yet: the first workflow can only be created in Xcode (Product → Xcode Cloud → Create Workflow).
+
 ## Deployment
 
 [GitHub Actions](.github/workflows/ci.yml) runs on every push and pull request:
@@ -158,6 +175,7 @@ public/
   tools/og/                  share images, one per subdomain
   ceska-republika/           directory styles and search
 native/apple/                Swift package with the same tool logic, tested against vectors.json
+native/ios/                  iPhone and iPad app (XcodeGen project, see “iOS app”)
 tests/core.test.js           tool core tests (npm test)
 scripts/
   check.mjs                  checks run by CI
